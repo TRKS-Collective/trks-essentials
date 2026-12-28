@@ -1,0 +1,14 @@
+{
+  "type": "code",
+  "modid": "trksessentials",
+  "name": "TRKS Essentials",
+  "authors": ["TRKS-Collective"],
+  "description": "Useful commands as modules you can switch on and off: /afk protects you while you are away, /back returns you to your last death point.",
+  "website": "https://github.com/TRKS-Collective/trks-essentials",
+  "version": "0.2.0",
+  "side": "Server",
+  "dependencies": {
+    "game": "1.23.0-pre.5",
+    "survival": ""
+  }
+}

@@ -1,0 +1,140 @@
+<p align="center">
+  <a href="https://github.com/TRKS-Collective"><img src="docs/banner.png" width="600" alt="TRKS Collective"></a>
+</p>
+
+<h1 align="center">TRKS Essentials</h1>
+
+<p align="center">Small helpers for your Vintage Story server, as modules<br>you can switch on and off one by one.</p>
+
+<p align="center">
+  <a href="https://github.com/TRKS-Collective/trks-essentials/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-essentials?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
+  <a href="https://github.com/TRKS-Collective/trks-essentials/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-essentials/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
+  <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
+  <img src="https://img.shields.io/badge/Side-Server_only-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server only">
+  <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+</p>
+
+<p align="center"><b>English</b> | <a href="README.de.md">Deutsch</a></p>
+
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk</h3>
+      <p>Stand still and be safe: no damage, no hunger, and creatures ignore you until you move again.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> /back</h3>
+      <p>Returns you to the place where you last died. The point is saved and survives restarts.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Modules</h3>
+      <p>Every feature has its own switch and its own settings in one file.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server only</h3>
+      <p>Only the server needs the mod, players install nothing. Works in single player.</p>
+    </td>
+  </tr>
+</table>
+
+## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
+
+1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) and put it into the `Mods` folder of the server, or into `VintagestoryData/Mods` in single player.
+2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
+3. Start the game or server once. The settings file is created.
+
+> [!NOTE]
+> If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. Settings of the two single mods are not taken over.
+
+## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
+
+Type `/afk` and stand still for 5 seconds. Everyone on the server sees that you are AFK. Until you come back:
+
+- You take no damage from animals, monsters, players, falls, fire, drowning or cold.
+- Hunger, body temperature and temporal stability stand still. You also do not heal on your own.
+- Creatures do not attack you.
+- If the mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate) is installed, its thirst stands still too. You do not need that mod.
+
+Moving, clicking, breaking, placing or using a block, `/afk` or `/back` ends it. You cannot start `/afk` in the air, while swimming, riding or burning, or shortly after taking damage.
+
+## <img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> /back
+
+- The last death counts. You arrive exactly there. If you died in lava, you land in lava again.
+- If you sit on a mount or in a boat, it comes with you.
+- `/back` does not work in or into other dimensions.
+
+## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
+
+The file is `ModConfig/trksessentials.json` in the data folder. Changes apply after a server restart, in single player after reloading the world.
+
+```json
+{
+  "Afk": {
+    "Enabled": true,
+    "StandStillSeconds": 5,
+    "CombatBlockSeconds": 15,
+    "CooldownSeconds": 30
+  },
+  "Back": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat",
+    "CooldownSeconds": 0,
+    "OneUsePerDeath": false
+  },
+  "JoinMessage": true,
+  "UpdateCheck": true
+}
+```
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `Afk.Enabled` | `true` | Switches the AFK module on or off. |
+| `Afk.StandStillSeconds` | `5` | How long you have to stand still until the protection starts. |
+| `Afk.CombatBlockSeconds` | `15` | How long `/afk` is blocked after taking damage. |
+| `Afk.CooldownSeconds` | `30` | Wait between the end of AFK and the next `/afk`. |
+| `Back.Enabled` | `true` | Switches the Back module on or off. |
+| `Back.RequiredPrivilege` | `chat` | Privilege needed for `/back`. Everyone has `chat`, usually only admins have `tp`. |
+| `Back.CooldownSeconds` | `0` | Wait between two uses. |
+| `Back.OneUsePerDeath` | `false` | With `true`, `/back` works only once per death. |
+| `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
+| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
+
+The answers of the commands follow the language of each player, in English or German.
+
+## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Add a module
+
+Each module has its own folder in `Modules` and does not know the others.
+
+1. Create a folder `Modules/MyFeature` with a settings class that has `Enabled`, and a class that implements `IEssentialsModule`.
+2. Add the settings class to `EssentialsConfig.cs`.
+3. Create the module in `CreateModules` in `TrksEssentialsModSystem.cs`. If two modules have to work together, connect them there too, like `/back` and `/afk`.
+4. Add the texts to `en.json` and `de.json` in `assets/trksessentials/lang`.
+
+The mod system takes care of the switch and of conflicts with other mods. If a module fails to start, the others keep running.
+
+To let `/afk` freeze the values of another mod, add its mod id and the class of its entity behavior to `FrozenBehaviors` in `AfkModule.cs`.
+
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
+
+Install the .NET 10 SDK, set the environment variable `VINTAGE_STORY` to the game folder, then run:
+
+```
+dotnet build -c Release
+```
+
+The finished zip is in `Releases/`.
+
+## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> License
+
+No license is granted, all rights reserved. You may play with the mod, but please ask before reusing the code.
+
+---
+
+<p align="center">
+  <sub>Made by <a href="https://github.com/TRKS-Collective">TRKS-Collective</a> | AFK module based on <a href="https://github.com/TRKS-Collective/trks-afk">trks-afk</a> | Icons by <a href="https://remixicon.com">Remix Icon</a> | Badges by <a href="https://shields.io">Shields.io</a></sub>
+</p>

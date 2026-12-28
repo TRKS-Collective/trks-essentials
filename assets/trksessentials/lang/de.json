@@ -1,0 +1,18 @@
+{
+  "afk-description": "Schaltet den AFK-Schutz ein oder aus",
+  "afk-pending": "AFK in {0} Sekunden. Nicht bewegen!",
+  "afk-cancelled": "AFK abgebrochen.",
+  "afk-start": "{0} ist jetzt AFK.",
+  "afk-end": "{0} ist nicht mehr AFK.",
+  "afk-dead": "Du musst zuerst wiederbelebt werden.",
+  "afk-unsafe": "Stell dich zuerst auf festen Boden. /afk geht nicht beim Schwimmen, Reiten oder Brennen.",
+  "afk-combat": "Du hast gerade Schaden bekommen. Du kannst /afk in {0} Sekunden benutzen.",
+  "afk-cooldown": "Du kannst /afk in {0} Sekunden wieder benutzen.",
+
+  "back-description": "Teleportiert dich zurück zu deinem letzten Todespunkt",
+  "back-success": "Du wirst zu deinem letzten Todespunkt zurückgebracht.",
+  "back-none": "Für dich ist kein Todespunkt gespeichert.",
+  "back-dead": "Du musst zuerst wiederbelebt werden.",
+  "back-dimension": "/back funktioniert nicht in anderen Dimensionen.",
+  "back-cooldown": "Du kannst /back in {0} Sekunden wieder benutzen."
+}
