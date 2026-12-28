@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using TrksEssentials.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
 namespace TrksEssentials.Modules.Back;
 
-/// <summary>Remembers where each player died. /back returns there.</summary>
+/// <summary>Remembers where each player died. /back returns there, or to the nearest safe place.</summary>
 public sealed class BackModule : IEssentialsModule
 {
     // Same key as in the standalone mod trksback, so its saved death points keep working.
@@ -17,23 +18,23 @@ public sealed class BackModule : IEssentialsModule
     private readonly BackConfig config;
     private readonly Dictionary<string, long> lastUseMs = new();
 
-    public BackModule(ICoreServerAPI api, BackConfig config)
+    private readonly SafeTeleport teleport;
+
+    public BackModule(ICoreServerAPI api, BackConfig config, SafeTeleport teleport)
     {
         this.api = api;
         this.config = config;
+        this.teleport = teleport;
     }
-
-    /// <summary>Runs right before a player is moved to the death point.</summary>
-    public event Action<IServerPlayer>? Teleporting;
 
     public string Name => "Back";
     public bool Enabled => config.Enabled;
-    public string Command => "back";
+    public string[] Commands => ["back"];
     public string StandaloneModId => "trksback";
 
     public void Start()
     {
-        api.ChatCommands.Create(Command)
+        api.ChatCommands.Create("back")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:back-description"))
             .RequiresPrivilege(config.RequiredPrivilege)
             .RequiresPlayer()
@@ -65,15 +66,21 @@ public sealed class BackModule : IEssentialsModule
         int wait = RemainingCooldownSeconds(player);
         if (wait > 0) return Fail(player, "back-cooldown", wait);
 
-        Teleporting?.Invoke(player);
+        teleport.Start(player, new Vec3d(point.X, point.Y, point.Z), config.SafeSearchRadius, result => OnTeleported(player, result));
+        return TextCommandResult.Success();
+    }
 
-        // Loads the target chunk first and moves the player afterwards.
-        player.Entity.TeleportToDouble(point.X, point.Y, point.Z);
+    private void OnTeleported(IServerPlayer player, TeleportResult result)
+    {
+        if (result == TeleportResult.NoSafePlace)
+        {
+            player.Tell("back-unsafe", config.SafeSearchRadius);
+            return;
+        }
 
         lastUseMs[player.PlayerUID] = api.World.ElapsedMilliseconds;
         if (config.OneUsePerDeath) player.RemoveModdata(StorageKey);
-
-        return TextCommandResult.Success(player.Translate("back-success"));
+        player.Tell(result == TeleportResult.Exact ? "back-success" : "back-success-near");
     }
 
     private int RemainingCooldownSeconds(IServerPlayer player)

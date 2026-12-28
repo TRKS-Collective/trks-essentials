@@ -10,7 +10,7 @@
   <a href="https://github.com/TRKS-Collective/trks-essentials/releases"><img src="https://img.shields.io/github/v/release/TRKS-Collective/trks-essentials?include_prereleases&amp;label=Version&amp;color=f08c00&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTAuOTA0MiAyLjEwMDI1TDIwLjgwMzcgMy41MTQ0NkwyMi4yMTc5IDEzLjQxNEwxMy4wMjU1IDIyLjYwNjNDMTIuNjM1IDIyLjk5NjkgMTIuMDAxOSAyMi45OTY5IDExLjYxMTMgMjIuNjA2M0wxLjcxMTg0IDEyLjcwNjlDMS4zMjEzMSAxMi4zMTYzIDEuMzIxMzEgMTEuNjgzMiAxLjcxMTg0IDExLjI5MjZMMTAuOTA0MiAyLjEwMDI1Wk0xMS42MTEzIDQuMjIxNTdMMy44MzMxNiAxMS45OTk3TDEyLjMxODQgMjAuNDg1TDIwLjA5NjYgMTIuNzA2OUwxOS4wMzYgNS4yODIyM0wxMS42MTEzIDQuMjIxNTdaTTEzLjczMjcgMTAuNTg1NUMxMi45NTE2IDkuODA0NDggMTIuOTUxNiA4LjUzODE1IDEzLjczMjcgNy43NTcxQzE0LjUxMzcgNi45NzYwNiAxNS43OCA2Ljk3NjA2IDE2LjU2MTEgNy43NTcxQzE3LjM0MjEgOC41MzgxNSAxNy4zNDIxIDkuODA0NDggMTYuNTYxMSAxMC41ODU1QzE1Ljc4IDExLjM2NjYgMTQuNTEzNyAxMS4zNjY2IDEzLjczMjcgMTAuNTg1NVoiLz48L3N2Zz4%3D" alt="Version"></a>
   <a href="https://github.com/TRKS-Collective/trks-essentials/releases"><img src="https://img.shields.io/github/downloads/TRKS-Collective/trks-essentials/total?label=Downloads&amp;color=0ea5d9&amp;style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTMgMTBIMThMMTIgMTZMNiAxMEgxMVYzSDEzVjEwWk00IDE5SDIwVjEySDIyVjIwQzIyIDIwLjU1MjMgMjEuNTUyMyAyMSAyMSAyMUgzQzIuNDQ3NzIgMjEgMiAyMC41NTIzIDIgMjBWMTJINFYxOVoiLz48L3N2Zz4%3D" alt="Downloads"></a>
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
-  <img src="https://img.shields.io/badge/Seite-nur_Server-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: nur Server">
+  <img src="https://img.shields.io/badge/Seite-Server,_beim_Spieler_optional-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
 </p>
@@ -27,17 +27,27 @@
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> /back</h3>
-      <p>Bringt dich an die Stelle zurück, an der du zuletzt gestorben bist. Der Punkt wird gespeichert und übersteht Neustarts.</p>
+      <p>Bringt dich an die Stelle zurück, an der du zuletzt gestorben bist, oder an den nächsten sicheren Platz, wenn dort Lava, Wasser oder Feuer ist.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Module</h3>
-      <p>Jede Funktion hat einen eigenen Schalter und eigene Einstellungen, alles in einer Datei.</p>
+      <h3><img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> Homes</h3>
+      <p>Speichere so viele Orte, wie du willst, und kehre mit <code>/home</code> zu ihnen zurück.</p>
     </td>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Nur auf dem Server</h3>
-      <p>Nur der Server braucht die Mod, Mitspieler installieren nichts. Läuft auch im Einzelspieler.</p>
+      <h3><img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Sortieren</h3>
+      <p>Stapelt und sortiert Taschen, Truhen und Gefäße mit der mittleren Maustaste oder <code>/sort</code>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte teilen</h3>
+      <p>Schicke einen Wegpunkt oder deine ganze Karte an einen Spieler oder eine Gruppe.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Module</h3>
+      <p>Jede Funktion hat einen eigenen Schalter und eigene Einstellungen, alles in einer Datei.</p>
     </td>
   </tr>
 </table>
@@ -47,6 +57,7 @@
 1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) herunterladen und in den `Mods`-Ordner des Servers legen, im Einzelspieler unter `VintagestoryData/Mods`.
 2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
 3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
+4. Mitspieler brauchen die Mod nur für die mittlere Maustaste. Ohne sie können sie trotzdem beitreten und alle Befehle nutzen, auch `/sort`.
 
 > [!NOTE]
 > Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.
@@ -60,13 +71,51 @@ Gib `/afk` ein und bleib 5 Sekunden stehen. Alle auf dem Server sehen, dass du A
 - Kreaturen greifen dich nicht an.
 - Ist die Mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate) installiert, steht auch ihr Durst still. Nötig ist sie nicht.
 
-Bewegen, Klicken, einen Block abbauen, platzieren oder benutzen, `/afk` oder `/back` beendet es. In der Luft, beim Schwimmen, Reiten oder Brennen und kurz nach erlittenem Schaden kannst du `/afk` nicht starten.
+Bewegen, Klicken, einen Block abbauen, platzieren oder benutzen, `/afk`, `/back` oder `/home` beendet es. In der Luft, beim Schwimmen, Reiten oder Brennen und kurz nach erlittenem Schaden kannst du `/afk` nicht starten.
 
 ## <img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> /back
 
-- Es zählt der letzte Tod. Du landest genau dort. Wer in Lava gestorben ist, landet wieder in Lava.
+- Es zählt der letzte Tod. Kannst du dort sicher stehen, landest du genau dort.
+- Sonst sucht die Mod den nächsten Platz mit festem Boden und ohne Lava, Wasser, Feuer oder Stacheln. Sie nimmt nur Plätze, die vom Todespunkt aus erreichbar sind, damit du nicht in einer geschlossenen Höhle landest.
+- Gibt es im Umkreis von 24 Blöcken keinen, zum Beispiel mitten im Meer, bleibst du, wo du bist, und `/back` sagt dir das.
 - Sitzt du auf einem Reittier oder in einem Boot, kommt es mit.
 - In andere Dimensionen und aus ihnen heraus funktioniert `/back` nicht.
+
+## <img src="docs/icons/home.svg" width="24" height="24" align="top" alt=""> Homes
+
+| Befehl | Was er macht |
+|---|---|
+| `/sethome {name}` | Speichert den Ort, an dem du stehst. Ohne Namen heißt er `home1`, `home2` und so weiter. |
+| `/home {name}` | Teleportiert dich dorthin. Hast du nur ein Home, brauchst du den Namen nicht. |
+| `/delhome {name}` | Löscht ein Home. |
+| `/listhome` | Zeigt alle deine Homes. |
+
+- Jeden Namen gibt es pro Spieler nur einmal, `Base` und `base` gelten als gleich. Willst du ein Home verlegen, lösche es zuerst.
+- Namen dürfen bis zu 32 Buchstaben, Zahlen, `_` und `-` haben.
+- Auch `/home` meidet Lava, Wasser und Wände, genau wie `/back`.
+
+## <img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Sortieren
+
+Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste. Die Mod legt gleiche Gegenstände zusammen und sortiert alles. In den Steuerungseinstellungen des Spiels kannst du eine andere Taste wählen. Dafür muss die Mod auch bei dir installiert sein.
+
+`/sort` macht dasselbe, ohne dass du die Mod brauchst: Es sortiert die geöffnete Truhe, oder deine Taschen, wenn nichts geöffnet ist.
+
+- Es funktioniert bei getragenen Taschen, Truhen, Gefäßen, Körben und Taschen an Tieren oder auf dem Boden. Taschen aus anderen Mods gehen auch, wenn sie das normale Taschensystem des Spiels nutzen.
+- Die Schnellleiste, das Handwerksfeld und Plätze mit festem Zweck, etwa in Öfen, Fässern und Mühlen, bleiben unverändert.
+- Spezielle Taschen behalten ihren Inhalt: Erze kommen zuerst in die Bergbautasche.
+- Im Kreativmodus kopiert die mittlere Maustaste weiterhin den Stapel. `/sort` geht dort.
+
+> [!TIP]
+> Wir empfehlen dazu [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks). Es erhöht die Stapelgrößen, und das Sortieren nutzt sie automatisch. Nötig ist es nicht.
+
+## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte teilen
+
+`/wp-share {all|id} {Spieler|Gruppe}` kopiert Wegpunkte auf die Karte eines anderen Spielers oder aller Mitglieder einer Gruppe.
+
+- Die `id` ist die Nummer aus `/waypoint list`. `/wp-share 0 Ben` teilt den ersten, `/wp-share all Ben` teilt alle.
+- Teilen kannst du nur mit Gruppen, in denen du Mitglied bist. Auch Spieler, die gerade offline sind, bekommen die Wegpunkte.
+- Was schon auf der Karte des anderen steht, kommt nicht doppelt dazu.
+- Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
@@ -84,7 +133,21 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
     "Enabled": true,
     "RequiredPrivilege": "chat",
     "CooldownSeconds": 0,
-    "OneUsePerDeath": false
+    "OneUsePerDeath": false,
+    "SafeSearchRadius": 24
+  },
+  "Homes": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat",
+    "MaxHomes": 0,
+    "CooldownSeconds": 0
+  },
+  "Sort": {
+    "Enabled": true
+  },
+  "WaypointShare": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat"
   },
   "JoinMessage": true,
   "UpdateCheck": true
@@ -101,6 +164,14 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
 | `Back.RequiredPrivilege` | `chat` | Recht, das man für `/back` braucht. `chat` haben alle, `tp` normalerweise nur Admins. |
 | `Back.CooldownSeconds` | `0` | Wartezeit zwischen zwei Benutzungen. |
 | `Back.OneUsePerDeath` | `false` | Bei `true` geht `/back` pro Tod nur einmal. |
+| `Back.SafeSearchRadius` | `24` | So viele Blöcke um den Todespunkt werden nach einem sicheren Platz abgesucht. Höchstens 48. |
+| `Homes.Enabled` | `true` | Schaltet die Homes an oder aus. |
+| `Homes.RequiredPrivilege` | `chat` | Recht, das man für die Home-Befehle braucht. |
+| `Homes.MaxHomes` | `0` | So viele Homes kann ein Spieler speichern. `0` heißt unbegrenzt. |
+| `Homes.CooldownSeconds` | `0` | Wartezeit zwischen zwei Benutzungen von `/home`. |
+| `Sort.Enabled` | `true` | Schaltet das Sortieren an oder aus. |
+| `WaypointShare.Enabled` | `true` | Schaltet `/wp-share` an oder aus. |
+| `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für `/wp-share` braucht. |
 | `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
 | `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
 

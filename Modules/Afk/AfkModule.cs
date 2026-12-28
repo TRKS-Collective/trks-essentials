@@ -47,7 +47,7 @@ public sealed class AfkModule : IEssentialsModule
 
     public string Name => "AFK";
     public bool Enabled => config.Enabled;
-    public string Command => "afk";
+    public string[] Commands => ["afk"];
     public string StandaloneModId => "afkmod";
 
     public void Start()
@@ -56,7 +56,7 @@ public sealed class AfkModule : IEssentialsModule
         protection.Apply();
         FreezeOtherMods();
 
-        api.ChatCommands.Create(Command)
+        api.ChatCommands.Create("afk")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:afk-description"))
             .RequiresPrivilege(Privilege.chat)
             .RequiresPlayer()
@@ -86,7 +86,7 @@ public sealed class AfkModule : IEssentialsModule
     /// <summary>Ends AFK or the wait for it, if there is one.</summary>
     public void Interrupt(IServerPlayer player)
     {
-        if (pendingUntilMs.Remove(player.PlayerUID)) Tell(player, "afk-cancelled");
+        if (pendingUntilMs.Remove(player.PlayerUID)) player.Tell("afk-cancelled");
         End(player);
     }
 
@@ -175,7 +175,7 @@ public sealed class AfkModule : IEssentialsModule
     private void OnDamaged(string uid)
     {
         lastDamageMs[uid] = api.World.ElapsedMilliseconds;
-        if (pendingUntilMs.Remove(uid) && api.World.PlayerByUid(uid) is IServerPlayer player) Tell(player, "afk-cancelled");
+        if (pendingUntilMs.Remove(uid) && api.World.PlayerByUid(uid) is IServerPlayer player) player.Tell("afk-cancelled");
     }
 
     private void OnDisconnect(IServerPlayer player)
@@ -210,11 +210,8 @@ public sealed class AfkModule : IEssentialsModule
 
     private void Announce(IServerPlayer player, string key)
     {
-        foreach (var receiver in api.World.AllOnlinePlayers.OfType<IServerPlayer>()) Tell(receiver, key, player.PlayerName);
+        foreach (var receiver in api.World.AllOnlinePlayers.OfType<IServerPlayer>()) receiver.Tell(key, player.PlayerName);
     }
-
-    private static void Tell(IServerPlayer player, string key, params object[] args)
-        => player.SendMessage(GlobalConstants.GeneralChatGroup, player.Translate(key, args), EnumChatType.Notification);
 
     private static TextCommandResult Fail(IServerPlayer player, string key, params object[] args)
         => TextCommandResult.Error(player.Translate(key, args), key);

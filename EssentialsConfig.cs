@@ -1,5 +1,8 @@
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
+using TrksEssentials.Modules.Homes;
+using TrksEssentials.Modules.Sort;
+using TrksEssentials.Modules.WaypointShare;
 
 namespace TrksEssentials;
 
@@ -9,6 +12,12 @@ public class EssentialsConfig
     public AfkConfig Afk { get; set; } = new();
 
     public BackConfig Back { get; set; } = new();
+
+    public HomesConfig Homes { get; set; } = new();
+
+    public SortConfig Sort { get; set; } = new();
+
+    public WaypointShareConfig WaypointShare { get; set; } = new();
 
     /// <summary>Shows the list of TRKS mods with their versions and links in chat when an admin joins.</summary>
     public bool JoinMessage { get; set; } = true;

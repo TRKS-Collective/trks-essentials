@@ -12,4 +12,7 @@ public class BackConfig
 
     /// <summary>If true, every death can be returned to only once.</summary>
     public bool OneUsePerDeath { get; set; } = false;
+
+    /// <summary>How many blocks around the death point are searched for a safe place. At most 48.</summary>
+    public int SafeSearchRadius { get; set; } = 24;
 }

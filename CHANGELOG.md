@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- New module Homes: `/sethome`, `/home`, `/delhome` and `/listhome`.
+- New module Sort: stacks and sorts bags, chests and vessels with the middle mouse button (or another key) or with `/sort`.
+- New module Waypoint sharing: `/wp-share` copies waypoints to a player or a group.
+- `/back` looks for the nearest safe place instead of returning players into lava, water, fire or walls.
+- The mod can now be installed on the client too. Only the middle mouse button needs it, players without the mod can still join.
+
 ## 0.2.0
 
 - AFK module: supports the mod Hydrate or Diedrate. Its thirst stands still while a player is AFK. The mod stays optional.

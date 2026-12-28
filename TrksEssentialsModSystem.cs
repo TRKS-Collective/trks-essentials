@@ -4,7 +4,11 @@ using System.Linq;
 using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
+using TrksEssentials.Modules.Homes;
+using TrksEssentials.Modules.Sort;
+using TrksEssentials.Modules.WaypointShare;
 using TrksEssentials.Shared;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 
@@ -21,8 +25,7 @@ public class TrksEssentialsModSystem : ModSystem
 
     private readonly List<IEssentialsModule> running = new();
     private UpdateCheck? updateCheck;
-
-    public override bool ShouldLoad(EnumAppSide forSide) => forSide == EnumAppSide.Server;
+    private SortClient? sortClient;
 
     // After TRKS Stacks (10), so its switch for update notifications controls the check that all TRKS mods share.
     public override double ExecuteOrder() => 11;
@@ -39,6 +42,13 @@ public class TrksEssentialsModSystem : ModSystem
         if (config.UpdateCheck) updateCheck.Start();
     }
 
+    /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
+    public override void StartClientSide(ICoreClientAPI api)
+    {
+        sortClient = new SortClient(api);
+        sortClient.Start();
+    }
+
     public override void Dispose()
     {
         foreach (var module in running) module.Dispose();
@@ -49,27 +59,35 @@ public class TrksEssentialsModSystem : ModSystem
     private IEssentialsModule[] CreateModules(ICoreServerAPI api, EssentialsConfig config)
     {
         var afk = new AfkModule(api, config.Afk, Mod.Logger);
-        var back = new BackModule(api, config.Back);
+        var teleport = new SafeTeleport(api);
 
-        // Otherwise a protected player could travel to a dangerous death point and stay protected there.
-        back.Teleporting += afk.Interrupt;
+        // Otherwise a protected player could travel to a dangerous place and stay protected there.
+        teleport.Teleporting += afk.Interrupt;
 
-        return [afk, back];
+        return
+        [
+            afk,
+            new BackModule(api, config.Back, teleport),
+            new HomesModule(api, config.Homes, teleport),
+            new SortModule(api, config.Sort),
+            new WaypointShareModule(api, config.WaypointShare)
+        ];
     }
 
     private void TryStart(ICoreServerAPI api, IEssentialsModule module)
     {
         if (!module.Enabled) return;
 
-        if (api.ModLoader.IsModEnabled(module.StandaloneModId))
+        if (module.StandaloneModId != null && api.ModLoader.IsModEnabled(module.StandaloneModId))
         {
             Mod.Logger.Warning("Module {0} stays off, because the standalone mod \"{1}\" is installed. Remove that mod to use the module.", module.Name, module.StandaloneModId);
             return;
         }
 
-        if (api.ChatCommands.Get(module.Command) != null)
+        var taken = module.Commands.FirstOrDefault(command => api.ChatCommands.Get(command) != null);
+        if (taken != null)
         {
-            Mod.Logger.Warning("Module {0} stays off, because another mod already uses /{1}.", module.Name, module.Command);
+            Mod.Logger.Warning("Module {0} stays off, because another mod already uses /{1}.", module.Name, taken);
             return;
         }
 
@@ -94,6 +112,9 @@ public class TrksEssentialsModSystem : ModSystem
             var config = api.LoadModConfig<EssentialsConfig>(ConfigFile) ?? new EssentialsConfig();
             config.Afk ??= new();
             config.Back ??= new();
+            config.Homes ??= new();
+            config.Sort ??= new();
+            config.WaypointShare ??= new();
             api.StoreModConfig(config, ConfigFile);
             return config;
         }
