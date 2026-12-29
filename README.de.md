@@ -77,7 +77,9 @@
 
 `/help essentials` zeigt alle Befehle der Mod mit kurzer Beschreibung. `/essentials` zeigt dieselbe Liste.
 
-Ist die Mod auch bei dir installiert, hilft der Chat, während du einen dieser Befehle tippst. Eine Liste über dem Chat zeigt, was passt, zum Beispiel Wegpunkte, Spieler und Gruppen für `/wp-share` oder deine Homes für `/home`. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
+Ist die Mod auch bei dir installiert, hilft der Chat, während du einen Befehl tippst, auch bei Befehlen des Spiels und anderer Mods. Eine Liste über dem Chat zeigt, was passt: Befehle, Unterbefehle, Spieler, Rollen, Gruppen und Gegenstände, dazu deine Wegpunkte für `/wp-share` oder deine Homes für `/home`. Angeboten wird nur, was du auch benutzen darfst. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
+
+Ist die Mod bei dir installiert, gehen alle Befehle der TRKS-Mods auch mit einem Punkt: `.party` ist dasselbe wie `/party`. Punkt-Befehle des Spiels, zum Beispiel `.reconnect`, bleiben, wie sie sind.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 

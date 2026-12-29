@@ -1,12 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Vintagestory.API.Client;
+using Vintagestory.API.Common;
 using Vintagestory.Client.NoObf;
 
 namespace TrksEssentials.Shared.ChatCompletion;
 
 /// <summary>
-/// Client part: shows the possible words above the chat while the player types a command of this mod. Tab takes the first
+/// Client part: shows the possible words above the chat while the player types a command, with a slash or a dot. Tab takes the first
 /// one, Tab again the next one. For all other texts Tab keeps its normal function, which is closing the chat.
 /// </summary>
 public class CompletionClient : IDisposable
@@ -14,6 +16,7 @@ public class CompletionClient : IDisposable
     private const int PollMs = 50;
 
     private readonly ICoreClientAPI api;
+    private readonly DotCommands dotCommands;
     private IClientNetworkChannel? channel;
     private CompletionHud? hud;
 
@@ -22,9 +25,10 @@ public class CompletionClient : IDisposable
     private int chosen = -1;
     private string finishedText = "";
 
-    public CompletionClient(ICoreClientAPI api)
+    public CompletionClient(ICoreClientAPI api, DotCommands dotCommands)
     {
         this.api = api;
+        this.dotCommands = dotCommands;
     }
 
     public void Start()
@@ -57,7 +61,7 @@ public class CompletionClient : IDisposable
         // After Tab the list stays as it was, so the next Tab can take the next word.
         if (chosen >= 0 && reply != null && text == TextWith(chosen)) return;
 
-        if (text.Length < 2 || text[0] != '/')
+        if (text.Length < 2 || text[0] is not ('/' or '.'))
         {
             Forget();
             return;
@@ -66,10 +70,48 @@ public class CompletionClient : IDisposable
         // The old list stays on the screen until the answer arrives, otherwise it would flicker with every letter.
         reply = null;
         chosen = -1;
-        channel.SendPacket(new CompletionRequest { Text = text });
+
+        // The server knows its own commands. The ones with a dot belong to the game of the player.
+        string? request = text[0] == '/' ? text : text.Contains(' ') ? dotCommands.WithSlash(text) : null;
+        if (request != null) channel.SendPacket(new CompletionRequest { Text = request });
+        else ShowLocal(text);
+    }
+
+    private void ShowLocal(string text)
+    {
+        try
+        {
+            Show(CompletionReply.For(text, typed => SuggestLocal(text, typed)));
+        }
+        catch (Exception e)
+        {
+            // Commands of other mods can fail here.
+            api.Logger.VerboseDebug("[trksessentials] No completion for \"{0}\": {1}", text, e.Message);
+            Forget();
+        }
+    }
+
+    private IEnumerable<Suggestion> SuggestLocal(string text, string typed)
+    {
+        var caller = Caller.FromPlayer(api.World.Player);
+        if (!text.Contains(' '))
+        {
+            return CommandTree.SuggestCommands(api, caller, ".")
+                .Concat(dotCommands.Names.Select(name => new Suggestion("." + name)))
+                .OrderBy(suggestion => suggestion.Value, StringComparer.OrdinalIgnoreCase);
+        }
+
+        string[] words = text[1..^typed.Length].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return words.Length == 0 ? [] : CommandTree.SuggestArguments(api, caller, words, typed);
     }
 
     private void OnReply(CompletionReply newReply)
+    {
+        if (lastText.StartsWith('.') && newReply.Text == dotCommands.WithSlash(lastText)) newReply.Text = lastText;
+        Show(newReply);
+    }
+
+    private void Show(CompletionReply newReply)
     {
         if (newReply.Text != lastText || FocusedChat() is not { } chat) return;
 

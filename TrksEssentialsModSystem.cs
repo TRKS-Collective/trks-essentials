@@ -28,6 +28,7 @@ public class TrksEssentialsModSystem : ModSystem
 
     private readonly List<IEssentialsModule> running = new();
     private UpdateCheck? updateCheck;
+    private ClientPresence? clients;
     private ShareClient? shareClient;
     private PartyClient? partyClient;
     private CompletionClient? completionClient;
@@ -39,6 +40,8 @@ public class TrksEssentialsModSystem : ModSystem
     {
         var config = LoadConfig(api);
         foreach (var module in CreateModules(api, config)) TryStart(api, module);
+        clients!.Commands = [.. running.SelectMany(module => module.Commands), CommandHelp.Command];
+        if (api.ModLoader.IsModEnabled("trksstacks")) clients.Commands.Add("stacks");
         new CompletionServer(api, running);
         new CommandHelp(api, running, Mod.Info!.Version!).Start(Mod.Logger);
         Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
@@ -52,14 +55,15 @@ public class TrksEssentialsModSystem : ModSystem
     /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
-        ClientPresence.Announce(api);
+        var dotCommands = new DotCommands(api);
+        ClientPresence.Announce(api, dotCommands.SetNames);
         new SortClient(api).Start();
         new SessionClient(api, Mod.Logger).Start();
         shareClient = new ShareClient(api, Mod.Logger);
         shareClient.Start();
         partyClient = new PartyClient(api);
         partyClient.Start();
-        completionClient = new CompletionClient(api);
+        completionClient = new CompletionClient(api, dotCommands);
         completionClient.Start();
     }
 
@@ -77,7 +81,7 @@ public class TrksEssentialsModSystem : ModSystem
     {
         var afk = new AfkModule(api, config.Afk, Mod.Logger);
         var teleport = new SafeTeleport(api);
-        var clients = new ClientPresence(api);
+        clients = new ClientPresence(api);
 
         // Otherwise a protected player could travel to a dangerous place and stay protected there.
         teleport.Teleporting += afk.Interrupt;

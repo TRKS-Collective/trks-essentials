@@ -147,6 +147,7 @@
   "party-chat-members": "Members of {0}:",
   "party-chat-hint": "You can manage it with /group. Install TRKS Essentials in your own game to get the window.",
 
+  "completion-more": "{0} more, keep typing. Tab: take one",
   "completion-hint": "Tab: take it, Tab again: next one",
   "share-noreceiver": "Pick who should get them first.",
   "share-many": "Waypoints shared: {0}. Receivers with new entries: {1}, without: {2}",
@@ -156,7 +157,7 @@
   "reconnect-cancel": "Type /reconnect again to cancel",
 
   "help-description": "Shows all commands of TRKS Essentials",
-  "help-keys": "Keys: middle mouse button sorts, Ctrl+P opens the party. Tab completes names in the chat. For these you need the mod in your own game too.",
+  "help-keys": "Keys: middle mouse button sorts, Ctrl+P opens the party. Tab completes commands and names in the chat, and .party works just like /party. For these you need the mod in your own game too.",
   "help-afk": "Protects you while you are away",
   "syntax-afk": "",
   "help-back": "Takes you to your last death point",

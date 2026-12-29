@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3
+
+- The chat completes all commands: those of the game and of other mods too, with subcommands, players, roles, groups, items and more. It only offers what you are allowed to use.
+- All commands of the TRKS mods also work with a dot, for example `.party` or `.home`.
+- Fixed: `Ctrl+P` for the party window. Other keys could take it away, and a changed key saved by an older version stayed active. If you had chosen your own key for the party, set it once again.
+
 ## 0.4.2
 
 - The chat completes the commands of this mod: a list shows matching waypoints, players, groups and homes while you type, Tab takes one.

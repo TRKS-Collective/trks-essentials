@@ -15,6 +15,9 @@ namespace TrksEssentials.Shared;
 /// </summary>
 public class CommandHelp
 {
+    /// <summary>Name of the own command, and the word behind /help.</summary>
+    public const string Command = Topic;
+
     private const string Topic = "essentials";
 
     // Colours of the TRKS logo.

@@ -77,7 +77,9 @@
 
 `/help essentials` lists all commands of the mod with a short description. `/essentials` shows the same list.
 
-If the mod is installed on your side too, the chat helps while you type one of these commands. A list above the chat shows what fits, for example the waypoints, players and groups for `/wp-share` or your homes for `/home`. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
+If the mod is installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
+
+With the mod on your side, all commands of the TRKS mods also work with a dot: `.party` is the same as `/party`. Commands of the game with a dot, such as `.reconnect`, stay as they are.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 

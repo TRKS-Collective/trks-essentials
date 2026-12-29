@@ -44,7 +44,7 @@ public class CompletionHud : HudElement
         SingleComposer = capi.Gui.CreateCompo("trksessentials-completion", ElementBounds.Fixed(x, y, Width, height))
             .AddGameOverlay(ElementBounds.Fixed(0, 0, Width, height), GuiStyle.DialogStrongBgColor)
             .AddInteractiveElement(new RowList(capi, listBounds, () => { }), "list")
-            .AddStaticText(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:completion-hint"), CairoFont.WhiteDetailText(), hintBounds)
+            .AddStaticText(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:{(reply.More > 0 ? "completion-more" : "completion-hint")}", reply.More), CairoFont.WhiteDetailText(), hintBounds)
             .Compose(focusFirstElement: false);
 
         var list = (RowList)SingleComposer.GetElement("list");

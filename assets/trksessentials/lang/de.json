@@ -147,6 +147,7 @@
   "party-chat-members": "Mitglieder von {0}:",
   "party-chat-hint": "Verwalten kannst du sie mit /group. Das Fenster bekommst du, wenn du TRKS Essentials auch in deinem Spiel installierst.",
 
+  "completion-more": "{0} weitere, tipp weiter. Tab: übernehmen",
   "completion-hint": "Tab: übernehmen, nochmal Tab: nächster Vorschlag",
   "share-noreceiver": "Wähle zuerst aus, wer sie bekommen soll.",
   "share-many": "Wegpunkte geteilt: {0}. Empfänger mit neuen Einträgen: {1}, ohne: {2}",
@@ -156,7 +157,7 @@
   "reconnect-cancel": "Zum Abbrechen noch einmal /reconnect eingeben",
 
   "help-description": "Zeigt alle Befehle von TRKS Essentials",
-  "help-keys": "Tasten: Mittlere Maustaste sortiert, Strg+P öffnet die Party. Tab ergänzt Namen im Chat. Dafür brauchst du die Mod auch in deinem Spiel.",
+  "help-keys": "Tasten: Mittlere Maustaste sortiert, Strg+P öffnet die Party. Tab ergänzt Befehle und Namen im Chat, und .party geht genauso wie /party. Dafür brauchst du die Mod auch in deinem Spiel.",
   "help-afk": "Schützt dich, solange du weg bist",
   "syntax-afk": "",
   "help-back": "Bringt dich zu deinem letzten Todespunkt",

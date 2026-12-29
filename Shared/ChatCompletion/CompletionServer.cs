@@ -7,16 +7,9 @@ using Vintagestory.API.Server;
 
 namespace TrksEssentials.Shared.ChatCompletion;
 
-/// <summary>One possible word.</summary>
-/// <param name="Value">What is written into the chat.</param>
-/// <param name="Hint">Shown next to it.</param>
-/// <param name="SearchHint">Whether typing a part of the hint finds it too, for example the title of a waypoint.</param>
-public sealed record Suggestion(string Value, string Hint = "", bool SearchHint = false);
-
-/// <summary>Answers what a command of this mod could continue with. The modules know the words, see IEssentialsModule.Suggest.</summary>
+/// <summary>Answers what a command with a slash could continue with. For the commands of this mod the modules know the words, see IEssentialsModule.Suggest.</summary>
 public class CompletionServer
 {
-    private const int MaxSuggestions = 8;
     private const int MaxTextLength = 200;
 
     private readonly ICoreServerAPI api;
@@ -36,40 +29,29 @@ public class CompletionServer
     {
         string text = request.Text ?? "";
         if (text.Length > MaxTextLength || !text.StartsWith('/')) return;
-
-        int start = text.LastIndexOf(' ') + 1;
-        string typed = text[start..];
-        var found = (start == 0 ? SuggestCommands(player) : SuggestArguments(player, text[1..start]))
-            .Where(suggestion => Matches(suggestion, typed))
-            .OrderByDescending(suggestion => suggestion.Value.StartsWith(typed, StringComparison.OrdinalIgnoreCase)) // Keeps the order apart from that.
-            .Take(MaxSuggestions)
-            .ToList();
-
-        channel.SendPacket(new CompletionReply
+        try
         {
-            Text = text,
-            Start = start,
-            Values = found.Select(suggestion => suggestion.Value).ToList(),
-            Hints = found.Select(suggestion => suggestion.Hint).ToList()
-        }, player);
+            channel.SendPacket(CompletionReply.For(text, typed => Suggest(player, text, typed)), player);
+        }
+        catch (Exception e)
+        {
+            // Commands of other mods can fail here, and the game would disconnect the player for it.
+            api.Logger.VerboseDebug("[trksessentials] No completion for \"{0}\": {1}", text, e.Message);
+        }
     }
 
-    private static bool Matches(Suggestion suggestion, string typed)
-        => suggestion.Value.Contains(typed, StringComparison.OrdinalIgnoreCase)
-            || suggestion.SearchHint && suggestion.Hint.Contains(typed, StringComparison.OrdinalIgnoreCase);
-
-    private IEnumerable<Suggestion> SuggestCommands(IServerPlayer player)
-        => modules.SelectMany(module => module.Commands).Where(command => MayUse(player, command)).Select(command => new Suggestion("/" + command));
-
-    private IEnumerable<Suggestion> SuggestArguments(IServerPlayer player, string before)
+    private IEnumerable<Suggestion> Suggest(IServerPlayer player, string text, string typed)
     {
-        string[] words = before.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var caller = Caller.FromPlayer(player);
+        if (!text.Contains(' ')) return CommandTree.SuggestCommands(api, caller, "/");
+
+        string[] words = text[1..^typed.Length].Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (words.Length == 0) return [];
 
+        // The modules know more than the game, for example the titles of waypoints.
         string command = words[0].ToLowerInvariant();
         var module = modules.FirstOrDefault(module => module.Commands.Contains(command));
-        return module != null && MayUse(player, command) ? module.Suggest(player, command, words[1..]) : [];
+        if (module == null) return CommandTree.SuggestArguments(api, caller, words, typed);
+        return api.ChatCommands.Get(command)?.IsAvailableTo(caller) == true ? module.Suggest(player, command, words[1..]) : [];
     }
-
-    private bool MayUse(IServerPlayer player, string command) => api.ChatCommands.Get(command)?.IsAvailableTo(Caller.FromPlayer(player)) == true;
 }
