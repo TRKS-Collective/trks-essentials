@@ -42,7 +42,7 @@ public sealed class AfkModule : IEssentialsModule
         this.api = api;
         this.config = config;
         this.logger = logger;
-        protection = new AfkProtection(afk.Contains, OnDamaged, logger);
+        protection = new AfkProtection(api, afk.Contains, OnDamaged, logger);
     }
 
     public string Name => "AFK";
