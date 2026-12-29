@@ -12,6 +12,7 @@
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
   <img src="https://img.shields.io/badge/Seite-Server,_beim_Spieler_optional-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Seite: Server, beim Spieler optional">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Komm_dazu-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Komm dazu"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
 </p>
 
@@ -34,11 +35,13 @@ Was wo funktioniert:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
-| **Gilden** | `/guild` mit allen Unterbefehlen | + Gildenfenster (`Strg+P`), Lebensanzeige, farbige Namen |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
-| **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.guild` geht wie `/guild` |
+| **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
 
 Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+
+> [!IMPORTANT]
+> **Du suchst die Gilden?** Seit 0.6.1 sind sie eine eigene Mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). Wenn du von 0.5.0 oder 0.6.0 aktualisierst, installiere sie zusammen mit dieser Version auf dem Server. Gilden, Ränge, Homes und ihre Einstellungen werden übernommen. Installierst du sie nicht, bleiben sie in der Welt gespeichert.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Funktionen
 
@@ -75,8 +78,8 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Gilden</h3>
-      <p>Eigene Ränge mit Rechten, Gilden-Homes, Allianzen und Farben, in einem Fenster.</p>
+      <h3><img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Hilfe im Chat</h3>
+      <p><code>Tab</code> ergänzt alle Befehle, auch die des Spiels und anderer Mods.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Module</h3>
@@ -101,7 +104,7 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
 
 Ist die Mod auch bei dir installiert, hilft der Chat, während du einen Befehl tippst, auch bei Befehlen des Spiels und anderer Mods. Eine Liste über dem Chat zeigt, was passt: Befehle, Unterbefehle, Spieler, Rollen, Gruppen und Gegenstände, dazu deine Wegpunkte für `/wp-share` oder deine Homes für `/home`. Angeboten wird nur, was du auch benutzen darfst. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
 
-Ist die Mod bei dir installiert, gehen alle Befehle der TRKS-Mods auch mit einem Punkt: `.guild` ist dasselbe wie `/guild`. Punkt-Befehle des Spiels, zum Beispiel `.reconnect`, bleiben, wie sie sind.
+Ist die Mod bei dir installiert, gehen alle Befehle der TRKS-Mods auch mit einem Punkt: `.home` ist dasselbe wie `/home`. Punkt-Befehle des Spiels, zum Beispiel `.reconnect`, bleiben, wie sie sind.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 
@@ -113,7 +116,7 @@ Gib `/afk` ein und bleib 5 Sekunden stehen. Alle auf dem Server sehen, dass du A
 - Ist die Mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate) installiert, steht auch ihr Durst still. Nötig ist sie nicht.
 - AFK-Spieler werden beim Überspringen der Nacht nicht mitgezählt. Alle übrigen Spieler müssen schlafen.
 
-Bewegen, Klicken, einen Block abbauen, platzieren oder benutzen, `/afk`, `/back` oder `/home` beendet es. In der Luft, beim Schwimmen, Reiten oder Brennen und kurz nach erlittenem Schaden kannst du `/afk` nicht starten.
+Bewegen, Klicken, einen Block abbauen, platzieren oder benutzen, `/afk`, `/back` oder `/home` beendet es, ebenso der Teleport zu einem Gilden-Home von TRKS Guilds. In der Luft, beim Schwimmen, Reiten oder Brennen und kurz nach erlittenem Schaden kannst du `/afk` nicht starten.
 
 ## <img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> /back
 
@@ -168,48 +171,6 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
 
-## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Gilden
-
-Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kannst du in den Steuerungseinstellungen des Spiels ändern. `/party` aus älteren Versionen geht weiterhin.
-
-| Reiter | Was du dort machen kannst |
-|---|---|
-| Mitglieder | Alle sehen, mit Rang, Leben und ob sie online sind. Ränge geben, Mitglieder entfernen, die Leitung übergeben. |
-| Einladungen | Spieler einladen, die online sind. Erhaltene Einladungen annehmen oder ablehnen. |
-| Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
-| Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
-| Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
-| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
-
-**Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
-
-**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. Unter Verwalten kannst du sie ausblenden.
-
-**Kurze Hinweise.** Im Gilden-Chat steht, wenn ein Mitglied stirbt, einen anderen Rang bekommt oder eine Allianz beginnt oder endet. Jeder kann das für sich ausschalten. Die Meldungen über Beitritt und Verlassen kommen vom Spiel und bleiben immer.
-
-**Gegen ständiges Wechseln.** Du kannst in einer Gilde gleichzeitig sein. Nachdem du eine verlassen oder aufgelöst hast, wartest du 24 Stunden, und innerhalb von sieben Tagen kannst du zwei neue Gilden betreten oder gründen. Wer entfernt wurde, muss nicht warten, für ihn zählt nur die Grenze von zwei. Das alles lässt sich in den Einstellungen ändern.
-
-**Gilden und Gruppen.**
-
-- Eine Gilde ist eine Spielergruppe des Spiels mit diesen Extras. Gruppenchat, Mitglieder auf der Karte, Grundstücke und verstärkte Blöcke funktionieren damit wie gewohnt.
-- Gewöhnliche Gruppen bleiben, wie sie sind, und du kannst sie weiterhin im Fenster verwalten. Ihr Besitzer kann sie mit einem Knopf zur Gilde machen. Das lässt sich nicht zurücknehmen. Wer in dem Moment keiner Gilde beitreten kann, bleibt als Gast im Chat und kann später beitreten.
-- `/group` hält sich bei Gilden an die Ränge. `/group op` geht dort nicht, nimm stattdessen `/guild rank`.
-- Admins können Spieler weiterhin mit `/group addplayer` und `/group removeplayer` in eine Gilde setzen oder herausnehmen. Stufe 3 macht jemanden zum Leiter, zum Beispiel wenn der alte nicht mehr spielt.
-- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster, deshalb sollte mindestens der Leiter die Mod auch bei sich installieren. Alles andere geht auch mit den Befehlen unten und mit `/group`.
-- Namen von Gilden dürfen nur A bis Z, Zahlen und `_` enthalten.
-
-| Befehl | Was er macht |
-|---|---|
-| `/guild` | Öffnet das Fenster. Ohne die Mod bei dir zeigt er die Mitglieder im Chat. |
-| `/guild home {Name}` | Teleportiert dich zu einem Gilden-Home. |
-| `/guild sethome {Name}`, `/guild delhome {Name}` | Setzt oder löscht ein Gilden-Home. |
-| `/guild create {Name}` | Gründet eine Gilde. |
-| `/guild convert` | Macht aus deiner Gruppe eine Gilde. |
-| `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
-| `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
-| `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
-| `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
-
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Verlassen und neu verbinden
 
 - `/quit` oder `/exit` trennt dich vom Server, genau wie der Knopf im Pausenmenü.
@@ -219,7 +180,7 @@ Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kann
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten nach einem Neustart des Servers, im Einzelspieler nach dem erneuten Laden der Welt.
+Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage` und `UpdateCheck` brauchen einen Neustart, ebenso eine neue Version der Mod.
 
 ```json
 {
@@ -249,15 +210,6 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
     "Enabled": true,
     "RequiredPrivilege": "chat"
   },
-  "Guild": {
-    "Enabled": true,
-    "ShowHealth": true,
-    "MaxHomes": 2,
-    "HomeCooldownSeconds": 0,
-    "MaxGuildsPerPlayer": 1,
-    "HoursBeforeNextGuild": 24.0,
-    "MaxNewGuildsPerWeek": 2
-  },
   "Session": {
     "Enabled": true
   },
@@ -284,13 +236,6 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
 | `Sort.Enabled` | `true` | Schaltet das Sortieren an oder aus. |
 | `WaypointShare.Enabled` | `true` | Schaltet `/wp-share`, `/wplist`, `/wpdel` und den Knopf in der Karte an oder aus. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für diese Befehle braucht. |
-| `Guild.Enabled` | `true` | Schaltet `/guild` und das Fenster an oder aus. `/group` bleibt immer. |
-| `Guild.ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
-| `Guild.MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
-| `Guild.HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
-| `Guild.MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
-| `Guild.HoursBeforeNextGuild` | `24` | Echte Stunden bis zur nächsten Gilde, nachdem man eine verlassen oder aufgelöst hat. `0` schaltet es aus. |
-| `Guild.MaxNewGuildsPerWeek` | `2` | Wie viele neue Gilden ein Spieler innerhalb von sieben Tagen betreten oder gründen kann. `0` heißt ohne Grenze. |
 | `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
 | `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
 | `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
@@ -320,6 +265,10 @@ dotnet build -c Release
 ```
 
 Die fertige Zip liegt danach in `Releases/`.
+
+## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Kontakt
+
+Fragen, Ideen oder ein Fehler? Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-essentials/issues) eröffnen.
 
 ## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> Lizenz
 

@@ -108,9 +108,6 @@ public class RowList : GuiElement
         onSelected();
     }
 
-    /// <summary>The line that stands for this value, or -1.</summary>
-    public int IndexOf(object value) => rows.FindIndex(row => row.Value.Equals(value));
-
     /// <summary>The same as a click on this line, but without sound and callback.</summary>
     public void Select(int index)
     {

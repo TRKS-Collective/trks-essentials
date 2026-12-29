@@ -5,6 +5,7 @@ using TrksEssentials.Shared;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
@@ -64,6 +65,9 @@ public sealed class AfkModule : IEssentialsModule
 
         tickListener = api.Event.RegisterGameTickListener(OnTick, TickMs);
         api.Event.PlayerDisconnect += OnDisconnect;
+
+        // Otherwise a protected player could travel to a dangerous place and stay protected there.
+        api.Event.RegisterEventBusListener(OnTeleporting, filterByEventName: SafeTeleport.TeleportingEvent);
         api.Event.PlayerDeath += OnDeath;
         api.Event.DidBreakBlock += OnBreakBlock;
         api.Event.DidPlaceBlock += OnPlaceBlock;
@@ -76,6 +80,7 @@ public sealed class AfkModule : IEssentialsModule
         protection.Remove();
         api.Event.UnregisterGameTickListener(tickListener);
         api.Event.PlayerDisconnect -= OnDisconnect;
+        api.Event.UnregisterEventBusListener(OnTeleporting);
         api.Event.PlayerDeath -= OnDeath;
         api.Event.DidBreakBlock -= OnBreakBlock;
         api.Event.DidPlaceBlock -= OnPlaceBlock;
@@ -188,6 +193,11 @@ public sealed class AfkModule : IEssentialsModule
     {
         pendingUntilMs.Remove(player.PlayerUID);
         EndSilently(player);
+    }
+
+    private void OnTeleporting(string eventName, ref EnumHandling handling, IAttribute data)
+    {
+        if (api.World.PlayerByUid((data as StringAttribute)?.value ?? "") is IServerPlayer player) Interrupt(player);
     }
 
     private void OnBreakBlock(IServerPlayer player, int oldBlockId, BlockSelection selection) => Interrupt(player);

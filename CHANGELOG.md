@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.1
+
+- The guilds are now their own mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). Install it on the server together with this version if you use them. Guilds, ranks, homes and settings are taken over. Without it they stay saved in the world, and admins get a hint in the chat.
+- `/reload essentials` for admins: reads the settings file again without a restart.
+- The chat also completes the commands of TRKS Guilds, and they work with a dot too.
+
+## 0.6.0
+
+- Players who are AFK no longer keep the others from sleeping through the night.
+
 ## 0.5.0
 
 - The party becomes a guild. `/guild` or `Ctrl+P` opens the window, `/party` still works. Ordinary groups stay as they are, their owner can turn them into a guild with one button.

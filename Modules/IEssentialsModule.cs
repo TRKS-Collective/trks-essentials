@@ -31,4 +31,9 @@ public interface IEssentialsModule : IDisposable
 
     /// <summary>Registers commands and events. If it throws, the module is disposed and stays off.</summary>
     void Start();
+
+    /// <summary>The settings have new values after "/reload essentials". Only needed for what was handed to the game at the start.</summary>
+    void OnSettingsChanged()
+    {
+    }
 }
