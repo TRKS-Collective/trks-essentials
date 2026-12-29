@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using TrksEssentials.Shared;
+using TrksEssentials.Shared.ChatCompletion;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
@@ -47,6 +48,11 @@ public sealed partial class HomesModule : IEssentialsModule
     public void Dispose()
     {
     }
+
+    public IEnumerable<Suggestion> Suggest(IServerPlayer player, string command, string[] arguments)
+        => command is "home" or "delhome" && arguments.Length == 0
+            ? Load(player).OrderBy(home => home.Name, StringComparer.OrdinalIgnoreCase).Select(home => new Suggestion(home.Name))
+            : [];
 
     private IChatCommand Register(string command, OnCommandDelegate handler)
         => api.ChatCommands.Create(command)

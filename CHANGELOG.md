@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.2
+
+- The chat completes the commands of this mod: a list shows matching waypoints, players, groups and homes while you type, Tab takes one.
+- The share window can send waypoints to several players and groups at once.
+- `/help essentials` (or `/essentials`) lists all commands in colour, in the language of the player.
+- `/reconnect` and the game's own `.reconnect` count down 3 seconds. Typing the command again cancels it.
+- Fixed: the key for the party window did nothing. The game already uses `P` for helmet visors and the night vision device, so it is `Ctrl+P` now.
+- The zip is now called `trks_essentials_v0.4.2.zip`. The update check understands the old and the new names.
+
+## 0.4.1
+
+- New module Party: a window (key P or `/party`) for the groups of the game. See who is online, invite, accept invitations, give and take operator rights, remove members, rename, leave and disband.
+- It uses the groups of the game itself, so `/group`, the group chat, the map and land claims all keep working with the same members.
+
+## 0.4.0
+
+- `/wplist` shows your waypoints, `/wplist shared` only the ones others shared with you, with their names.
+- `/wpdel` deletes one waypoint or all of them. Deleting all has to be confirmed.
+- `/wp-share` also shares with everyone who is online, and a part of the name is enough. If several names match, you pick one in the chat.
+- Share waypoints from the map: right-click a waypoint, then "Share ...". The window has a searchable list of all players and your groups.
+- New module Session: `/quit` and `/exit` leave the server, `/reconnect` leaves it and joins again.
+
 ## 0.3.0
 
 - New module Homes: `/sethome`, `/home`, `/delhome` and `/listhome`.

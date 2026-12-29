@@ -43,7 +43,17 @@
   <tr>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Shared waypoints</h3>
-      <p>Send one waypoint or your whole map to another player or a group.</p>
+      <p>Send one waypoint or your whole map to a player, a group or everyone, from the map or in the chat.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Leave and rejoin</h3>
+      <p><code>/quit</code> leaves the server, <code>/reconnect</code> joins it again after a short countdown.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party</h3>
+      <p>See, invite and manage your group in a window, built on the groups of the game.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Modules</h3>
@@ -56,11 +66,18 @@
 
 1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) and put it into the `Mods` folder of the server, or into `VintagestoryData/Mods` in single player.
 2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
-3. Start the game or server once. The settings file is created.
-4. Players only need the mod for the middle mouse button. Without it they can still join and use every command, including `/sort`.
+3. When you update, delete the old zip. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself.
+4. Start the game or server once. The settings file is created.
+5. Players only need the mod for the middle mouse button, for the party window, for completing names in the chat, for sharing from the map and for `/reconnect`. Without it they can still join and use all other commands, including `/sort`.
 
 > [!NOTE]
 > If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. Settings of the two single mods are not taken over.
+
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> All commands in the chat
+
+`/help essentials` lists all commands of the mod with a short description. `/essentials` shows the same list.
+
+If the mod is installed on your side too, the chat helps while you type one of these commands. A list above the chat shows what fits, for example the waypoints, players and groups for `/wp-share` or your homes for `/home`. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 
@@ -108,14 +125,46 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 > [!TIP]
 > We recommend [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks) with it. It raises the stack sizes, and sorting uses them automatically. You do not need it.
 
-## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Share waypoints
+## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Waypoints
 
-`/wp-share {all|id} {player|group}` copies waypoints to the map of another player or of all members of a group.
+| Command | What it does |
+|---|---|
+| `/wplist {all\|shared}` | Shows your waypoints with their numbers. With `shared` only the ones others shared with you. |
+| `/wpdel {id\|all}` | Deletes one waypoint. `/wpdel all` deletes all of them after you confirm with `/wpdel confirm`. |
+| `/wp-share {all\|id} {player\|group\|all}` | Copies one waypoint or all of them to the map of a player, of the members of a group, or of everyone who is online. |
 
-- The `id` is the number from `/waypoint list`. `/wp-share 0 Ben` shares the first one, `/wp-share all Ben` shares all of them.
-- You can only share with groups you are a member of. Players who are offline get the waypoints too.
+**On the map:** right-click a waypoint and choose "Share ...". A window opens where you can search and scroll through all players the server knows and your groups. Click several names to share with all of them at once, click a name again to take it out. `/wp-share` without a name opens the same window. For this the mod has to be installed on your side too.
+
+**In the chat:** `Tab` completes waypoints and names. Without it, a part of the name is enough. If `/wp-share 0 be` matches several names, nothing is shared yet. You get a list, click the right name and press Enter.
+
+- The `id` is the number from `/wplist`. `/wp-share 0 Ben` shares the first one, `/wp-share all Ben` shares all of them. After deleting one, the numbers behind it move up.
+- You can only share with groups you are a member of. Players who are offline get the waypoints too, except when you share with `all`.
 - What the other player already has on the map is not added twice.
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
+- Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
+
+## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party
+
+Press `Ctrl+P` or type `/party` to open the window. You can change the key in the controls settings of the game. `P` alone is taken by the game: it flips helmet visors and switches the night vision device.
+
+| Tab | What you can do there |
+|---|---|
+| Members | See everyone with rank and whether they are online. Owners give and take operator rights and remove members, operators can remove normal members. |
+| Invite | Invite players who are online. For owners and operators. |
+| Invitations | Accept or decline invitations you received. |
+| Manage | Found a new party, rename it, leave it or disband it. |
+
+- A party is a player group of the game, there is no second list. What you change with `/group` shows up in the window within a second, and the other way around. The group chat, group members on the map, land claims and reinforced blocks work with it as usual.
+- You can be in several groups and switch between them at the top. The mod remembers the one you chose last.
+- The rules of the game apply: names may only use A to Z, numbers and `_`, and only players who are online can be invited. An owner cannot leave in the window, only disband.
+- The window needs the mod on your side. Without it, `/party` lists the members in the chat, and you manage the group with `/group`.
+
+## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Leave and rejoin
+
+- `/quit` or `/exit` disconnects you from the server, just like the button in the pause menu.
+- `/reconnect` counts down 3 seconds, disconnects you and joins the same server again. Type it again to cancel.
+
+`/reconnect` needs the mod on your side. Without it, use the game's own `.reconnect` with a dot. With the mod, that one has the countdown too. `/quit` always works, but without the mod you see the game's screen for lost connections instead of the main menu. In single player `/quit` saves and closes the world, `/reconnect` is not available there.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
@@ -149,6 +198,12 @@ The file is `ModConfig/trksessentials.json` in the data folder. Changes apply af
     "Enabled": true,
     "RequiredPrivilege": "chat"
   },
+  "Party": {
+    "Enabled": true
+  },
+  "Session": {
+    "Enabled": true
+  },
   "JoinMessage": true,
   "UpdateCheck": true
 }
@@ -170,8 +225,10 @@ The file is `ModConfig/trksessentials.json` in the data folder. Changes apply af
 | `Homes.MaxHomes` | `0` | How many homes a player can save. `0` means no limit. |
 | `Homes.CooldownSeconds` | `0` | Wait between two uses of `/home`. |
 | `Sort.Enabled` | `true` | Switches sorting on or off. |
-| `WaypointShare.Enabled` | `true` | Switches `/wp-share` on or off. |
-| `WaypointShare.RequiredPrivilege` | `chat` | Privilege needed for `/wp-share`. |
+| `WaypointShare.Enabled` | `true` | Switches `/wp-share`, `/wplist`, `/wpdel` and the button on the map on or off. |
+| `WaypointShare.RequiredPrivilege` | `chat` | Privilege needed for these commands. |
+| `Party.Enabled` | `true` | Switches `/party` and its window on or off. `/group` always stays. |
+| `Session.Enabled` | `true` | Switches `/quit`, `/exit` and `/reconnect` on or off. |
 | `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
 | `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
 
@@ -184,7 +241,8 @@ Each module has its own folder in `Modules` and does not know the others.
 1. Create a folder `Modules/MyFeature` with a settings class that has `Enabled`, and a class that implements `IEssentialsModule`.
 2. Add the settings class to `EssentialsConfig.cs`.
 3. Create the module in `CreateModules` in `TrksEssentialsModSystem.cs`. If two modules have to work together, connect them there too, like `/back` and `/afk`.
-4. Add the texts to `en.json` and `de.json` in `assets/trksessentials/lang`.
+4. Add the texts to `en.json` and `de.json` in `assets/trksessentials/lang`. For every command, `help-command` and `syntax-command` fill the list in `/help essentials`.
+5. If the chat should complete the arguments of your commands, implement `Suggest`.
 
 The mod system takes care of the switch and of conflicts with other mods. If a module fails to start, the others keep running.
 

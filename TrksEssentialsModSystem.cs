@@ -5,9 +5,12 @@ using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Homes;
+using TrksEssentials.Modules.Party;
+using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.WaypointShare;
 using TrksEssentials.Shared;
+using TrksEssentials.Shared.ChatCompletion;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
@@ -25,7 +28,9 @@ public class TrksEssentialsModSystem : ModSystem
 
     private readonly List<IEssentialsModule> running = new();
     private UpdateCheck? updateCheck;
-    private SortClient? sortClient;
+    private ShareClient? shareClient;
+    private PartyClient? partyClient;
+    private CompletionClient? completionClient;
 
     // After TRKS Stacks (10), so its switch for update notifications controls the check that all TRKS mods share.
     public override double ExecuteOrder() => 11;
@@ -34,6 +39,8 @@ public class TrksEssentialsModSystem : ModSystem
     {
         var config = LoadConfig(api);
         foreach (var module in CreateModules(api, config)) TryStart(api, module);
+        new CompletionServer(api, running);
+        new CommandHelp(api, running, Mod.Info!.Version!).Start(Mod.Logger);
         Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
 
         if (!config.JoinMessage) return;
@@ -45,8 +52,15 @@ public class TrksEssentialsModSystem : ModSystem
     /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
-        sortClient = new SortClient(api);
-        sortClient.Start();
+        ClientPresence.Announce(api);
+        new SortClient(api).Start();
+        new SessionClient(api, Mod.Logger).Start();
+        shareClient = new ShareClient(api, Mod.Logger);
+        shareClient.Start();
+        partyClient = new PartyClient(api);
+        partyClient.Start();
+        completionClient = new CompletionClient(api);
+        completionClient.Start();
     }
 
     public override void Dispose()
@@ -54,12 +68,16 @@ public class TrksEssentialsModSystem : ModSystem
         foreach (var module in running) module.Dispose();
         running.Clear();
         updateCheck?.Dispose();
+        shareClient?.Dispose();
+        partyClient?.Dispose();
+        completionClient?.Dispose();
     }
 
     private IEssentialsModule[] CreateModules(ICoreServerAPI api, EssentialsConfig config)
     {
         var afk = new AfkModule(api, config.Afk, Mod.Logger);
         var teleport = new SafeTeleport(api);
+        var clients = new ClientPresence(api);
 
         // Otherwise a protected player could travel to a dangerous place and stay protected there.
         teleport.Teleporting += afk.Interrupt;
@@ -70,7 +88,9 @@ public class TrksEssentialsModSystem : ModSystem
             new BackModule(api, config.Back, teleport),
             new HomesModule(api, config.Homes, teleport),
             new SortModule(api, config.Sort),
-            new WaypointShareModule(api, config.WaypointShare)
+            new WaypointShareModule(api, config.WaypointShare, clients),
+            new PartyModule(api, config.Party, clients, Mod.Logger),
+            new SessionModule(api, config.Session, clients)
         ];
     }
 
@@ -115,6 +135,8 @@ public class TrksEssentialsModSystem : ModSystem
             config.Homes ??= new();
             config.Sort ??= new();
             config.WaypointShare ??= new();
+            config.Party ??= new();
+            config.Session ??= new();
             api.StoreModConfig(config, ConfigFile);
             return config;
         }

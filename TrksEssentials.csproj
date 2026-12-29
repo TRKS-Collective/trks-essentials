@@ -6,12 +6,20 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksessentials</OutputPath>
-    <Version>0.3.0</Version>
+    <Version>0.4.2</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VINTAGE_STORY)/VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(VINTAGE_STORY)/Lib/cairo-sharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="VSEssentials">
@@ -36,10 +44,10 @@
     <Content Include="modinfo.json;modicon.png;assets/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <!-- Release builds also produce Releases/trksessentials_<version>.zip, ready for the Mods folder. -->
+  <!-- Release builds also produce Releases/trks_essentials_v<version>.zip, ready for the Mods folder. -->
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <MakeDir Directories="Releases" />
-    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="Releases/trksessentials_$(Version).zip" Overwrite="true" />
+    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="Releases/trks_essentials_v$(Version).zip" Overwrite="true" />
   </Target>
 
 </Project>

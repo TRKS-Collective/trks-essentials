@@ -43,7 +43,17 @@
   <tr>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte teilen</h3>
-      <p>Schicke einen Wegpunkt oder deine ganze Karte an einen Spieler oder eine Gruppe.</p>
+      <p>Schicke einen Wegpunkt oder deine ganze Karte an einen Spieler, eine Gruppe oder alle, in der Karte oder im Chat.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Neu verbinden</h3>
+      <p><code>/quit</code> verlässt den Server, <code>/reconnect</code> verbindet dich nach einem kurzen Countdown wieder.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party</h3>
+      <p>Sieh, lade ein und verwalte deine Gruppe in einem Fenster, auf Basis der Gruppen des Spiels.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Module</h3>
@@ -56,11 +66,18 @@
 
 1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) herunterladen und in den `Mods`-Ordner des Servers legen, im Einzelspieler unter `VintagestoryData/Mods`.
 2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
-3. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
-4. Mitspieler brauchen die Mod nur für die mittlere Maustaste. Ohne sie können sie trotzdem beitreten und alle Befehle nutzen, auch `/sort`.
+3. Beim Aktualisieren die alte Zip löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst.
+4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
+5. Mitspieler brauchen die Mod nur für die mittlere Maustaste, für das Party-Fenster, zum Ergänzen von Namen im Chat, zum Teilen in der Karte und für `/reconnect`. Ohne sie können sie trotzdem beitreten und alle anderen Befehle nutzen, auch `/sort`.
 
 > [!NOTE]
 > Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.
+
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Alle Befehle im Chat
+
+`/help essentials` zeigt alle Befehle der Mod mit kurzer Beschreibung. `/essentials` zeigt dieselbe Liste.
+
+Ist die Mod auch bei dir installiert, hilft der Chat, während du einen dieser Befehle tippst. Eine Liste über dem Chat zeigt, was passt, zum Beispiel Wegpunkte, Spieler und Gruppen für `/wp-share` oder deine Homes für `/home`. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 
@@ -108,14 +125,46 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 > [!TIP]
 > Wir empfehlen dazu [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks). Es erhöht die Stapelgrößen, und das Sortieren nutzt sie automatisch. Nötig ist es nicht.
 
-## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte teilen
+## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte
 
-`/wp-share {all|id} {Spieler|Gruppe}` kopiert Wegpunkte auf die Karte eines anderen Spielers oder aller Mitglieder einer Gruppe.
+| Befehl | Was er macht |
+|---|---|
+| `/wplist {all\|shared}` | Zeigt deine Wegpunkte mit ihren Nummern. Mit `shared` nur die, die andere mit dir geteilt haben. |
+| `/wpdel {id\|all}` | Löscht einen Wegpunkt. `/wpdel all` löscht alle, nachdem du es mit `/wpdel confirm` bestätigt hast. |
+| `/wp-share {all\|id} {Spieler\|Gruppe\|all}` | Kopiert einen Wegpunkt oder alle auf die Karte eines Spielers, der Mitglieder einer Gruppe oder von allen, die online sind. |
 
-- Die `id` ist die Nummer aus `/waypoint list`. `/wp-share 0 Ben` teilt den ersten, `/wp-share all Ben` teilt alle.
-- Teilen kannst du nur mit Gruppen, in denen du Mitglied bist. Auch Spieler, die gerade offline sind, bekommen die Wegpunkte.
+**In der Karte:** Klick mit rechts auf einen Wegpunkt und wähl „Teilen ...“. Ein Fenster öffnet sich, in dem du alle Spieler, die der Server kennt, und deine Gruppen durchsuchen und durchscrollen kannst. Klick mehrere Namen an, um mit allen auf einmal zu teilen, ein zweiter Klick nimmt einen Namen wieder heraus. `/wp-share` ohne Namen öffnet dasselbe Fenster. Dafür muss die Mod auch bei dir installiert sein.
+
+**Im Chat:** `Tab` ergänzt Wegpunkte und Namen. Auch ohne reicht ein Teil des Namens. Passt `/wp-share 0 be` auf mehrere Namen, wird noch nichts geteilt. Du bekommst eine Liste, klickst auf den richtigen Namen und drückst Enter.
+
+- Die `id` ist die Nummer aus `/wplist`. `/wp-share 0 Ben` teilt den ersten, `/wp-share all Ben` teilt alle. Löschst du einen, rücken die Nummern dahinter vor.
+- Teilen kannst du nur mit Gruppen, in denen du Mitglied bist. Auch Spieler, die gerade offline sind, bekommen die Wegpunkte, außer wenn du mit `all` teilst.
 - Was schon auf der Karte des anderen steht, kommt nicht doppelt dazu.
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
+- Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
+
+## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party
+
+Drück `Strg+P` oder gib `/party` ein, um das Fenster zu öffnen. Die Taste kannst du in den Steuerungseinstellungen des Spiels ändern. `P` allein ist vom Spiel belegt: Es klappt Helmvisiere um und schaltet das Nachtsichtgerät.
+
+| Reiter | Was du dort machen kannst |
+|---|---|
+| Mitglieder | Alle sehen, mit Rang und ob sie online sind. Besitzer geben und nehmen Operator-Rechte und entfernen Mitglieder, Operatoren können normale Mitglieder entfernen. |
+| Einladen | Spieler einladen, die online sind. Für Besitzer und Operatoren. |
+| Einladungen | Erhaltene Einladungen annehmen oder ablehnen. |
+| Verwalten | Eine neue Party gründen, sie umbenennen, verlassen oder auflösen. |
+
+- Eine Party ist eine Spielergruppe des Spiels, es gibt keine zweite Liste. Was du mit `/group` änderst, steht innerhalb einer Sekunde im Fenster, und umgekehrt. Gruppenchat, Mitglieder auf der Karte, Grundstücke und verstärkte Blöcke funktionieren damit wie gewohnt.
+- Du kannst in mehreren Gruppen sein und oben zwischen ihnen wechseln. Die Mod merkt sich, welche du zuletzt gewählt hast.
+- Es gelten die Regeln des Spiels: Namen dürfen nur A bis Z, Zahlen und `_` enthalten, und einladen kannst du nur Spieler, die online sind. Als Besitzer kannst du die Party im Fenster nicht verlassen, nur auflösen.
+- Für das Fenster muss die Mod auch bei dir installiert sein. Ohne sie zeigt `/party` die Mitglieder im Chat, und du verwaltest die Gruppe mit `/group`.
+
+## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Verlassen und neu verbinden
+
+- `/quit` oder `/exit` trennt dich vom Server, genau wie der Knopf im Pausenmenü.
+- `/reconnect` zählt 3 Sekunden herunter, trennt dich und verbindet dich wieder mit demselben Server. Gib es noch einmal ein, um abzubrechen.
+
+`/reconnect` braucht die Mod bei dir. Ohne sie nimm den eigenen Befehl des Spiels, `.reconnect` mit einem Punkt. Mit der Mod hat auch der den Countdown. `/quit` geht immer, aber ohne die Mod siehst du statt des Hauptmenüs den Bildschirm für getrennte Verbindungen. Im Einzelspieler speichert und schließt `/quit` die Welt, `/reconnect` gibt es dort nicht.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
@@ -149,6 +198,12 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
     "Enabled": true,
     "RequiredPrivilege": "chat"
   },
+  "Party": {
+    "Enabled": true
+  },
+  "Session": {
+    "Enabled": true
+  },
   "JoinMessage": true,
   "UpdateCheck": true
 }
@@ -170,8 +225,10 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
 | `Homes.MaxHomes` | `0` | So viele Homes kann ein Spieler speichern. `0` heißt unbegrenzt. |
 | `Homes.CooldownSeconds` | `0` | Wartezeit zwischen zwei Benutzungen von `/home`. |
 | `Sort.Enabled` | `true` | Schaltet das Sortieren an oder aus. |
-| `WaypointShare.Enabled` | `true` | Schaltet `/wp-share` an oder aus. |
-| `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für `/wp-share` braucht. |
+| `WaypointShare.Enabled` | `true` | Schaltet `/wp-share`, `/wplist`, `/wpdel` und den Knopf in der Karte an oder aus. |
+| `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für diese Befehle braucht. |
+| `Party.Enabled` | `true` | Schaltet `/party` und das Fenster an oder aus. `/group` bleibt immer. |
+| `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
 | `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
 | `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
 
@@ -184,7 +241,8 @@ Jedes Modul hat einen eigenen Ordner in `Modules` und kennt die anderen nicht.
 1. Lege einen Ordner `Modules/MyFeature` an, mit einer Klasse für die Einstellungen, die `Enabled` enthält, und einer Klasse, die `IEssentialsModule` umsetzt.
 2. Trage die Einstellungen in `EssentialsConfig.cs` ein.
 3. Erzeuge das Modul in `CreateModules` in `TrksEssentialsModSystem.cs`. Müssen zwei Module zusammenarbeiten, verbinde sie auch dort, so wie `/back` und `/afk`.
-4. Ergänze die Texte in `en.json` und `de.json` unter `assets/trksessentials/lang`.
+4. Ergänze die Texte in `en.json` und `de.json` unter `assets/trksessentials/lang`. Für jeden Befehl füllen `help-befehl` und `syntax-befehl` die Liste in `/help essentials`.
+5. Soll der Chat die Angaben zu deinen Befehlen ergänzen, setze `Suggest` um.
 
 Um den Schalter und um Konflikte mit anderen Mods kümmert sich das Mod-System. Startet ein Modul nicht, laufen die anderen trotzdem.
 

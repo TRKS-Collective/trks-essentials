@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using TrksEssentials.Shared.ChatCompletion;
+using Vintagestory.API.Server;
 
 namespace TrksEssentials.Modules;
 
@@ -11,11 +14,17 @@ public interface IEssentialsModule : IDisposable
     /// <summary>The switch in the settings file.</summary>
     bool Enabled { get; }
 
-    /// <summary>Chat commands of the module, without the slash. The module stays off if another mod already owns one of them.</summary>
+    /// <summary>Chat commands of the module, without the slash. The module stays off if another mod already owns one of them.
+    /// Every command needs the texts help-command and syntax-command in the language files.</summary>
     string[] Commands { get; }
 
     /// <summary>Mod id of the older mod with the same feature, if there is one. The module stays off while that one is installed.</summary>
     string? StandaloneModId => null;
+
+    /// <summary>Words the chat can offer for the next argument of a command. They are filtered by what the player has typed of it.</summary>
+    /// <param name="command">One of Commands.</param>
+    /// <param name="arguments">The finished arguments before it.</param>
+    IEnumerable<Suggestion> Suggest(IServerPlayer player, string command, string[] arguments) => [];
 
     /// <summary>Registers commands and events. If it throws, the module is disposed and stays off.</summary>
     void Start();
