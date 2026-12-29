@@ -50,7 +50,7 @@ public class CompletionServer
 
         // The modules know more than the game, for example the titles of waypoints.
         string command = words[0].ToLowerInvariant();
-        var module = modules.FirstOrDefault(module => module.Commands.Contains(command));
+        var module = modules.FirstOrDefault(module => module.Commands.Contains(command) || module.Aliases.Contains(command));
         if (module == null) return CommandTree.SuggestArguments(api, caller, words, typed);
         return api.ChatCommands.Get(command)?.IsAvailableTo(caller) == true ? module.Suggest(player, command, words[1..]) : [];
     }

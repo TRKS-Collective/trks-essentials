@@ -34,9 +34,9 @@ What works where:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
 | **Sorting** | `/sort` | + middle mouse button |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
-| **Party** | `/party` lists the members in the chat | + party window, `Ctrl+P` |
+| **Guilds** | `/guild` with all subcommands | + guild window (`Ctrl+P`), health display, coloured names |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
-| **Chat** | `/help essentials` | + `Tab` completes commands, `.party` works like `/party` |
+| **Chat** | `/help essentials` | + `Tab` completes commands, `.guild` works like `/guild` |
 
 If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
 
@@ -75,8 +75,8 @@ If the mod is only on the client, you can join servers without it as usual. The 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party</h3>
-      <p>See, invite and manage your group in a window, built on the groups of the game.</p>
+      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Guilds</h3>
+      <p>Your own ranks with rights, guild homes, alliances and colours, in one window.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Modules</h3>
@@ -101,7 +101,7 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 If the mod is installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
 
-With the mod on your side, all commands of the TRKS mods also work with a dot: `.party` is the same as `/party`. Commands of the game with a dot, such as `.reconnect`, stay as they are.
+With the mod on your side, all commands of the TRKS mods also work with a dot: `.guild` is the same as `/guild`. Commands of the game with a dot, such as `.reconnect`, stay as they are.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 
@@ -167,21 +167,47 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
 - Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
 
-## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party
+## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Guilds
 
-Press `Ctrl+P` or type `/party` to open the window. You can change the key in the controls settings of the game. `P` alone is taken by the game: it flips helmet visors and switches the night vision device.
+Press `Ctrl+P` or type `/guild` to open the window. You can change the key in the controls settings of the game. `/party` from older versions still works.
 
 | Tab | What you can do there |
 |---|---|
-| Members | See everyone with rank and whether they are online. Owners give and take operator rights and remove members, operators can remove normal members. |
-| Invite | Invite players who are online. For owners and operators. |
-| Invitations | Accept or decline invitations you received. |
-| Manage | Found a new party, rename it, leave it or disband it. |
+| Members | See everyone with rank, health and whether they are online. Give ranks, remove members, hand over the leadership. |
+| Invitations | Invite players who are online. Accept or decline invitations you received. |
+| Homes | Set up to two guild homes and teleport to them. If you like, allies may use them too. |
+| Alliances | Ask other guilds, agree, or end an alliance. |
+| Ranks | Create, name, sort and delete ranks, and choose what each one may do. |
+| Manage | Found a guild, turn a group into one, rename it, choose a colour, leave or disband it. |
 
-- A party is a player group of the game, there is no second list. What you change with `/group` shows up in the window within a second, and the other way around. The group chat, group members on the map, land claims and reinforced blocks work with it as usual.
-- You can be in several groups and switch between them at the top. The mod remembers the one you chose last.
-- The rules of the game apply: names may only use A to Z, numbers and `_`, and only players who are online can be invited. An owner cannot leave in the window, only disband.
-- The window needs the mod on your side. Without it, `/party` lists the members in the chat, and you manage the group with `/group`.
+**Ranks.** Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
+
+**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can hide it under Manage.
+
+**Short messages.** The guild chat tells you when a member dies, gets another rank, or when an alliance starts or ends. Everybody can switch that off for themselves. The messages about joining and leaving come from the game and always stay.
+
+**Against constant switching.** You can be in one guild at a time. After leaving or disbanding one you wait 24 hours, and you can join or found two new guilds within seven days. Players who were removed do not have to wait for that, only the limit of two counts. All of this can be changed in the settings.
+
+**Guilds and groups.**
+
+- A guild is a player group of the game with these extras. The group chat, members on the map, land claims and reinforced blocks work with it as usual.
+- Ordinary groups stay as they are, and you can still manage them in the window. Their owner can turn them into a guild with one button. This cannot be undone. Whoever cannot join a guild at that moment stays as a guest in the chat and can join later.
+- `/group` follows the ranks when it is used for a guild. `/group op` does not work there, use `/guild rank` instead.
+- Admins can still put players into a guild or take them out with `/group addplayer` and `/group removeplayer`. Level 3 makes somebody the leader, for example if the old one no longer plays.
+- Creating ranks, making alliances and choosing a colour need the window, so at least the leader should install the mod too. Everything else also works with the commands below and with `/group`.
+- Names of guilds may only use A to Z, numbers and `_`.
+
+| Command | What it does |
+|---|---|
+| `/guild` | Opens the window. Without the mod on your side, it lists the members in the chat. |
+| `/guild home {name}` | Teleports you to a guild home. |
+| `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
+| `/guild create {name}` | Founds a guild. |
+| `/guild convert` | Turns your group into a guild. |
+| `/guild join` | Makes you a member if you are only a guest. |
+| `/guild rank {player} {rank}` | Gives a member a rank. |
+| `/guild leader {player}` | Hands over the leadership, after you confirm it. |
+| `/guild notices {on\|off}` | Switches the short messages on or off. |
 
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Leave and rejoin
 
@@ -222,8 +248,14 @@ The file is `ModConfig/trksessentials.json` in the data folder. Changes apply af
     "Enabled": true,
     "RequiredPrivilege": "chat"
   },
-  "Party": {
-    "Enabled": true
+  "Guild": {
+    "Enabled": true,
+    "ShowHealth": true,
+    "MaxHomes": 2,
+    "HomeCooldownSeconds": 0,
+    "MaxGuildsPerPlayer": 1,
+    "HoursBeforeNextGuild": 24.0,
+    "MaxNewGuildsPerWeek": 2
   },
   "Session": {
     "Enabled": true
@@ -251,7 +283,13 @@ The file is `ModConfig/trksessentials.json` in the data folder. Changes apply af
 | `Sort.Enabled` | `true` | Switches sorting on or off. |
 | `WaypointShare.Enabled` | `true` | Switches `/wp-share`, `/wplist`, `/wpdel` and the button on the map on or off. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Privilege needed for these commands. |
-| `Party.Enabled` | `true` | Switches `/party` and its window on or off. `/group` always stays. |
+| `Guild.Enabled` | `true` | Switches `/guild` and its window on or off. `/group` always stays. |
+| `Guild.ShowHealth` | `true` | Lets guild members see the health of each other. |
+| `Guild.MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
+| `Guild.HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
+| `Guild.MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
+| `Guild.HoursBeforeNextGuild` | `24` | Real hours until the next guild after leaving or disbanding one. `0` switches it off. |
+| `Guild.MaxNewGuildsPerWeek` | `2` | How many new guilds a player can join or found within seven days. `0` means no limit. |
 | `Session.Enabled` | `true` | Switches `/quit`, `/exit` and `/reconnect` on or off. |
 | `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
 | `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |

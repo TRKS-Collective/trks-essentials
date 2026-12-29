@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0
+
+- The party becomes a guild. `/guild` or `Ctrl+P` opens the window, `/party` still works. Ordinary groups stay as they are, their owner can turn them into a guild with one button.
+- Ranks: every guild creates its own ranks and chooses what each one may do. `/group` follows them too.
+- Alliances between guilds.
+- Guild homes: up to two per guild, on request also for allies.
+- Guild colours: members and allies have coloured names.
+- The health of your members at the edge of the screen and in the window.
+- Short messages in the guild chat about deaths, ranks and alliances. Everybody can switch them off.
+- The leadership can be handed over to another member.
+- Against constant switching: one guild at a time, 24 hours until the next one after leaving, two new guilds within seven days. All of it can be changed in the settings.
+- The section `Party` in the settings file is now called `Guild`. If you had switched the party off, the guild stays off too.
+
 ## 0.4.3
 
 - The chat completes all commands: those of the game and of other mods too, with subcommands, players, roles, groups, items and more. It only offers what you are allowed to use.

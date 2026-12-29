@@ -34,9 +34,9 @@ Was wo funktioniert:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
-| **Party** | `/party` listet die Mitglieder im Chat | + Party-Fenster, `Strg+P` |
+| **Gilden** | `/guild` mit allen Unterbefehlen | + Gildenfenster (`Strg+P`), Lebensanzeige, farbige Namen |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
-| **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.party` geht wie `/party` |
+| **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.guild` geht wie `/guild` |
 
 Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
 
@@ -75,8 +75,8 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party</h3>
-      <p>Sieh, lade ein und verwalte deine Gruppe in einem Fenster, auf Basis der Gruppen des Spiels.</p>
+      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Gilden</h3>
+      <p>Eigene Ränge mit Rechten, Gilden-Homes, Allianzen und Farben, in einem Fenster.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Module</h3>
@@ -101,7 +101,7 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
 
 Ist die Mod auch bei dir installiert, hilft der Chat, während du einen Befehl tippst, auch bei Befehlen des Spiels und anderer Mods. Eine Liste über dem Chat zeigt, was passt: Befehle, Unterbefehle, Spieler, Rollen, Gruppen und Gegenstände, dazu deine Wegpunkte für `/wp-share` oder deine Homes für `/home`. Angeboten wird nur, was du auch benutzen darfst. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
 
-Ist die Mod bei dir installiert, gehen alle Befehle der TRKS-Mods auch mit einem Punkt: `.party` ist dasselbe wie `/party`. Punkt-Befehle des Spiels, zum Beispiel `.reconnect`, bleiben, wie sie sind.
+Ist die Mod bei dir installiert, gehen alle Befehle der TRKS-Mods auch mit einem Punkt: `.guild` ist dasselbe wie `/guild`. Punkt-Befehle des Spiels, zum Beispiel `.reconnect`, bleiben, wie sie sind.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 
@@ -167,21 +167,47 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
 
-## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Party
+## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Gilden
 
-Drück `Strg+P` oder gib `/party` ein, um das Fenster zu öffnen. Die Taste kannst du in den Steuerungseinstellungen des Spiels ändern. `P` allein ist vom Spiel belegt: Es klappt Helmvisiere um und schaltet das Nachtsichtgerät.
+Drück `Strg+P` oder gib `/guild` ein, um das Fenster zu öffnen. Die Taste kannst du in den Steuerungseinstellungen des Spiels ändern. `/party` aus älteren Versionen geht weiterhin.
 
 | Reiter | Was du dort machen kannst |
 |---|---|
-| Mitglieder | Alle sehen, mit Rang und ob sie online sind. Besitzer geben und nehmen Operator-Rechte und entfernen Mitglieder, Operatoren können normale Mitglieder entfernen. |
-| Einladen | Spieler einladen, die online sind. Für Besitzer und Operatoren. |
-| Einladungen | Erhaltene Einladungen annehmen oder ablehnen. |
-| Verwalten | Eine neue Party gründen, sie umbenennen, verlassen oder auflösen. |
+| Mitglieder | Alle sehen, mit Rang, Leben und ob sie online sind. Ränge geben, Mitglieder entfernen, die Leitung übergeben. |
+| Einladungen | Spieler einladen, die online sind. Erhaltene Einladungen annehmen oder ablehnen. |
+| Homes | Bis zu zwei Gilden-Homes setzen und dorthin teleportieren. Auf Wunsch dürfen auch Verbündete sie benutzen. |
+| Allianzen | Andere Gilden anfragen, zustimmen oder eine Allianz beenden. |
+| Ränge | Ränge anlegen, benennen, sortieren und löschen und festlegen, was jeder darf. |
+| Verwalten | Eine Gilde gründen, eine Gruppe zur Gilde machen, sie umbenennen, eine Farbe wählen, sie verlassen oder auflösen. |
 
-- Eine Party ist eine Spielergruppe des Spiels, es gibt keine zweite Liste. Was du mit `/group` änderst, steht innerhalb einer Sekunde im Fenster, und umgekehrt. Gruppenchat, Mitglieder auf der Karte, Grundstücke und verstärkte Blöcke funktionieren damit wie gewohnt.
-- Du kannst in mehreren Gruppen sein und oben zwischen ihnen wechseln. Die Mod merkt sich, welche du zuletzt gewählt hast.
-- Es gelten die Regeln des Spiels: Namen dürfen nur A bis Z, Zahlen und `_` enthalten, und einladen kannst du nur Spieler, die online sind. Als Besitzer kannst du die Party im Fenster nicht verlassen, nur auflösen.
-- Für das Fenster muss die Mod auch bei dir installiert sein. Ohne sie zeigt `/party` die Mitglieder im Chat, und du verwaltest die Gruppe mit `/group`.
+**Ränge.** Jede Gilde beginnt mit Offizier, Mitglied und Neuling unter dem Leiter. Du kannst sie ändern oder eigene anlegen, bis zu zehn. Diese Rechte lassen sich je Rang einschalten: Gilden-Homes benutzen, einladen, Mitglieder entfernen, Ränge vergeben, Gilden-Homes setzen, Allianzen schließen, Name und Farbe ändern, Ränge bearbeiten. Jeder kann nur vergeben und ändern, was unter ihm steht und was sein eigener Rang erlaubt. Neue Mitglieder beginnen mit dem untersten Rang. Die Leitung übergeben und die Gilde auflösen kann immer nur der Leiter.
+
+**Auf dem Bildschirm.** Die Namen deiner Gilde und deiner Verbündeten erscheinen in den Gildenfarben. Eine kleine Anzeige am Bildschirmrand zeigt das Leben deiner Mitglieder, bei mehr als acht die nächsten. Unter Verwalten kannst du sie ausblenden.
+
+**Kurze Hinweise.** Im Gilden-Chat steht, wenn ein Mitglied stirbt, einen anderen Rang bekommt oder eine Allianz beginnt oder endet. Jeder kann das für sich ausschalten. Die Meldungen über Beitritt und Verlassen kommen vom Spiel und bleiben immer.
+
+**Gegen ständiges Wechseln.** Du kannst in einer Gilde gleichzeitig sein. Nachdem du eine verlassen oder aufgelöst hast, wartest du 24 Stunden, und innerhalb von sieben Tagen kannst du zwei neue Gilden betreten oder gründen. Wer entfernt wurde, muss nicht warten, für ihn zählt nur die Grenze von zwei. Das alles lässt sich in den Einstellungen ändern.
+
+**Gilden und Gruppen.**
+
+- Eine Gilde ist eine Spielergruppe des Spiels mit diesen Extras. Gruppenchat, Mitglieder auf der Karte, Grundstücke und verstärkte Blöcke funktionieren damit wie gewohnt.
+- Gewöhnliche Gruppen bleiben, wie sie sind, und du kannst sie weiterhin im Fenster verwalten. Ihr Besitzer kann sie mit einem Knopf zur Gilde machen. Das lässt sich nicht zurücknehmen. Wer in dem Moment keiner Gilde beitreten kann, bleibt als Gast im Chat und kann später beitreten.
+- `/group` hält sich bei Gilden an die Ränge. `/group op` geht dort nicht, nimm stattdessen `/guild rank`.
+- Admins können Spieler weiterhin mit `/group addplayer` und `/group removeplayer` in eine Gilde setzen oder herausnehmen. Stufe 3 macht jemanden zum Leiter, zum Beispiel wenn der alte nicht mehr spielt.
+- Ränge anlegen, Allianzen schließen und die Farbe wählen geht nur im Fenster, deshalb sollte mindestens der Leiter die Mod auch bei sich installieren. Alles andere geht auch mit den Befehlen unten und mit `/group`.
+- Namen von Gilden dürfen nur A bis Z, Zahlen und `_` enthalten.
+
+| Befehl | Was er macht |
+|---|---|
+| `/guild` | Öffnet das Fenster. Ohne die Mod bei dir zeigt er die Mitglieder im Chat. |
+| `/guild home {Name}` | Teleportiert dich zu einem Gilden-Home. |
+| `/guild sethome {Name}`, `/guild delhome {Name}` | Setzt oder löscht ein Gilden-Home. |
+| `/guild create {Name}` | Gründet eine Gilde. |
+| `/guild convert` | Macht aus deiner Gruppe eine Gilde. |
+| `/guild join` | Macht dich zum Mitglied, wenn du nur Gast bist. |
+| `/guild rank {Spieler} {Rang}` | Gibt einem Mitglied einen Rang. |
+| `/guild leader {Spieler}` | Übergibt die Leitung, nachdem du es bestätigt hast. |
+| `/guild notices {on\|off}` | Schaltet die kurzen Hinweise ein oder aus. |
 
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Verlassen und neu verbinden
 
@@ -222,8 +248,14 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
     "Enabled": true,
     "RequiredPrivilege": "chat"
   },
-  "Party": {
-    "Enabled": true
+  "Guild": {
+    "Enabled": true,
+    "ShowHealth": true,
+    "MaxHomes": 2,
+    "HomeCooldownSeconds": 0,
+    "MaxGuildsPerPlayer": 1,
+    "HoursBeforeNextGuild": 24.0,
+    "MaxNewGuildsPerWeek": 2
   },
   "Session": {
     "Enabled": true
@@ -251,7 +283,13 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. Änderungen gelten
 | `Sort.Enabled` | `true` | Schaltet das Sortieren an oder aus. |
 | `WaypointShare.Enabled` | `true` | Schaltet `/wp-share`, `/wplist`, `/wpdel` und den Knopf in der Karte an oder aus. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für diese Befehle braucht. |
-| `Party.Enabled` | `true` | Schaltet `/party` und das Fenster an oder aus. `/group` bleibt immer. |
+| `Guild.Enabled` | `true` | Schaltet `/guild` und das Fenster an oder aus. `/group` bleibt immer. |
+| `Guild.ShowHealth` | `true` | Gildenmitglieder sehen das Leben der anderen. |
+| `Guild.MaxHomes` | `2` | Wie viele Homes eine Gilde haben kann, höchstens 2. `0` schaltet sie aus. |
+| `Guild.HomeCooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports zu einem Gilden-Home. |
+| `Guild.MaxGuildsPerPlayer` | `1` | In wie vielen Gilden ein Spieler gleichzeitig sein kann. |
+| `Guild.HoursBeforeNextGuild` | `24` | Echte Stunden bis zur nächsten Gilde, nachdem man eine verlassen oder aufgelöst hat. `0` schaltet es aus. |
+| `Guild.MaxNewGuildsPerWeek` | `2` | Wie viele neue Gilden ein Spieler innerhalb von sieben Tagen betreten oder gründen kann. `0` heißt ohne Grenze. |
 | `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
 | `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
 | `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |

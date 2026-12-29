@@ -18,6 +18,9 @@ public interface IEssentialsModule : IDisposable
     /// Every command needs the texts help-command and syntax-command in the language files.</summary>
     string[] Commands { get; }
 
+    /// <summary>Other names of the commands. Known after Start.</summary>
+    string[] Aliases => [];
+
     /// <summary>Mod id of the older mod with the same feature, if there is one. The module stays off while that one is installed.</summary>
     string? StandaloneModId => null;
 
