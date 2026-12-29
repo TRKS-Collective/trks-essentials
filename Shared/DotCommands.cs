@@ -7,7 +7,7 @@ using Vintagestory.API.Common;
 namespace TrksEssentials.Shared;
 
 /// <summary>
-/// Client part: the commands of the TRKS mods also work with a dot, .party is the same as /party. The game's own commands with
+/// Client part: the commands of the TRKS mods also work with a dot, .home is the same as /home. The game's own commands with
 /// a dot always go first, and on servers without the mod nothing changes.
 /// </summary>
 public class DotCommands

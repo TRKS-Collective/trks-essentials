@@ -43,6 +43,11 @@ public sealed class BackModule : IEssentialsModule
         api.Event.PlayerDeath += OnPlayerDeath;
     }
 
+    public void OnSettingsChanged()
+    {
+        foreach (string command in Commands) api.ChatCommands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
+    }
+
     public void Dispose() => api.Event.PlayerDeath -= OnPlayerDeath;
 
     private void OnPlayerDeath(IServerPlayer player, DamageSource damageSource)

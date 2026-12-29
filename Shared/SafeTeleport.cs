@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
@@ -21,6 +22,9 @@ public enum TeleportResult
 /// <summary>Moves players to a target, but never into lava, water, fire or walls.</summary>
 public class SafeTeleport
 {
+    /// <summary>Sent through the event bus of the game right before a player is moved, with the uid. Other TRKS mods use the same name.</summary>
+    public const string TeleportingEvent = "trks-teleporting";
+
     private const int MaxRadius = 48;
     private const int ChunkSize = 32;
 
@@ -31,9 +35,6 @@ public class SafeTeleport
     {
         this.api = api;
     }
-
-    /// <summary>Runs right before a player is moved.</summary>
-    public event Action<IServerPlayer>? Teleporting;
 
     /// <summary>Loads the area around the target, then moves the player. Calls done afterwards, unless the player left or died in the meantime.</summary>
     public void Start(IServerPlayer player, Vec3d target, int radius, Action<TeleportResult> done)
@@ -66,7 +67,7 @@ public class SafeTeleport
             return;
         }
 
-        Teleporting?.Invoke(player);
+        api.Event.PushEvent(TeleportingEvent, new StringAttribute(player.PlayerUID));
         player.Entity.TeleportToDouble(place.X, place.Y, place.Z);
         done(place.DistanceTo(target) < 1 ? TeleportResult.Exact : TeleportResult.Nearby);
     }

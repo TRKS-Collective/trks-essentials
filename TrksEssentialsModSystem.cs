@@ -5,7 +5,6 @@ using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Homes;
-using TrksEssentials.Modules.Guild;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.WaypointShare;
@@ -22,7 +21,7 @@ public class TrksEssentialsModSystem : ModSystem
 {
     public const string LangDomain = "trksessentials";
 
-    private const string ConfigFile = "trksessentials.json";
+    private const string HelpTopic = "essentials";
     private const string Repository = "https://github.com/TRKS-Collective/trks-essentials";
     private const string ModDbPage = "https://mods.vintagestory.at/trkscollectiveessentials";
 
@@ -30,7 +29,6 @@ public class TrksEssentialsModSystem : ModSystem
     private UpdateCheck? updateCheck;
     private ClientPresence? clients;
     private ShareClient? shareClient;
-    private GuildClient? guildClient;
     private CompletionClient? completionClient;
 
     // After TRKS Stacks (10), so its switch for update notifications controls the check that all TRKS mods share.
@@ -38,15 +36,19 @@ public class TrksEssentialsModSystem : ModSystem
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        var config = LoadConfig(api);
+        var settings = new SettingsFile(api, Mod.Logger);
+        var config = settings.Current;
         foreach (var module in CreateModules(api, config)) TryStart(api, module);
-        clients!.Commands = [.. running.SelectMany(module => module.Commands.Concat(module.Aliases)), CommandHelp.Command];
-        if (api.ModLoader.IsModEnabled("trksstacks")) clients.Commands.Add("stacks");
+        string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged()))) ? [ReloadCommand.Command] : [];
+        string[] commands = [.. running.SelectMany(module => module.Commands), .. reload];
+        clients!.Commands = () => [.. commands, .. running.SelectMany(module => module.Aliases), HelpTopic, .. SharedCommands.All(api).Keys];
+        if (api.ModLoader.IsModEnabled("trksstacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
         new CompletionServer(api, running);
-        new CommandHelp(api, running, Mod.Info!.Version!).Start(Mod.Logger);
+        new CommandHelp(api, Mod.Info!, HelpTopic, commands).Start(Mod.Logger);
         Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
 
         if (!config.JoinMessage) return;
+        new GuildsMovedNotice(api).Start(Mod.Logger);
         var message = new ActiveModsMessage(api, Mod.Info!, Repository, ModDbPage);
         updateCheck = new UpdateCheck(api, Mod.Logger, message.SetPublishedMods);
         if (config.UpdateCheck) updateCheck.Start();
@@ -61,8 +63,6 @@ public class TrksEssentialsModSystem : ModSystem
         new SessionClient(api, Mod.Logger).Start();
         shareClient = new ShareClient(api, Mod.Logger);
         shareClient.Start();
-        guildClient = new GuildClient(api, Mod.Logger);
-        guildClient.Start();
         completionClient = new CompletionClient(api, dotCommands);
         completionClient.Start();
     }
@@ -73,7 +73,6 @@ public class TrksEssentialsModSystem : ModSystem
         running.Clear();
         updateCheck?.Dispose();
         shareClient?.Dispose();
-        guildClient?.Dispose();
         completionClient?.Dispose();
     }
 
@@ -83,9 +82,6 @@ public class TrksEssentialsModSystem : ModSystem
         var teleport = new SafeTeleport(api);
         clients = new ClientPresence(api);
 
-        // Otherwise a protected player could travel to a dangerous place and stay protected there.
-        teleport.Teleporting += afk.Interrupt;
-
         return
         [
             afk,
@@ -93,7 +89,6 @@ public class TrksEssentialsModSystem : ModSystem
             new HomesModule(api, config.Homes, teleport),
             new SortModule(api, config.Sort),
             new WaypointShareModule(api, config.WaypointShare, clients),
-            new GuildModule(api, config.Guild, clients, teleport, Mod.Logger),
             new SessionModule(api, config.Session, clients)
         ];
     }
@@ -126,32 +121,6 @@ public class TrksEssentialsModSystem : ModSystem
             Mod.Logger.Error("Module {0} could not be started and stays off.", module.Name);
             Mod.Logger.Error(e);
             module.Dispose();
-        }
-    }
-
-    private EssentialsConfig LoadConfig(ICoreServerAPI api)
-    {
-        try
-        {
-            var config = api.LoadModConfig<EssentialsConfig>(ConfigFile) ?? new EssentialsConfig();
-            config.Afk ??= new();
-            config.Back ??= new();
-            config.Homes ??= new();
-            config.Sort ??= new();
-            config.WaypointShare ??= new();
-            config.Guild ??= new();
-            if (config.Party != null) config.Guild.Enabled = config.Party.Enabled;
-            config.Party = null;
-            config.Session ??= new();
-            api.StoreModConfig(config, ConfigFile);
-            return config;
-        }
-        catch (Exception e)
-        {
-            // Do not write here, so a file with a typo is not overwritten.
-            Mod.Logger.Error("Could not read {0}, using default settings.", ConfigFile);
-            Mod.Logger.Error(e);
-            return new EssentialsConfig();
         }
     }
 }

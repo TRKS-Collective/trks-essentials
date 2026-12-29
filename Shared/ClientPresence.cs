@@ -35,13 +35,13 @@ public class ClientPresence
         channel.SetMessageHandler<ClientHello>((player, _) =>
         {
             playersWithMod.Add(player.PlayerUID);
-            channel.SendPacket(new ServerCommands { Names = Commands }, player);
+            channel.SendPacket(new ServerCommands { Names = [.. Commands()] }, player);
         });
         api.Event.PlayerDisconnect += player => playersWithMod.Remove(player.PlayerUID);
     }
 
     /// <summary>What the clients get to know as commands of the TRKS mods.</summary>
-    public List<string> Commands { get; set; } = new();
+    public System.Func<IEnumerable<string>> Commands { get; set; } = () => [];
 
     public bool HasMod(IPlayer player) => playersWithMod.Contains(player.PlayerUID);
 

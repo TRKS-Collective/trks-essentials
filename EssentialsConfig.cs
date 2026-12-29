@@ -1,7 +1,8 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Homes;
-using TrksEssentials.Modules.Guild;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.WaypointShare;
@@ -21,23 +22,15 @@ public class EssentialsConfig
 
     public WaypointShareConfig WaypointShare { get; set; } = new();
 
-    public GuildConfig Guild { get; set; } = new();
-
     public SessionConfig Session { get; set; } = new();
 
-    /// <summary>The section for the party window until 0.4.3. Only read once, so a party that was switched off stays off as a guild.</summary>
-    public PartySection? Party { get; set; }
-
-    public bool ShouldSerializeParty() => false;
+    /// <summary>The settings of the guilds until 0.6.0. Stay in the file until TRKS Guilds has taken them over, see SettingsFile.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public JToken? Guild { get; set; }
 
     /// <summary>Shows the list of TRKS mods with their versions and links in chat when an admin joins.</summary>
     public bool JoinMessage { get; set; } = true;
 
     /// <summary>Looks for newer versions and other TRKS mods on GitHub and in the ModDB and shows them in the same message.</summary>
     public bool UpdateCheck { get; set; } = true;
-}
-
-public class PartySection
-{
-    public bool Enabled { get; set; } = true;
 }

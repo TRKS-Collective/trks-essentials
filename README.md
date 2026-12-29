@@ -12,6 +12,7 @@
   <a href="https://www.vintagestory.at/"><img src="https://img.shields.io/badge/Vintage_Story-1.23.0--pre.5-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTcgNEMyMC4zMTM3IDQgMjMgNi42ODYyOSAyMyAxMFYxNEMyMyAxNy4zMTM3IDIwLjMxMzcgMjAgMTcgMjBIN0MzLjY4NjI5IDIwIDEgMTcuMzEzNyAxIDE0VjEwQzEgNi42ODYyOSAzLjY4NjI5IDQgNyA0SDE3Wk0xNyA2SDdDNC44NTc4IDYgMy4xMDg5MiA3LjY4Mzk3IDMuMDA0OSA5LjgwMDM2TDMgMTBWMTRDMyAxNi4xNDIyIDQuNjgzOTcgMTcuODkxMSA2LjgwMDM2IDE3Ljk5NTFMNyAxOEgxN0MxOS4xNDIyIDE4IDIwLjg5MTEgMTYuMzE2IDIwLjk5NTEgMTQuMTk5NkwyMSAxNFYxMEMyMSA3Ljg1NzggMTkuMzE2IDYuMTA4OTIgMTcuMTk5NiA2LjAwNDlMMTcgNlpNMTAgOVYxMUgxMlYxM0g5Ljk5OUwxMCAxNUg4TDcuOTk5IDEzSDZWMTFIOFY5SDEwWk0xOCAxM1YxNUgxNlYxM0gxOFpNMTYgOVYxMUgxNFY5SDE2WiIvPjwvc3ZnPg%3D%3D" alt="Vintage Story: 1.23.0-pre.5"></a>
   <img src="https://img.shields.io/badge/Side-Server_+_optional_client-0ea5d9?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNSAxMUgxOVY1SDVWMTFaTTIxIDRWMjBDMjEgMjAuNTUyMyAyMC41NTIzIDIxIDIwIDIxSDRDMy40NDc3MiAyMSAzIDIwLjU1MjMgMyAyMFY0QzMgMy40NDc3MiAzLjQ0NzcyIDMgNCAzSDIwQzIwLjU1MjMgMyAyMSAzLjQ0NzcyIDIxIDRaTTE5IDEzSDVWMTlIMTlWMTNaTTcgMTVIMTBWMTdIN1YxNVpNNyA3SDEwVjlIN1Y3WiIvPjwvc3ZnPg%3D%3D" alt="Side: Server, optional on the client">
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
+  <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Join_us-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Join us"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
 </p>
 
@@ -34,11 +35,13 @@ What works where:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
 | **Sorting** | `/sort` | + middle mouse button |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
-| **Guilds** | `/guild` with all subcommands | + guild window (`Ctrl+P`), health display, coloured names |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
-| **Chat** | `/help essentials` | + `Tab` completes commands, `.guild` works like `/guild` |
+| **Chat** | `/help essentials` | + `Tab` completes commands, `.home` works like `/home` |
 
 If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
+
+> [!IMPORTANT]
+> **Are you looking for the guilds?** Since 0.6.1 they are their own mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). If you update from 0.5.0 or 0.6.0, install it on the server together with this version. Guilds, ranks, homes and their settings are taken over. If you do not install it, they stay saved in the world.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
 
@@ -75,8 +78,8 @@ If the mod is only on the client, you can join servers without it as usual. The 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Guilds</h3>
-      <p>Your own ranks with rights, guild homes, alliances and colours, in one window.</p>
+      <h3><img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Chat help</h3>
+      <p><code>Tab</code> completes all commands, also those of the game and of other mods.</p>
     </td>
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Modules</h3>
@@ -101,7 +104,7 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 If the mod is installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
 
-With the mod on your side, all commands of the TRKS mods also work with a dot: `.guild` is the same as `/guild`. Commands of the game with a dot, such as `.reconnect`, stay as they are.
+With the mod on your side, all commands of the TRKS mods also work with a dot: `.home` is the same as `/home`. Commands of the game with a dot, such as `.reconnect`, stay as they are.
 
 ## <img src="docs/icons/safe.svg" width="24" height="24" align="top" alt=""> /afk
 
@@ -113,7 +116,7 @@ Type `/afk` and stand still for 5 seconds. Everyone on the server sees that you 
 - If the mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate) is installed, its thirst stands still too. You do not need that mod.
 - AFK players do not count toward skipping the night. All other players have to sleep.
 
-Moving, clicking, breaking, placing or using a block, `/afk`, `/back` or `/home` ends it. You cannot start `/afk` in the air, while swimming, riding or burning, or shortly after taking damage.
+Moving, clicking, breaking, placing or using a block, `/afk`, `/back` or `/home` ends it, and so does teleporting to a guild home of TRKS Guilds. You cannot start `/afk` in the air, while swimming, riding or burning, or shortly after taking damage.
 
 ## <img src="docs/icons/behavior.svg" width="24" height="24" align="top" alt=""> /back
 
@@ -168,48 +171,6 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
 - Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
 
-## <img src="docs/icons/party.svg" width="24" height="24" align="top" alt=""> Guilds
-
-Press `Ctrl+P` or type `/guild` to open the window. You can change the key in the controls settings of the game. `/party` from older versions still works.
-
-| Tab | What you can do there |
-|---|---|
-| Members | See everyone with rank, health and whether they are online. Give ranks, remove members, hand over the leadership. |
-| Invitations | Invite players who are online. Accept or decline invitations you received. |
-| Homes | Set up to two guild homes and teleport to them. If you like, allies may use them too. |
-| Alliances | Ask other guilds, agree, or end an alliance. |
-| Ranks | Create, name, sort and delete ranks, and choose what each one may do. |
-| Manage | Found a guild, turn a group into one, rename it, choose a colour, leave or disband it. |
-
-**Ranks.** Every guild starts with Officer, Member and Recruit below the leader. You can change them or create your own, up to ten. These rights can be switched on for each rank: use guild homes, invite, remove members, give ranks, set guild homes, make alliances, change name and colour, edit ranks. Everybody can only give and change what stands below them and what their own rank allows. New members start with the lowest rank. Handing over the leadership and disbanding is always up to the leader.
-
-**On the screen.** The names of your guild and of your allies appear in the guild colours. A small display at the edge of the screen shows the health of your members, with more than eight members the nearest ones. You can hide it under Manage.
-
-**Short messages.** The guild chat tells you when a member dies, gets another rank, or when an alliance starts or ends. Everybody can switch that off for themselves. The messages about joining and leaving come from the game and always stay.
-
-**Against constant switching.** You can be in one guild at a time. After leaving or disbanding one you wait 24 hours, and you can join or found two new guilds within seven days. Players who were removed do not have to wait for that, only the limit of two counts. All of this can be changed in the settings.
-
-**Guilds and groups.**
-
-- A guild is a player group of the game with these extras. The group chat, members on the map, land claims and reinforced blocks work with it as usual.
-- Ordinary groups stay as they are, and you can still manage them in the window. Their owner can turn them into a guild with one button. This cannot be undone. Whoever cannot join a guild at that moment stays as a guest in the chat and can join later.
-- `/group` follows the ranks when it is used for a guild. `/group op` does not work there, use `/guild rank` instead.
-- Admins can still put players into a guild or take them out with `/group addplayer` and `/group removeplayer`. Level 3 makes somebody the leader, for example if the old one no longer plays.
-- Creating ranks, making alliances and choosing a colour need the window, so at least the leader should install the mod too. Everything else also works with the commands below and with `/group`.
-- Names of guilds may only use A to Z, numbers and `_`.
-
-| Command | What it does |
-|---|---|
-| `/guild` | Opens the window. Without the mod on your side, it lists the members in the chat. |
-| `/guild home {name}` | Teleports you to a guild home. |
-| `/guild sethome {name}`, `/guild delhome {name}` | Sets or deletes a guild home. |
-| `/guild create {name}` | Founds a guild. |
-| `/guild convert` | Turns your group into a guild. |
-| `/guild join` | Makes you a member if you are only a guest. |
-| `/guild rank {player} {rank}` | Gives a member a rank. |
-| `/guild leader {player}` | Hands over the leadership, after you confirm it. |
-| `/guild notices {on\|off}` | Switches the short messages on or off. |
-
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Leave and rejoin
 
 - `/quit` or `/exit` disconnects you from the server, just like the button in the pause menu.
@@ -219,7 +180,7 @@ Press `Ctrl+P` or type `/guild` to open the window. You can change the key in th
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksessentials.json` in the data folder. Changes apply after a server restart, in single player after reloading the world.
+The file is `ModConfig/trksessentials.json` in the data folder. `/reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled`, `JoinMessage` and `UpdateCheck` need a restart, and so does a new version of the mod.
 
 ```json
 {
@@ -249,15 +210,6 @@ The file is `ModConfig/trksessentials.json` in the data folder. Changes apply af
     "Enabled": true,
     "RequiredPrivilege": "chat"
   },
-  "Guild": {
-    "Enabled": true,
-    "ShowHealth": true,
-    "MaxHomes": 2,
-    "HomeCooldownSeconds": 0,
-    "MaxGuildsPerPlayer": 1,
-    "HoursBeforeNextGuild": 24.0,
-    "MaxNewGuildsPerWeek": 2
-  },
   "Session": {
     "Enabled": true
   },
@@ -284,13 +236,6 @@ The file is `ModConfig/trksessentials.json` in the data folder. Changes apply af
 | `Sort.Enabled` | `true` | Switches sorting on or off. |
 | `WaypointShare.Enabled` | `true` | Switches `/wp-share`, `/wplist`, `/wpdel` and the button on the map on or off. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Privilege needed for these commands. |
-| `Guild.Enabled` | `true` | Switches `/guild` and its window on or off. `/group` always stays. |
-| `Guild.ShowHealth` | `true` | Lets guild members see the health of each other. |
-| `Guild.MaxHomes` | `2` | How many homes a guild can have, at most 2. `0` switches them off. |
-| `Guild.HomeCooldownSeconds` | `0` | Wait between two uses of a guild home. |
-| `Guild.MaxGuildsPerPlayer` | `1` | How many guilds a player can be in at the same time. |
-| `Guild.HoursBeforeNextGuild` | `24` | Real hours until the next guild after leaving or disbanding one. `0` switches it off. |
-| `Guild.MaxNewGuildsPerWeek` | `2` | How many new guilds a player can join or found within seven days. `0` means no limit. |
 | `Session.Enabled` | `true` | Switches `/quit`, `/exit` and `/reconnect` on or off. |
 | `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
 | `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
@@ -320,6 +265,10 @@ dotnet build -c Release
 ```
 
 The finished zip is in `Releases/`.
+
+## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Contact
+
+Questions, ideas or a bug? The quickest way to reach us is our [Discord](https://discord.gg/jAdVBVCfq). You can also open an [issue on GitHub](https://github.com/TRKS-Collective/trks-essentials/issues).
 
 ## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> License
 

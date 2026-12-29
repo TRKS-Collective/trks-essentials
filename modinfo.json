@@ -3,9 +3,9 @@
   "modid": "trksessentials",
   "name": "TRKS Essentials",
   "authors": ["TRKS-Collective"],
-  "description": "Useful commands as modules you can switch on and off: /afk protection, a safe /back to your last death point, homes, inventory sorting, waypoints to share, guilds with ranks and alliances, chat completion, and /quit and /reconnect.",
+  "description": "Useful commands as modules you can switch on and off: /afk protection, a safe /back to your last death point, homes, inventory sorting, waypoints to share, chat completion, and /quit and /reconnect.",
   "website": "https://github.com/TRKS-Collective/trks-essentials",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "side": "Universal",
   "requiredOnClient": false,
   "dependencies": {

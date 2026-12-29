@@ -53,6 +53,11 @@ public sealed class WaypointShareModule : IEssentialsModule
         Register("wpdel", "wpdel-description", OnDelete).WithArgs(parsers.Word("id|all"));
     }
 
+    public void OnSettingsChanged()
+    {
+        foreach (string command in Commands) api.ChatCommands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
+    }
+
     public void Dispose()
     {
     }

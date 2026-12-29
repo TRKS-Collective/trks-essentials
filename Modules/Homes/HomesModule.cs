@@ -45,6 +45,11 @@ public sealed partial class HomesModule : IEssentialsModule
         Register("listhome", OnList);
     }
 
+    public void OnSettingsChanged()
+    {
+        foreach (string command in Commands) api.ChatCommands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
+    }
+
     public void Dispose()
     {
     }
