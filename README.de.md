@@ -111,6 +111,7 @@ Gib `/afk` ein und bleib 5 Sekunden stehen. Alle auf dem Server sehen, dass du A
 - Hunger, Körpertemperatur und temporale Stabilität stehen still. Du heilst auch nicht von selbst.
 - Kreaturen greifen dich nicht an.
 - Ist die Mod [Hydrate or Diedrate](https://mods.vintagestory.at/hydrateordiedrate) installiert, steht auch ihr Durst still. Nötig ist sie nicht.
+- AFK-Spieler werden beim Überspringen der Nacht nicht mitgezählt. Alle übrigen Spieler müssen schlafen.
 
 Bewegen, Klicken, einen Block abbauen, platzieren oder benutzen, `/afk`, `/back` oder `/home` beendet es. In der Luft, beim Schwimmen, Reiten oder Brennen und kurz nach erlittenem Schaden kannst du `/afk` nicht starten.
 

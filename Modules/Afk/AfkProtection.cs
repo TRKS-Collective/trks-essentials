@@ -1,8 +1,10 @@
 using System;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Server;
 using Vintagestory.GameContent;
 
 namespace TrksEssentials.Modules.Afk;
@@ -16,14 +18,16 @@ public sealed class AfkProtection
     private static AfkProtection? active;
 
     private readonly Harmony harmony = new(HarmonyId);
+    private readonly ICoreServerAPI api;
     private readonly Predicate<string> isAfk;
     private readonly Action<string> onDamaged;
     private readonly ILogger logger;
 
     /// <param name="isAfk">Gets a player UID.</param>
     /// <param name="onDamaged">Runs with the player UID when a player takes damage other than hunger.</param>
-    public AfkProtection(Predicate<string> isAfk, Action<string> onDamaged, ILogger logger)
+    public AfkProtection(ICoreServerAPI api, Predicate<string> isAfk, Action<string> onDamaged, ILogger logger)
     {
+        this.api = api;
         this.isAfk = isAfk;
         this.onDamaged = onDamaged;
         this.logger = logger;
@@ -44,6 +48,8 @@ public sealed class AfkProtection
         // The game has an old and a new system for creatures
         Patch(typeof(AiTaskBaseTargetable), "targetablePlayerMode", postfix: nameof(AfterTargetCheckOld));
         Patch(typeof(AiTaskBaseTargetableR), "TargetablePlayerMode", postfix: nameof(AfterTargetCheckNew));
+        // AFK players do not have to sleep for other players to skip the night.
+        Patch(typeof(ModSleeping), nameof(ModSleeping.AreAllPlayersSleeping), postfix: nameof(AfterSleepCheck));
 
         logger.VerboseDebug("The AFK protection is active.");
     }
@@ -127,5 +133,31 @@ public sealed class AfkProtection
     private static void AfterTargetCheckNew(EntityPlayer target, ref bool __result)
     {
         if (IsAfk(target)) __result = false;
+    }
+
+    private static void AfterSleepCheck(ref bool __result)
+    {
+        var protection = active;
+        if (protection == null) return;
+
+        bool hasAfkPlayer = false;
+        int sleepingPlayers = 0;
+        int awakePlayers = 0;
+
+        foreach (var player in protection.api.World.AllOnlinePlayers.OfType<IServerPlayer>())
+        {
+            if (player.ConnectionState != EnumClientState.Playing || player.WorldData.CurrentGameMode == EnumGameMode.Spectator) continue;
+
+            if (protection.isAfk(player.PlayerUID))
+            {
+                hasAfkPlayer = true;
+                continue;
+            }
+
+            if (player.Entity?.MountedOn is BlockEntityBed) sleepingPlayers++;
+            else awakePlayers++;
+        }
+
+        if (hasAfkPlayer) __result = sleepingPlayers > 0 && awakePlayers == 0;
     }
 }
