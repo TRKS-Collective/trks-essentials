@@ -17,6 +17,29 @@
 
 <p align="center"><b>English</b> | <a href="README.de.md">Deutsch</a></p>
 
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server or client?
+
+| Where | Install it? | What it does |
+| --- | --- | --- |
+| **Server** | **Required** | Without the mod on the server, nothing works. |
+| **Client** (your own game) | **Optional**, recommended | Adds windows, keys and chat completion. Players without it can still join. |
+| **Single player** | **Install it once** | Your game is the server too, so everything works. |
+
+What works where:
+
+| Feature | Mod only on the server | Also on the client |
+| --- | --- | --- |
+| **AFK** | `/afk` | Nothing more needed |
+| **Back** | `/back` | Nothing more needed |
+| **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
+| **Sorting** | `/sort` | + middle mouse button |
+| **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
+| **Party** | `/party` lists the members in the chat | + party window, `Ctrl+P` |
+| **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
+| **Chat** | `/help essentials` | + `Tab` completes commands, `.party` works like `/party` |
+
+If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
+
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Features
 
 <table>
@@ -64,11 +87,10 @@
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
 
-1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) and put it into the `Mods` folder of the server, or into `VintagestoryData/Mods` in single player.
+1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials). **Server:** put it into the `Mods` folder of the server. **Client, optional:** put the same zip into `VintagestoryData/Mods` of your own game. For single player, only that one.
 2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
 3. When you update, delete the old zip. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself.
 4. Start the game or server once. The settings file is created.
-5. Players only need the mod for the middle mouse button, for the party window, for completing names in the chat, for sharing from the map and for `/reconnect`. Without it they can still join and use all other commands, including `/sort`.
 
 > [!NOTE]
 > If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. Settings of the two single mods are not taken over.

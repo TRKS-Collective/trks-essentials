@@ -17,6 +17,29 @@
 
 <p align="center"><a href="README.md">English</a> | <b>Deutsch</b></p>
 
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Server oder Client?
+
+| Wo | Installieren? | Was es bewirkt |
+| --- | --- | --- |
+| **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
+| **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt Fenster, Tasten und das Ergänzen im Chat dazu. Wer sie nicht hat, kann trotzdem beitreten. |
+| **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
+
+Was wo funktioniert:
+
+| Funktion | Mod nur auf dem Server | Auch auf dem Client |
+| --- | --- | --- |
+| **AFK** | `/afk` | Nichts weiter nötig |
+| **Back** | `/back` | Nichts weiter nötig |
+| **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
+| **Sortieren** | `/sort` | + mittlere Maustaste |
+| **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Party** | `/party` listet die Mitglieder im Chat | + Party-Fenster, `Strg+P` |
+| **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
+| **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.party` geht wie `/party` |
+
+Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Funktionen
 
 <table>
@@ -64,11 +87,10 @@
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
-1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) herunterladen und in den `Mods`-Ordner des Servers legen, im Einzelspieler unter `VintagestoryData/Mods`.
+1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) oder in der [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials) herunterladen. **Server:** in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselbe Zip in `VintagestoryData/Mods` deines eigenen Spiels legen. Im Einzelspieler reicht das allein.
 2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
 3. Beim Aktualisieren die alte Zip löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst.
 4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
-5. Mitspieler brauchen die Mod nur für die mittlere Maustaste, für das Party-Fenster, zum Ergänzen von Namen im Chat, zum Teilen in der Karte und für `/reconnect`. Ohne sie können sie trotzdem beitreten und alle anderen Befehle nutzen, auch `/sort`.
 
 > [!NOTE]
 > Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.
