@@ -1,4 +1,4 @@
-> **Ab 0.6.2:** `/op-trks` und die langen Namen mit `/trks-essentials`. In 0.6.1 nehmen Admins `/reload essentials`.
+> **Ab 0.7.0:** `/op-trks` und die langen Namen mit `/trks-essentials`. In 0.6.1 nehmen Admins `/reload essentials`.
 
 | Befehl | Was er macht | Mehr |
 |---|---|---|
@@ -10,7 +10,7 @@
 | `/quit`, `/exit`, `/reconnect` | Den Server verlassen, oder verlassen und neu verbinden. | [Verlassen und neu verbinden](Verlassen-und-neu-verbinden) |
 | `/help essentials` | Zeigt alle Befehle der Mod. | |
 | `/op-trks reload essentials` | Admins: liest die Einstellungen neu ein. | [Einstellungen](Einstellungen) |
-| `/op-trks debug` | Admins: Testmodus, ab 0.6.2. | [Updates und Testmodus](Updates-und-Testmodus) |
+| `/op-trks debug` | Admins: Testmodus, ab 0.7.0. | [Updates und Testmodus](Updates-und-Testmodus) |
 
 ## Hilfe im Chat
 
