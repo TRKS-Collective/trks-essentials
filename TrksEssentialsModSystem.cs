@@ -92,7 +92,7 @@ public class TrksEssentialsModSystem : ModSystem
         if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
         foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
         foreach (var note in commands?.ConsoleNotes(language) ?? []) yield return note;
-        foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Warning, Text(key, args));
+        foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Incompatible, Text(key, args));
     }
 
     /// <summary>Where /back and /home would put a player who had died or saved a home right here. Nobody is moved.</summary>
