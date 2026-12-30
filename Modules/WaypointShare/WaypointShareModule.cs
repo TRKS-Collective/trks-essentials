@@ -21,15 +21,17 @@ public sealed class WaypointShareModule : IEssentialsModule
     private const int MaxChoices = 15;
 
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly WaypointShareConfig config;
     private readonly ClientPresence clients;
     private readonly Dictionary<string, long> deleteAllUntilMs = new();
     private ReceivedWaypoints? received;
     private IServerNetworkChannel? channel;
 
-    public WaypointShareModule(ICoreServerAPI api, WaypointShareConfig config, ClientPresence clients)
+    public WaypointShareModule(ICoreServerAPI api, ModCommands commands, WaypointShareConfig config, ClientPresence clients)
     {
         this.api = api;
+        this.commands = commands;
         this.config = config;
         this.clients = clients;
     }
@@ -55,7 +57,7 @@ public sealed class WaypointShareModule : IEssentialsModule
 
     public void OnSettingsChanged()
     {
-        foreach (string command in Commands) api.ChatCommands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
+        foreach (string command in Commands) commands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
     }
 
     public void Dispose()
@@ -77,7 +79,7 @@ public sealed class WaypointShareModule : IEssentialsModule
     }
 
     private IChatCommand Register(string command, string description, OnCommandDelegate handler)
-        => api.ChatCommands.Create(command)
+        => commands.Add(command)
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:{description}"))
             .RequiresPrivilege(config.RequiredPrivilege)
             .RequiresPlayer()
@@ -203,13 +205,13 @@ public sealed class WaypointShareModule : IEssentialsModule
     }
 
     /// <summary>The names as links. A click writes the finished command into the chat, Enter sends it.</summary>
-    private static string ChoiceText(IServerPlayer sender, string which, string search, List<Receiver> matches)
+    private string ChoiceText(IServerPlayer sender, string which, string search, List<Receiver> matches)
     {
         var text = new StringBuilder(sender.Translate("share-choice", Escape(search), matches.Count));
         foreach (var match in matches.Take(MaxChoices))
         {
             string name = Escape(match.Name);
-            string label = match.Name.Contains('"') ? name : $"<a href=\"chattype:///wp-share {which} {name}\">{name}</a>";
+            string label = match.Name.Contains('"') ? name : $"<a href=\"chattype:///{commands.Typed("wp-share")} {which} {name}\">{name}</a>";
             text.Append($"\n{label} ({sender.Translate(HintKey(match))})");
         }
         if (matches.Count > MaxChoices) text.Append('\n').Append(sender.Translate("share-more", matches.Count - MaxChoices));

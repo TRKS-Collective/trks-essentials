@@ -9,26 +9,28 @@ namespace TrksEssentials.Modules.Session;
 public sealed class SessionModule : IEssentialsModule
 {
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly SessionConfig config;
     private readonly ClientPresence clients;
     private IServerNetworkChannel? channel;
 
-    public SessionModule(ICoreServerAPI api, SessionConfig config, ClientPresence clients)
+    public SessionModule(ICoreServerAPI api, ModCommands commands, SessionConfig config, ClientPresence clients)
     {
         this.api = api;
+        this.commands = commands;
         this.config = config;
         this.clients = clients;
     }
 
     public string Name => "Session";
     public bool Enabled => config.Enabled;
-    public string[] Commands => ["quit", "exit", "reconnect"];
+    public string[] Commands => ["quit", "reconnect"];
 
     public void Start()
     {
         channel = api.Network.RegisterChannel(SessionNetwork.ChannelName).RegisterMessageType<LeaveServer>();
         Register("quit", "quit-description", OnQuit);
-        Register("exit", "quit-description", OnQuit);
+        commands.AddShortcut("exit", "quit");
         Register("reconnect", "reconnect-description", OnReconnect);
     }
 
@@ -37,7 +39,7 @@ public sealed class SessionModule : IEssentialsModule
     }
 
     private void Register(string command, string description, OnCommandDelegate handler)
-        => api.ChatCommands.Create(command)
+        => commands.Add(command)
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:{description}"))
             .RequiresPrivilege(Privilege.chat)
             .RequiresPlayer()

@@ -14,12 +14,14 @@ public sealed class SortModule : IEssentialsModule
     private const int MinIntervalMs = 200;
 
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly SortConfig config;
     private readonly Dictionary<string, long> lastUseMs = new();
 
-    public SortModule(ICoreServerAPI api, SortConfig config)
+    public SortModule(ICoreServerAPI api, ModCommands commands, SortConfig config)
     {
         this.api = api;
+        this.commands = commands;
         this.config = config;
     }
 
@@ -33,7 +35,7 @@ public sealed class SortModule : IEssentialsModule
             .RegisterMessageType<SortRequest>()
             .SetMessageHandler<SortRequest>(OnRequest);
 
-        api.ChatCommands.Create("sort")
+        commands.Add("sort")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:sort-description"))
             .RequiresPrivilege(Privilege.chat)
             .RequiresPlayer()

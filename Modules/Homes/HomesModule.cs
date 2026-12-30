@@ -21,13 +21,15 @@ public sealed partial class HomesModule : IEssentialsModule
     private const int SafeSearchRadius = 8;
 
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly HomesConfig config;
     private readonly SafeTeleport teleport;
     private readonly Dictionary<string, long> lastUseMs = new();
 
-    public HomesModule(ICoreServerAPI api, HomesConfig config, SafeTeleport teleport)
+    public HomesModule(ICoreServerAPI api, ModCommands commands, HomesConfig config, SafeTeleport teleport)
     {
         this.api = api;
+        this.commands = commands;
         this.config = config;
         this.teleport = teleport;
     }
@@ -47,7 +49,7 @@ public sealed partial class HomesModule : IEssentialsModule
 
     public void OnSettingsChanged()
     {
-        foreach (string command in Commands) api.ChatCommands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
+        foreach (string command in Commands) commands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
     }
 
     public void Dispose()
@@ -60,7 +62,7 @@ public sealed partial class HomesModule : IEssentialsModule
             : [];
 
     private IChatCommand Register(string command, OnCommandDelegate handler)
-        => api.ChatCommands.Create(command)
+        => commands.Add(command)
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:{command}-description"))
             .RequiresPrivilege(config.RequiredPrivilege)
             .RequiresPlayer()

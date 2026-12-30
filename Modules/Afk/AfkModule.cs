@@ -27,6 +27,7 @@ public sealed class AfkModule : IEssentialsModule
     ];
 
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly AfkConfig config;
     private readonly ILogger logger;
     private readonly AfkProtection protection;
@@ -39,9 +40,10 @@ public sealed class AfkModule : IEssentialsModule
     private readonly List<(bool IsGood, string TextKey, object[] Args)> otherMods = new();
     private long tickListener;
 
-    public AfkModule(ICoreServerAPI api, AfkConfig config, ILogger logger)
+    public AfkModule(ICoreServerAPI api, ModCommands commands, AfkConfig config, ILogger logger)
     {
         this.api = api;
+        this.commands = commands;
         this.config = config;
         this.logger = logger;
         protection = new AfkProtection(api, afk.Contains, OnDamaged, logger);
@@ -59,7 +61,7 @@ public sealed class AfkModule : IEssentialsModule
         protection.Apply();
         FreezeOtherMods();
 
-        api.ChatCommands.Create("afk")
+        commands.Add("afk")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:afk-description"))
             .RequiresPrivilege(Privilege.chat)
             .RequiresPlayer()
