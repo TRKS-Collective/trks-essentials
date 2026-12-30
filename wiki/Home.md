@@ -8,7 +8,7 @@
 
 TRKS Essentials brings small helpers for your Vintage Story server: AFK protection, a safe way back after death, homes, sorting, shared waypoints and more. Every module can be switched off.
 
-> **Version:** This wiki describes 0.6.2. The newest download is still **0.6.1**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
+> **Version:** This wiki describes 0.7.0. The newest download is still **0.6.1**. What is missing there is marked on the pages. See [Updates and Test Mode](Updates-and-Test-Mode).
 
 | Page | What you find there |
 |---|---|
@@ -29,7 +29,7 @@ Download: [GitHub releases](https://github.com/TRKS-Collective/trks-essentials/r
 
 TRKS Essentials bringt kleine Helfer für deinen Vintage-Story-Server: AFK-Schutz, einen sicheren Weg zurück nach dem Tod, Homes, Sortieren, geteilte Wegpunkte und mehr. Jedes Modul lässt sich ausschalten.
 
-> **Version:** Dieses Wiki beschreibt 0.6.2. Zum Herunterladen gibt es bisher **0.6.1**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
+> **Version:** Dieses Wiki beschreibt 0.7.0. Zum Herunterladen gibt es bisher **0.6.1**. Was dort noch fehlt, ist auf den Seiten markiert. Mehr dazu unter [Updates und Testmodus](Updates-und-Testmodus).
 
 | Seite | Was du dort findest |
 |---|---|

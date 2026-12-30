@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.2
+## 0.7.0
 
 - New: every command also has a long name, for example `/trks-essentials home`. The short ones stay. If another mod already uses a short name, only that one is missing and no longer the whole module.
 - Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/reload essentials` became `/op-trks reload essentials`, the old name still works for now and tells you the new one.

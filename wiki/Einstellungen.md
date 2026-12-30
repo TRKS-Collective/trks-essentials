@@ -1,4 +1,4 @@
-> **Ab 0.6.2:** `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`. In 0.6.1 liest `/reload essentials` die Datei neu ein.
+> **Ab 0.7.0:** `ConsoleReport`, `ConsoleLogo` und `UpdatePopup`. In 0.6.1 liest `/reload essentials` die Datei neu ein.
 
 Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/op-trks reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
 

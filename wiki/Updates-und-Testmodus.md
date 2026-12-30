@@ -1,6 +1,6 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.6.2**. Zum Herunterladen gibt es bisher **0.6.1**. Neu in 0.6.2 und deshalb in 0.6.1 noch nicht enthalten:
+Version **0.7.0**. Zum Herunterladen gibt es bisher **0.6.1**. Neu in 0.7.0 und deshalb in 0.6.1 noch nicht enthalten:
 
 - Lange Namen für alle Befehle, zum Beispiel `/trks-essentials home`
 - Admin-Befehle unter `/op-trks`, aus `/reload essentials` wurde `/op-trks reload essentials`
@@ -15,7 +15,7 @@ Alle Änderungen stehen im [Changelog](https://github.com/TRKS-Collective/trks-e
 
 Betritt ein Admin den Server, zeigt eine farbige Liste im Chat die installierten TRKS-Mods mit Version, verfügbarem Update und Links. Der Server fragt beim Start und danach einmal pro Stunde bei GitHub und der ModDB nach.
 
-Ab 0.6.2 kommen zwei Stellen dazu:
+Ab 0.7.0 kommen zwei Stellen dazu:
 
 - **Popup im Spiel:** Es erscheint einmal pro neuer Version und schließt sich nach einer Minute von selbst. Standardmäßig sehen es nur Admins, im Einzelspieler bist das du. Es braucht eine der TRKS-Mods in deinem eigenen Spiel.
 - **Startmeldung:** Die Konsole eines eigenständigen Servers zeigt alle TRKS-Mods mit Version, fehlende Abhängigkeiten und das Ergebnis der Update-Prüfung.
@@ -24,7 +24,7 @@ Alles davon änderst du unter [Einstellungen](Einstellungen).
 
 ## Testmodus
 
-Ab 0.6.2.
+Ab 0.7.0.
 
 Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
 
