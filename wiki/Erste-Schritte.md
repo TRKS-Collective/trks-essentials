@@ -1,0 +1,36 @@
+| Wo | Installieren? | Was es bewirkt |
+| --- | --- | --- |
+| **Server** | **Pflicht** | Ohne die Mod auf dem Server funktioniert nichts. |
+| **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt Fenster, Tasten und das Ergänzen im Chat dazu. Wer sie nicht hat, kann trotzdem beitreten. |
+| **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
+
+Was wo funktioniert:
+
+| Funktion | Mod nur auf dem Server | Auch auf dem Client |
+| --- | --- | --- |
+| **AFK** | `/afk` | Nichts weiter nötig |
+| **Back** | `/back` | Nichts weiter nötig |
+| **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
+| **Sortieren** | `/sort` | + mittlere Maustaste |
+| **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
+| **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
+
+Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+
+> **Wichtig:** **Du suchst die Gilden?** Seit 0.6.1 sind sie eine eigene Mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). Wenn du von 0.5.0 oder 0.6.0 aktualisierst, installiere sie zusammen mit dieser Version auf dem Server. Gilden, Ränge, Homes und ihre Einstellungen werden übernommen. Installierst du sie nicht, bleiben sie in der Welt gespeichert.
+
+## Installieren
+
+1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) oder in der [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials) herunterladen. **Server:** in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselbe Zip in `VintagestoryData/Mods` deines eigenen Spiels legen. Im Einzelspieler reicht das allein.
+2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
+3. Beim Aktualisieren die alte Zip löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst.
+4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
+
+> **Hinweis:** Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.
+
+## Ausprobieren
+
+1. Gib dort, wo du wohnst, `/sethome base` ein.
+2. Lauf ein Stück weg und gib `/home base` ein. Du bist wieder da.
+3. `/help essentials` zeigt dir alles andere.

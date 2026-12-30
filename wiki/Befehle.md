@@ -1,0 +1,25 @@
+> **Ab 0.6.2:** `/op-trks` und die langen Namen mit `/trks-essentials`. In 0.6.1 nehmen Admins `/reload essentials`.
+
+| Befehl | Was er macht | Mehr |
+|---|---|---|
+| `/afk` | Schützt dich, solange du weg bist. | [AFK Back und Homes](AFK-Back-und-Homes) |
+| `/back` | Bringt dich dorthin, wo du zuletzt gestorben bist. | [AFK Back und Homes](AFK-Back-und-Homes) |
+| `/sethome`, `/home`, `/delhome`, `/listhome` | Orte speichern und dorthin zurückkehren. | [AFK Back und Homes](AFK-Back-und-Homes) |
+| `/sort` | Sortiert die geöffnete Truhe oder deine Taschen. | [Sortieren](Sortieren) |
+| `/wplist`, `/wpdel`, `/wp-share` | Wegpunkte anzeigen, löschen und teilen. | [Wegpunkte](Wegpunkte) |
+| `/quit`, `/exit`, `/reconnect` | Den Server verlassen, oder verlassen und neu verbinden. | [Verlassen und neu verbinden](Verlassen-und-neu-verbinden) |
+| `/help essentials` | Zeigt alle Befehle der Mod. | |
+| `/op-trks reload essentials` | Admins: liest die Einstellungen neu ein. | [Einstellungen](Einstellungen) |
+| `/op-trks debug` | Admins: Testmodus, ab 0.6.2. | [Updates und Testmodus](Updates-und-Testmodus) |
+
+## Hilfe im Chat
+
+`/help essentials` zeigt alle Befehle der Mod mit kurzer Beschreibung. `/essentials` und `/trks-essentials` zeigen dieselbe Liste.
+
+Jeder Befehl hat auch einen langen Namen, der mit `/trks-essentials` beginnt: `/trks-essentials home` macht dasselbe wie `/home`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir.
+
+Alle Admin-Befehle der TRKS-Mods liegen zusammen unter `/op-trks`, dort werden sie auch aufgelistet.
+
+Ist die Mod auch bei dir installiert, hilft der Chat, während du einen Befehl tippst, auch bei Befehlen des Spiels und anderer Mods. Eine Liste über dem Chat zeigt, was passt: Befehle, Unterbefehle, Spieler, Rollen, Gruppen und Gegenstände, dazu deine Wegpunkte für `/wp-share` oder deine Homes für `/home`. Angeboten wird nur, was du auch benutzen darfst. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
+
+Ist die Mod bei dir installiert, gehen alle Befehle der TRKS-Mods auch mit einem Punkt: `.home` ist dasselbe wie `/home`. Punkt-Befehle des Spiels, zum Beispiel `.reconnect`, bleiben, wie sie sind.
