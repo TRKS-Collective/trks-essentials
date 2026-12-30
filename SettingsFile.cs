@@ -12,7 +12,7 @@ using Answer = (bool Success, string Text);
 
 namespace TrksEssentials;
 
-/// <summary>Reads trksessentials.json, at the start and again for "/reload essentials".</summary>
+/// <summary>Reads trksessentials.json, at the start and again for "/op-trks reload essentials".</summary>
 public class SettingsFile
 {
     private const string FileName = "trksessentials.json";

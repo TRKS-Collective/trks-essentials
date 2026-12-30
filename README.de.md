@@ -101,7 +101,11 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Alle Befehle im Chat
 
-`/help essentials` zeigt alle Befehle der Mod mit kurzer Beschreibung. `/essentials` zeigt dieselbe Liste.
+`/help essentials` zeigt alle Befehle der Mod mit kurzer Beschreibung. `/essentials` und `/trks-essentials` zeigen dieselbe Liste.
+
+Jeder Befehl hat auch einen langen Namen, der mit `/trks-essentials` beginnt: `/trks-essentials home` macht dasselbe wie `/home`. Die langen Namen gehen immer. Belegt eine andere Mod schon einen kurzen, fehlt nur dieser, und die Startmeldung in der Server-Konsole sagt es dir.
+
+Alle Admin-Befehle der TRKS-Mods liegen zusammen unter `/op-trks`, dort werden sie auch aufgelistet.
 
 Ist die Mod auch bei dir installiert, hilft der Chat, während du einen Befehl tippst, auch bei Befehlen des Spiels und anderer Mods. Eine Liste über dem Chat zeigt, was passt: Befehle, Unterbefehle, Spieler, Rollen, Gruppen und Gegenstände, dazu deine Wegpunkte für `/wp-share` oder deine Homes für `/home`. Angeboten wird nur, was du auch benutzen darfst. `Tab` übernimmt den ersten Eintrag, noch einmal `Tab` den nächsten, `Umschalt+Tab` den vorherigen. Bei Wegpunkten kannst du auch den Titel tippen, die Mod setzt die Nummer ein.
 
@@ -181,7 +185,7 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
+Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/op-trks reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
 
 ```json
 {
@@ -251,15 +255,15 @@ Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsc
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
 
-Mit `/op-debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
 
 | Befehl | Was er macht |
 |---|---|
-| `/op-debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
-| `/op-debug popup` | Das Update-Popup mit erfundenen Versionen. |
-| `/op-debug chat` | Die Chatmeldung mit erfundenen Versionen. |
-| `/op-debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |
-| `/op-debug check` | Startet sofort eine echte Update-Prüfung, höchstens einmal pro Minute. |
+| `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
+| `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
+| `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |
+| `/op-trks debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |
+| `/op-trks debug check` | Startet sofort eine echte Update-Prüfung, höchstens einmal pro Minute. |
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Ein Modul hinzufügen
 
@@ -268,8 +272,9 @@ Jedes Modul hat einen eigenen Ordner in `Modules` und kennt die anderen nicht.
 1. Lege einen Ordner `Modules/MyFeature` an, mit einer Klasse für die Einstellungen, die `Enabled` enthält, und einer Klasse, die `IEssentialsModule` umsetzt.
 2. Trage die Einstellungen in `EssentialsConfig.cs` ein.
 3. Erzeuge das Modul in `CreateModules` in `TrksEssentialsModSystem.cs`. Müssen zwei Module zusammenarbeiten, verbinde sie auch dort, so wie `/back` und `/afk`.
-4. Ergänze die Texte in `en.json` und `de.json` unter `assets/trksessentials/lang`. Für jeden Befehl füllen `help-befehl` und `syntax-befehl` die Liste in `/help essentials`.
-5. Soll der Chat die Angaben zu deinen Befehlen ergänzen, setze `Suggest` um.
+4. Lege Befehle mit `commands.Add("name")` an. So bekommen sie den langen und den kurzen Namen.
+5. Ergänze die Texte in `en.json` und `de.json` unter `assets/trksessentials/lang`. Für jeden Befehl füllen `help-befehl` und `syntax-befehl` die Liste in `/help essentials`.
+6. Soll der Chat die Angaben zu deinen Befehlen ergänzen, setze `Suggest` um.
 
 Um den Schalter und um Konflikte mit anderen Mods kümmert sich das Mod-System. Startet ein Modul nicht, laufen die anderen trotzdem.
 

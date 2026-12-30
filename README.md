@@ -101,7 +101,11 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> All commands in the chat
 
-`/help essentials` lists all commands of the mod with a short description. `/essentials` shows the same list.
+`/help essentials` lists all commands of the mod with a short description. `/essentials` and `/trks-essentials` show the same list.
+
+Every command also has a long name that starts with `/trks-essentials`: `/trks-essentials home` does the same as `/home`. The long names always work. If another mod already uses a short name, only that one is missing, and the start message in the server console tells you.
+
+All admin commands of the TRKS mods are together under `/op-trks`, which lists them.
 
 If the mod is installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
 
@@ -181,7 +185,7 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksessentials.json` in the data folder. `/reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
+The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
 
 ```json
 {
@@ -251,15 +255,15 @@ The answers of the commands follow the language of each player, in English or Ge
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
 
-With `/op-debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-debug off` or a restart of the server ends the test mode.
+With `/op-trks debug on` admins can try what otherwise needs a new version or other players. The command also works in the server console, and all TRKS mods share it. Samples are marked with `[Test]`. Nothing of them is saved, and the popup still tells you about real new versions later. `/op-trks debug off` or a restart of the server ends the test mode.
 
 | Command | What it does |
 |---|---|
-| `/op-debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
-| `/op-debug popup` | The update popup with invented versions. |
-| `/op-debug chat` | The chat message with invented versions. |
-| `/op-debug console` | The start message again in the server console, with invented updates. |
-| `/op-debug check` | Starts a real update check right away, at most once per minute. |
+| `/op-trks debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
+| `/op-trks debug popup` | The update popup with invented versions. |
+| `/op-trks debug chat` | The chat message with invented versions. |
+| `/op-trks debug console` | The start message again in the server console, with invented updates. |
+| `/op-trks debug check` | Starts a real update check right away, at most once per minute. |
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Add a module
 
@@ -268,8 +272,9 @@ Each module has its own folder in `Modules` and does not know the others.
 1. Create a folder `Modules/MyFeature` with a settings class that has `Enabled`, and a class that implements `IEssentialsModule`.
 2. Add the settings class to `EssentialsConfig.cs`.
 3. Create the module in `CreateModules` in `TrksEssentialsModSystem.cs`. If two modules have to work together, connect them there too, like `/back` and `/afk`.
-4. Add the texts to `en.json` and `de.json` in `assets/trksessentials/lang`. For every command, `help-command` and `syntax-command` fill the list in `/help essentials`.
-5. If the chat should complete the arguments of your commands, implement `Suggest`.
+4. Create commands with `commands.Add("name")`. That gives them the long and the short name.
+5. Add the texts to `en.json` and `de.json` in `assets/trksessentials/lang`. For every command, `help-command` and `syntax-command` fill the list in `/help essentials`.
+6. If the chat should complete the arguments of your commands, implement `Suggest`.
 
 The mod system takes care of the switch and of conflicts with other mods. If a module fails to start, the others keep running.
 

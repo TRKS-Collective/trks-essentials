@@ -14,12 +14,9 @@ public interface IEssentialsModule : IDisposable
     /// <summary>The switch in the settings file.</summary>
     bool Enabled { get; }
 
-    /// <summary>Chat commands of the module, without the slash. The module stays off if another mod already owns one of them.
+    /// <summary>Commands of the module, without the slash. Start creates them with ModCommands.Add, as /trks-essentials command and /command.
     /// Every command needs the texts help-command and syntax-command in the language files.</summary>
     string[] Commands { get; }
-
-    /// <summary>Other names of the commands. Known after Start.</summary>
-    string[] Aliases => [];
 
     /// <summary>Mod id of the older mod with the same feature, if there is one. The module stays off while that one is installed.</summary>
     string? StandaloneModId => null;
@@ -36,7 +33,7 @@ public interface IEssentialsModule : IDisposable
     /// <summary>Registers commands and events. If it throws, the module is disposed and stays off.</summary>
     void Start();
 
-    /// <summary>The settings have new values after "/reload essentials". Only needed for what was handed to the game at the start.</summary>
+    /// <summary>The settings have new values after "/op-trks reload essentials". Only needed for what was handed to the game at the start.</summary>
     void OnSettingsChanged()
     {
     }

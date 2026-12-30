@@ -28,6 +28,7 @@ public class TrksEssentialsModSystem : ModSystem
     private readonly List<IEssentialsModule> running = new();
     private readonly List<string> switchedOff = new();
     private readonly List<(string TextKey, object[] Args)> problems = new();
+    private ModCommands? commands;
     private UpdateCheck? updateCheck;
     private ClientPresence? clients;
     private ShareClient? shareClient;
@@ -42,15 +43,15 @@ public class TrksEssentialsModSystem : ModSystem
         var config = settings.Current;
         new ConsoleReport(api, Mod, config.ConsoleReport, config.ConsoleLogo, ConsoleNotes);
         UpdatePopup.Start(api, config.UpdatePopup);
-        foreach (var module in CreateModules(api, config)) TryStart(api, module);
-        string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged()))) ? [ReloadCommand.Command] : [];
-        string[] debug = DebugCommand.Register(api, Mod.Logger) ? [DebugCommand.Command] : [];
+        commands = new ModCommands(api, Mod.Logger, HelpTopic);
+        foreach (var module in CreateModules(api, commands, config)) TryStart(api, module);
+        ReloadCommand.Register(commands, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged())));
+        DebugCommand.Register(commands);
         DebugCommand.Add(api, "safe-place", "debug-safe-place", (player, language) => FindSafePlace(api, player, language));
-        string[] commands = [.. running.SelectMany(module => module.Commands), .. reload, .. debug];
-        clients!.Commands = () => [.. commands, .. running.SelectMany(module => module.Aliases), HelpTopic, .. SharedCommands.All(api).Keys];
+        clients!.Commands = () => commands.Names.Union(SharedCommands.All(api).Keys);
         if (api.ModLoader.IsModEnabled("trksstacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
-        new CompletionServer(api, running);
-        new CommandHelp(api, Mod.Info!, HelpTopic, commands).Start(Mod.Logger);
+        new CompletionServer(api, commands, running);
+        new CommandHelp(commands, Mod.Info!).Start();
         Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
 
         if (!config.JoinMessage) return;
@@ -90,6 +91,7 @@ public class TrksEssentialsModSystem : ModSystem
         if (running.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules", string.Join(", ", running.Select(module => module.Name))));
         if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
         foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
+        foreach (var note in commands?.ConsoleNotes(language) ?? []) yield return note;
         foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Warning, Text(key, args));
     }
 
@@ -109,20 +111,20 @@ public class TrksEssentialsModSystem : ModSystem
         return (true, DebugCommand.Mark + Text("safe-place-near", (int)Math.Ceiling(distance), (int)(place.X - spawn.X), (int)place.Y, (int)(place.Z - spawn.Z)));
     }
 
-    private IEssentialsModule[] CreateModules(ICoreServerAPI api, EssentialsConfig config)
+    private IEssentialsModule[] CreateModules(ICoreServerAPI api, ModCommands commands, EssentialsConfig config)
     {
-        var afk = new AfkModule(api, config.Afk, Mod.Logger);
+        var afk = new AfkModule(api, commands, config.Afk, Mod.Logger);
         var teleport = new SafeTeleport(api);
         clients = new ClientPresence(api);
 
         return
         [
             afk,
-            new BackModule(api, config.Back, teleport),
-            new HomesModule(api, config.Homes, teleport),
-            new SortModule(api, config.Sort),
-            new WaypointShareModule(api, config.WaypointShare, clients),
-            new SessionModule(api, config.Session, clients)
+            new BackModule(api, commands, config.Back, teleport),
+            new HomesModule(api, commands, config.Homes, teleport),
+            new SortModule(api, commands, config.Sort),
+            new WaypointShareModule(api, commands, config.WaypointShare, clients),
+            new SessionModule(api, commands, config.Session, clients)
         ];
     }
 
@@ -138,14 +140,6 @@ public class TrksEssentialsModSystem : ModSystem
         {
             Mod.Logger.Warning("Module {0} stays off, because the standalone mod \"{1}\" is installed. Remove that mod to use the module.", module.Name, module.StandaloneModId);
             problems.Add(("console-standalone", [module.Name, module.StandaloneModId]));
-            return;
-        }
-
-        var taken = module.Commands.FirstOrDefault(command => api.ChatCommands.Get(command) != null);
-        if (taken != null)
-        {
-            Mod.Logger.Warning("Module {0} stays off, because another mod already uses /{1}.", module.Name, taken);
-            problems.Add(("console-command-taken", [module.Name, taken]));
             return;
         }
 

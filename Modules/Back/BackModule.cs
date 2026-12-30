@@ -15,14 +15,16 @@ public sealed class BackModule : IEssentialsModule
     private const string StorageKey = "trks:deathpoint";
 
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly BackConfig config;
     private readonly Dictionary<string, long> lastUseMs = new();
 
     private readonly SafeTeleport teleport;
 
-    public BackModule(ICoreServerAPI api, BackConfig config, SafeTeleport teleport)
+    public BackModule(ICoreServerAPI api, ModCommands commands, BackConfig config, SafeTeleport teleport)
     {
         this.api = api;
+        this.commands = commands;
         this.config = config;
         this.teleport = teleport;
     }
@@ -34,7 +36,7 @@ public sealed class BackModule : IEssentialsModule
 
     public void Start()
     {
-        api.ChatCommands.Create("back")
+        commands.Add("back")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:back-description"))
             .RequiresPrivilege(config.RequiredPrivilege)
             .RequiresPlayer()
@@ -45,7 +47,7 @@ public sealed class BackModule : IEssentialsModule
 
     public void OnSettingsChanged()
     {
-        foreach (string command in Commands) api.ChatCommands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
+        foreach (string command in Commands) commands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
     }
 
     public void Dispose() => api.Event.PlayerDeath -= OnPlayerDeath;

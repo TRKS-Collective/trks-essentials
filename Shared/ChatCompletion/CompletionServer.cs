@@ -13,12 +13,14 @@ public class CompletionServer
     private const int MaxTextLength = 200;
 
     private readonly ICoreServerAPI api;
+    private readonly ModCommands commands;
     private readonly IReadOnlyList<IEssentialsModule> modules;
     private readonly IServerNetworkChannel channel;
 
-    public CompletionServer(ICoreServerAPI api, IReadOnlyList<IEssentialsModule> modules)
+    public CompletionServer(ICoreServerAPI api, ModCommands commands, IReadOnlyList<IEssentialsModule> modules)
     {
         this.api = api;
+        this.commands = commands;
         this.modules = modules;
         channel = api.Network.RegisterChannel(CompletionNetwork.ChannelName);
         foreach (var type in CompletionNetwork.MessageTypes) channel.RegisterMessageType(type);
@@ -40,6 +42,8 @@ public class CompletionServer
         }
     }
 
+    private IEssentialsModule? ModuleOf(string command) => modules.FirstOrDefault(module => module.Commands.Contains(command));
+
     private IEnumerable<Suggestion> Suggest(IServerPlayer player, string text, string typed)
     {
         var caller = Caller.FromPlayer(player);
@@ -50,10 +54,22 @@ public class CompletionServer
 
         // The modules know more than the game, for example the titles of waypoints.
         string command = words[0].ToLowerInvariant();
-        var module = modules.FirstOrDefault(module => module.Commands.Contains(command) || module.Aliases.Contains(command));
+        var known = api.ChatCommands.Get(command);
+        var module = commands.Owns(command) ? ModuleOf(command) : null;
+        if (words.Length > 1 && (command == commands.Main || command == commands.Name))
+        {
+            // "/trks-essentials home" continues like "/home".
+            module = ModuleOf(words[1].ToLowerInvariant());
+            if (module != null)
+            {
+                words = words[1..];
+                command = words[0].ToLowerInvariant();
+                known = commands.Get(command);
+            }
+        }
         SharedCommands.All(api).TryGetValue(command, out var ofOtherMod);
         if (module == null && ofOtherMod == null) return CommandTree.SuggestArguments(api, caller, words, typed);
-        if (api.ChatCommands.Get(command)?.IsAvailableTo(caller) != true) return [];
+        if (known?.IsAvailableTo(caller) != true) return [];
         return module?.Suggest(player, command, words[1..]) ?? ofOtherMod!(player, words[1..]).Select(word => new Suggestion(word.Key, word.Value));
     }
 }
