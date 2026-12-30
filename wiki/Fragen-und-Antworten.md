@@ -19,6 +19,9 @@ Dort kopiert sie weiterhin den Stapel. Nimm `/sort`.
 **Ich will eine einzelne Funktion ausschalten.**
 Jedes Modul hat in den [Einstellungen](Einstellungen) einen Schalter `Enabled`. Danach ist ein Neustart nötig.
 
+**Gibt es die Mod in meiner Sprache?**
+Es gibt sie auf Deutsch und Englisch. Du kannst eine [weitere Sprache anfragen](https://github.com/TRKS-Collective/trks-essentials/issues/new/choose) oder [selbst übersetzen](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.de.md), ganz ohne Programmieren.
+
 ## Nichts davon hilft?
 
 Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-essentials/issues) eröffnen. Schreib uns bitte die Version der Mod und des Spiels dazu und was im Server-Log steht.
