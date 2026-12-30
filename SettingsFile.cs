@@ -19,7 +19,8 @@ public class SettingsFile
     private const string GuildsFile = "trksguilds.json";
 
     // Modules and the update check are only started together with the server.
-    private static readonly string[] NeedRestart = ["Enabled", nameof(EssentialsConfig.JoinMessage), nameof(EssentialsConfig.UpdateCheck)];
+    private static readonly string[] NeedRestart = ["Enabled", nameof(EssentialsConfig.JoinMessage), nameof(EssentialsConfig.UpdateCheck),
+        nameof(EssentialsConfig.ConsoleReport), nameof(EssentialsConfig.ConsoleLogo), nameof(EssentialsConfig.UpdatePopup)];
 
     private readonly ICoreServerAPI api;
     private readonly ILogger logger;
@@ -46,7 +47,10 @@ public class SettingsFile
         catch (Exception e)
         {
             logger.Warning("Could not read {0} again, the settings stay as they are: {1}", FileName, e.Message);
-            return (false, PlayerText.In(language, "reload-broken", FileName, e.Message.Replace("<", "&lt;")));
+
+            // The game formats every answer once more, so braces in it would be an error.
+            string reason = e.Message.Replace("<", "&lt;").Replace('{', '(').Replace('}', ')');
+            return (false, PlayerText.In(language, "reload-broken", FileName, reason));
         }
 
         var changed = new List<string>();

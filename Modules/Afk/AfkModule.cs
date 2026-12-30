@@ -36,6 +36,7 @@ public sealed class AfkModule : IEssentialsModule
     private readonly Dictionary<string, long> pendingUntilMs = new();
     private readonly Dictionary<string, long> lastDamageMs = new();
     private readonly Dictionary<string, long> lastEndMs = new();
+    private readonly List<(bool IsGood, string TextKey, object[] Args)> otherMods = new();
     private long tickListener;
 
     public AfkModule(ICoreServerAPI api, AfkConfig config, ILogger logger)
@@ -50,6 +51,7 @@ public sealed class AfkModule : IEssentialsModule
     public bool Enabled => config.Enabled;
     public string[] Commands => ["afk"];
     public string StandaloneModId => "afkmod";
+    public IEnumerable<(bool IsGood, string TextKey, object[] Args)> OtherMods => otherMods;
 
     public void Start()
     {
@@ -99,16 +101,18 @@ public sealed class AfkModule : IEssentialsModule
     {
         foreach (var (modId, behaviorType) in FrozenBehaviors)
         {
-            if (!api.ModLoader.IsModEnabled(modId)) continue;
+            if (api.ModLoader.GetMod(modId) is not { } mod) continue;
             try
             {
                 protection.FreezeBehavior(behaviorType);
                 logger.Notification("AFK also freezes the values of the mod \"{0}\".", modId);
+                otherMods.Add((true, "console-afk-freezes", [mod.Info!.Name!]));
             }
             catch (Exception e)
             {
                 // The protection against damage still works, so the module can stay on.
                 logger.Warning("AFK cannot freeze the values of the mod \"{0}\", its version may not be supported: {1}", modId, e.Message);
+                otherMods.Add((false, "console-afk-unsupported", [mod.Info!.Name!]));
             }
         }
     }

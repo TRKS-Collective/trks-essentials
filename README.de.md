@@ -180,7 +180,7 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage` und `UpdateCheck` brauchen einen Neustart, ebenso eine neue Version der Mod.
+Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
 
 ```json
 {
@@ -214,7 +214,10 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essential
     "Enabled": true
   },
   "JoinMessage": true,
-  "UpdateCheck": true
+  "UpdateCheck": true,
+  "ConsoleReport": true,
+  "ConsoleLogo": "auto",
+  "UpdatePopup": "admins"
 }
 ```
 
@@ -239,6 +242,9 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essential
 | `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
 | `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
 | `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
+| `ConsoleReport` | `true` | Zeigt die Startmeldung in der Konsole eines eigenständigen Servers. `false` in einer TRKS-Mod schaltet sie für alle ab. |
+| `ConsoleLogo` | `auto` | Das Logo darin. `auto` nimmt einfache Zeichen, wenn die Konsole das echte nicht zeigen kann, `full` und `plain` erzwingen eins davon, `off` lässt das Logo weg. |
+| `UpdatePopup` | `admins` | Wer das Popup im Spiel sieht, wenn es ein Update gibt: `admins`, `all` (alle) oder `off` (niemand). `off` in einer TRKS-Mod gilt für alle. Braucht `UpdateCheck`. |
 
 Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
 

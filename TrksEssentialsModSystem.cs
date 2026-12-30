@@ -26,6 +26,8 @@ public class TrksEssentialsModSystem : ModSystem
     private const string ModDbPage = "https://mods.vintagestory.at/trkscollectiveessentials";
 
     private readonly List<IEssentialsModule> running = new();
+    private readonly List<string> switchedOff = new();
+    private readonly List<(string TextKey, object[] Args)> problems = new();
     private UpdateCheck? updateCheck;
     private ClientPresence? clients;
     private ShareClient? shareClient;
@@ -38,6 +40,8 @@ public class TrksEssentialsModSystem : ModSystem
     {
         var settings = new SettingsFile(api, Mod.Logger);
         var config = settings.Current;
+        new ConsoleReport(api, Mod, config.ConsoleReport, config.ConsoleLogo, ConsoleNotes);
+        UpdatePopup.Start(api, config.UpdatePopup);
         foreach (var module in CreateModules(api, config)) TryStart(api, module);
         string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged()))) ? [ReloadCommand.Command] : [];
         string[] commands = [.. running.SelectMany(module => module.Commands), .. reload];
@@ -65,6 +69,7 @@ public class TrksEssentialsModSystem : ModSystem
         shareClient.Start();
         completionClient = new CompletionClient(api, dotCommands);
         completionClient.Start();
+        UpdatePopup.Start(api);
     }
 
     public override void Dispose()
@@ -74,6 +79,16 @@ public class TrksEssentialsModSystem : ModSystem
         updateCheck?.Dispose();
         shareClient?.Dispose();
         completionClient?.Dispose();
+    }
+
+    private IEnumerable<KeyValuePair<string, string>> ConsoleNotes(string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, key, args);
+
+        if (running.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules", string.Join(", ", running.Select(module => module.Name))));
+        if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
+        foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
+        foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Warning, Text(key, args));
     }
 
     private IEssentialsModule[] CreateModules(ICoreServerAPI api, EssentialsConfig config)
@@ -95,11 +110,16 @@ public class TrksEssentialsModSystem : ModSystem
 
     private void TryStart(ICoreServerAPI api, IEssentialsModule module)
     {
-        if (!module.Enabled) return;
+        if (!module.Enabled)
+        {
+            switchedOff.Add(module.Name);
+            return;
+        }
 
         if (module.StandaloneModId != null && api.ModLoader.IsModEnabled(module.StandaloneModId))
         {
             Mod.Logger.Warning("Module {0} stays off, because the standalone mod \"{1}\" is installed. Remove that mod to use the module.", module.Name, module.StandaloneModId);
+            problems.Add(("console-standalone", [module.Name, module.StandaloneModId]));
             return;
         }
 
@@ -107,6 +127,7 @@ public class TrksEssentialsModSystem : ModSystem
         if (taken != null)
         {
             Mod.Logger.Warning("Module {0} stays off, because another mod already uses /{1}.", module.Name, taken);
+            problems.Add(("console-command-taken", [module.Name, taken]));
             return;
         }
 
@@ -120,6 +141,7 @@ public class TrksEssentialsModSystem : ModSystem
             // One broken module must not take the others down.
             Mod.Logger.Error("Module {0} could not be started and stays off.", module.Name);
             Mod.Logger.Error(e);
+            problems.Add(("console-module-failed", [module.Name]));
             module.Dispose();
         }
     }

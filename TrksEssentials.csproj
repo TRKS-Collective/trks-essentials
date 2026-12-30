@@ -6,7 +6,9 @@
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin/$(Configuration)/Mods/trksessentials</OutputPath>
-    <Version>0.6.1</Version>
+    <Version>0.6.2</Version>
+    <!-- The game cannot load a second dll with the same name. With the version in it, an update works without a restart of the game. -->
+    <AssemblyName>TrksEssentials-$(Version)</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -47,6 +49,14 @@
   <ItemGroup>
     <Content Include="modinfo.json;modicon.png;assets/**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- The dll of an older version would end up in the zip too. -->
+  <Target Name="RemoveOldVersions" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <OldVersions Include="$(OutputPath)/TrksEssentials*.dll;$(OutputPath)/TrksEssentials*.pdb" Exclude="$(OutputPath)/$(AssemblyName).*" />
+    </ItemGroup>
+    <Delete Files="@(OldVersions)" />
+  </Target>
 
   <!-- Release builds also produce Releases/trks_essentials_v<version>.zip, ready for the Mods folder. -->
   <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
