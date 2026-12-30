@@ -251,7 +251,7 @@ The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload
 | `ConsoleLogo` | `auto` | The logo in it. `auto` uses simple characters if the console cannot show the real one, `full` and `plain` force one of them, `off` leaves the logo out. |
 | `UpdatePopup` | `admins` | Who sees the popup in the game when there is an update: `admins`, `all` or `off`. `off` in one TRKS mod counts for all of them. Needs `UpdateCheck`. |
 
-The answers of the commands follow the language of each player, in English or German.
+The answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Test mode for admins
 
@@ -289,6 +289,10 @@ dotnet build -c Release
 ```
 
 The finished zip is in `Releases/`.
+
+## <img src="docs/icons/translate.svg" width="24" height="24" align="top" alt=""> Languages
+
+The mod comes in English and German. You can [ask for another language](https://github.com/TRKS-Collective/trks-essentials/issues/new/choose) or [translate it yourself](https://github.com/TRKS-Collective/.github/blob/main/TRANSLATING.md), without any coding. The texts are in [`assets/trksessentials/lang`](https://github.com/TRKS-Collective/trks-essentials/tree/main/assets/trksessentials/lang).
 
 ## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Contact
 

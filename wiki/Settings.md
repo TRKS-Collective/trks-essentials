@@ -66,4 +66,4 @@ The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload
 | `ConsoleLogo` | `auto` | The logo in it. `auto` uses simple characters if the console cannot show the real one, `full` and `plain` force one of them, `off` leaves the logo out. |
 | `UpdatePopup` | `admins` | Who sees the popup in the game when there is an update: `admins`, `all` or `off`. `off` in one TRKS mod counts for all of them. Needs `UpdateCheck`. |
 
-The answers of the commands follow the language of each player, in English or German.
+The answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
