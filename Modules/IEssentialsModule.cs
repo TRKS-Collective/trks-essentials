@@ -29,6 +29,10 @@ public interface IEssentialsModule : IDisposable
     /// <param name="arguments">The finished arguments before it.</param>
     IEnumerable<Suggestion> Suggest(IServerPlayer player, string command, string[] arguments) => [];
 
+    /// <summary>Mods of others that the module found and works with, or cannot work with. For the start message in the server console,
+    /// each with a text from the language files. Known after Start.</summary>
+    IEnumerable<(bool IsGood, string TextKey, object[] Args)> OtherMods => [];
+
     /// <summary>Registers commands and events. If it throws, the module is disposed and stays off.</summary>
     void Start();
 

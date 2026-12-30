@@ -26,6 +26,8 @@ public class TrksEssentialsModSystem : ModSystem
     private const string ModDbPage = "https://mods.vintagestory.at/trkscollectiveessentials";
 
     private readonly List<IEssentialsModule> running = new();
+    private readonly List<string> switchedOff = new();
+    private readonly List<(string TextKey, object[] Args)> problems = new();
     private UpdateCheck? updateCheck;
     private ClientPresence? clients;
     private ShareClient? shareClient;
@@ -38,9 +40,13 @@ public class TrksEssentialsModSystem : ModSystem
     {
         var settings = new SettingsFile(api, Mod.Logger);
         var config = settings.Current;
+        new ConsoleReport(api, Mod, config.ConsoleReport, config.ConsoleLogo, ConsoleNotes);
+        UpdatePopup.Start(api, config.UpdatePopup);
         foreach (var module in CreateModules(api, config)) TryStart(api, module);
         string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged()))) ? [ReloadCommand.Command] : [];
-        string[] commands = [.. running.SelectMany(module => module.Commands), .. reload];
+        string[] debug = DebugCommand.Register(api, Mod.Logger) ? [DebugCommand.Command] : [];
+        DebugCommand.Add(api, "safe-place", "debug-safe-place", (player, language) => FindSafePlace(api, player, language));
+        string[] commands = [.. running.SelectMany(module => module.Commands), .. reload, .. debug];
         clients!.Commands = () => [.. commands, .. running.SelectMany(module => module.Aliases), HelpTopic, .. SharedCommands.All(api).Keys];
         if (api.ModLoader.IsModEnabled("trksstacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
         new CompletionServer(api, running);
@@ -65,6 +71,7 @@ public class TrksEssentialsModSystem : ModSystem
         shareClient.Start();
         completionClient = new CompletionClient(api, dotCommands);
         completionClient.Start();
+        UpdatePopup.Start(api);
     }
 
     public override void Dispose()
@@ -74,6 +81,32 @@ public class TrksEssentialsModSystem : ModSystem
         updateCheck?.Dispose();
         shareClient?.Dispose();
         completionClient?.Dispose();
+    }
+
+    private IEnumerable<KeyValuePair<string, string>> ConsoleNotes(string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, key, args);
+
+        if (running.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules", string.Join(", ", running.Select(module => module.Name))));
+        if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
+        foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
+        foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Warning, Text(key, args));
+    }
+
+    /// <summary>Where /back and /home would put a player who had died or saved a home right here. Nobody is moved.</summary>
+    private static (bool Success, string Text) FindSafePlace(ICoreServerAPI api, IServerPlayer? player, string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, "debug-" + key, args);
+
+        if (player == null) return (false, Text("needs-player"));
+        const int radius = 24;
+        var here = player.Entity.Pos.XYZ;
+        var place = new SafePlaceFinder(api.World.BlockAccessor, player.Entity.CollisionBox).Find(here, radius);
+        if (place == null) return (true, DebugCommand.Mark + Text("safe-place-none", radius));
+        double distance = place.DistanceTo(here);
+        if (distance < 1) return (true, DebugCommand.Mark + Text("safe-place-here"));
+        var spawn = api.World.DefaultSpawnPosition;
+        return (true, DebugCommand.Mark + Text("safe-place-near", (int)Math.Ceiling(distance), (int)(place.X - spawn.X), (int)place.Y, (int)(place.Z - spawn.Z)));
     }
 
     private IEssentialsModule[] CreateModules(ICoreServerAPI api, EssentialsConfig config)
@@ -95,11 +128,16 @@ public class TrksEssentialsModSystem : ModSystem
 
     private void TryStart(ICoreServerAPI api, IEssentialsModule module)
     {
-        if (!module.Enabled) return;
+        if (!module.Enabled)
+        {
+            switchedOff.Add(module.Name);
+            return;
+        }
 
         if (module.StandaloneModId != null && api.ModLoader.IsModEnabled(module.StandaloneModId))
         {
             Mod.Logger.Warning("Module {0} stays off, because the standalone mod \"{1}\" is installed. Remove that mod to use the module.", module.Name, module.StandaloneModId);
+            problems.Add(("console-standalone", [module.Name, module.StandaloneModId]));
             return;
         }
 
@@ -107,6 +145,7 @@ public class TrksEssentialsModSystem : ModSystem
         if (taken != null)
         {
             Mod.Logger.Warning("Module {0} stays off, because another mod already uses /{1}.", module.Name, taken);
+            problems.Add(("console-command-taken", [module.Name, taken]));
             return;
         }
 
@@ -120,6 +159,7 @@ public class TrksEssentialsModSystem : ModSystem
             // One broken module must not take the others down.
             Mod.Logger.Error("Module {0} could not be started and stays off.", module.Name);
             Mod.Logger.Error(e);
+            problems.Add(("console-module-failed", [module.Name]));
             module.Dispose();
         }
     }

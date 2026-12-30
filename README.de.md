@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/.NET-10-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyBmaWxsPSJ3aGl0ZSIgdmlld0JveD0iMCAwIDI0IDI0IiAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjQgMTJMMTguMzQzMSAxNy42NTY5TDE2LjkyODkgMTYuMjQyNkwyMS4xNzE2IDEyTDE2LjkyODkgNy43NTczNkwxOC4zNDMxIDYuMzQzMTVMMjQgMTJaTTIuODI4NDMgMTJMNy4wNzEwNyAxNi4yNDI2TDUuNjU2ODUgMTcuNjU2OUwwIDEyTDUuNjU2ODUgNi4zNDMxNUw3LjA3MTA3IDcuNzU3MzZMMi44Mjg0MyAxMlpNOS43ODg0NSAyMUg3LjY2MDA5TDE0LjIxMTYgM0gxNi4zMzk5TDkuNzg4NDUgMjFaIi8%2BPC9zdmc%2B" alt=".NET: 10">
   <a href="https://discord.gg/jAdVBVCfq"><img src="https://img.shields.io/badge/Discord-Komm_dazu-8b3ff0?style=for-the-badge&amp;labelColor=2b3040&amp;logo=discord&amp;logoColor=white" alt="Discord: Komm dazu"></a>
   <a href="https://github.com/TRKS-Collective"><img src="https://img.shields.io/badge/GitHub-TRKS--Collective-f08c00?style=for-the-badge&amp;labelColor=2b3040&amp;logo=github&amp;logoColor=white" alt="GitHub: TRKS-Collective"></a>
+  <a href="https://trks-collective.dev"><img src="https://img.shields.io/badge/Website-trks--collective.dev-0ea5d9?style=for-the-badge&amp;labelColor=2b3040" alt="Website: trks-collective.dev"></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> | <b>Deutsch</b></p>
@@ -180,7 +181,7 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
-Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage` und `UpdateCheck` brauchen einen Neustart, ebenso eine neue Version der Mod.
+Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` und `UpdatePopup` brauchen einen Neustart, ebenso eine neue Version der Mod.
 
 ```json
 {
@@ -214,7 +215,10 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essential
     "Enabled": true
   },
   "JoinMessage": true,
-  "UpdateCheck": true
+  "UpdateCheck": true,
+  "ConsoleReport": true,
+  "ConsoleLogo": "auto",
+  "UpdatePopup": "admins"
 }
 ```
 
@@ -239,8 +243,23 @@ Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/reload essential
 | `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
 | `JoinMessage` | `true` | Zeigt Admins im Chat eine Liste der installierten TRKS-Mods mit Version und Links. |
 | `UpdateCheck` | `true` | Sucht beim Start und einmal pro Stunde auf GitHub und in der ModDB nach neueren Versionen und weiteren TRKS-Mods. Nur zusammen mit `JoinMessage` aktiv. |
+| `ConsoleReport` | `true` | Zeigt die Startmeldung in der Konsole eines eigenständigen Servers. `false` in einer TRKS-Mod schaltet sie für alle ab. |
+| `ConsoleLogo` | `auto` | Das Logo darin. `auto` nimmt einfache Zeichen, wenn die Konsole das echte nicht zeigen kann, `full` und `plain` erzwingen eins davon, `off` lässt das Logo weg. |
+| `UpdatePopup` | `admins` | Wer das Popup im Spiel sieht, wenn es ein Update gibt: `admins`, `all` (alle) oder `off` (niemand). `off` in einer TRKS-Mod gilt für alle. Braucht `UpdateCheck`. |
 
 Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers, auf Deutsch oder Englisch.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
+
+Mit `/op-debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+
+| Befehl | Was er macht |
+|---|---|
+| `/op-debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
+| `/op-debug popup` | Das Update-Popup mit erfundenen Versionen. |
+| `/op-debug chat` | Die Chatmeldung mit erfundenen Versionen. |
+| `/op-debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |
+| `/op-debug check` | Startet sofort eine echte Update-Prüfung, höchstens einmal pro Minute. |
 
 ## <img src="docs/icons/integrate.svg" width="24" height="24" align="top" alt=""> Ein Modul hinzufügen
 
@@ -268,7 +287,7 @@ Die fertige Zip liegt danach in `Releases/`.
 
 ## <img src="docs/icons/contact.svg" width="24" height="24" align="top" alt=""> Kontakt
 
-Fragen, Ideen oder ein Fehler? Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-essentials/issues) eröffnen.
+Fragen, Ideen oder ein Fehler? Am schnellsten erreichst du uns auf unserem [Discord](https://discord.gg/jAdVBVCfq). Du kannst auch ein [Issue auf GitHub](https://github.com/TRKS-Collective/trks-essentials/issues) eröffnen. Mehr über uns steht auf [trks-collective.dev](https://trks-collective.dev).
 
 ## <img src="docs/icons/license.svg" width="24" height="24" align="top" alt=""> Lizenz
 
