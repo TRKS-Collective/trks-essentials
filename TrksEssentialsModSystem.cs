@@ -44,7 +44,9 @@ public class TrksEssentialsModSystem : ModSystem
         UpdatePopup.Start(api, config.UpdatePopup);
         foreach (var module in CreateModules(api, config)) TryStart(api, module);
         string[] reload = ReloadCommand.Register(api, Mod.Logger, HelpTopic, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged()))) ? [ReloadCommand.Command] : [];
-        string[] commands = [.. running.SelectMany(module => module.Commands), .. reload];
+        string[] debug = DebugCommand.Register(api, Mod.Logger) ? [DebugCommand.Command] : [];
+        DebugCommand.Add(api, "safe-place", "debug-safe-place", (player, language) => FindSafePlace(api, player, language));
+        string[] commands = [.. running.SelectMany(module => module.Commands), .. reload, .. debug];
         clients!.Commands = () => [.. commands, .. running.SelectMany(module => module.Aliases), HelpTopic, .. SharedCommands.All(api).Keys];
         if (api.ModLoader.IsModEnabled("trksstacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
         new CompletionServer(api, running);
@@ -89,6 +91,22 @@ public class TrksEssentialsModSystem : ModSystem
         if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
         foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
         foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Warning, Text(key, args));
+    }
+
+    /// <summary>Where /back and /home would put a player who had died or saved a home right here. Nobody is moved.</summary>
+    private static (bool Success, string Text) FindSafePlace(ICoreServerAPI api, IServerPlayer? player, string language)
+    {
+        string Text(string key, params object[] args) => PlayerText.In(language, "debug-" + key, args);
+
+        if (player == null) return (false, Text("needs-player"));
+        const int radius = 24;
+        var here = player.Entity.Pos.XYZ;
+        var place = new SafePlaceFinder(api.World.BlockAccessor, player.Entity.CollisionBox).Find(here, radius);
+        if (place == null) return (true, DebugCommand.Mark + Text("safe-place-none", radius));
+        double distance = place.DistanceTo(here);
+        if (distance < 1) return (true, DebugCommand.Mark + Text("safe-place-here"));
+        var spawn = api.World.DefaultSpawnPosition;
+        return (true, DebugCommand.Mark + Text("safe-place-near", (int)Math.Ceiling(distance), (int)(place.X - spawn.X), (int)place.Y, (int)(place.Z - spawn.Z)));
     }
 
     private IEssentialsModule[] CreateModules(ICoreServerAPI api, EssentialsConfig config)
