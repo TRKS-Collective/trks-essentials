@@ -247,7 +247,7 @@ Eigene Farben, `Num 3` und die Größe der Symbole gehen auch auf Servern ohne d
 
 Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
 
-- Du kannst Blöcke und Kreaturen bis zu 50 Blöcke weit anpingen. Spieler im Umkreis von 50 Blöcken um die Markierung sehen sie, auch durch Wände.
+- Du kannst Blöcke und Kreaturen bis zu 150 Blöcke weit anpingen. Spieler im Umkreis von 150 Blöcken um die Markierung sehen sie, auch durch Wände.
 - Nach 8 Sekunden verschwindet sie von selbst.
 - Nach drei Pings hintereinander musst du 10 Sekunden warten. Liegen 10 Sekunden zwischen zwei Pings, wird neu gezählt.
 - Sie hat die Farbe deines Namens im Chat.
@@ -345,7 +345,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Ping": {
     "Enabled": true,
-    "Range": 50,
+    "MaxDistance": 150,
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
@@ -396,7 +396,7 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `NameColors.RequiredPrivilege` | `chat` | Recht, das man für die Farbwahl braucht. Eine Farbe haben alle auch ohne. |
 | `Fly.Enabled` | `true` | Schaltet `/fly` für Admins an oder aus. |
 | `Ping.Enabled` | `true` | Schaltet den Ping in der Welt an oder aus. |
-| `Ping.Range` | `50` | Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen. |
+| `Ping.MaxDistance` | `150` | Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen. Mit Befehl bis `500`, mehr als `150` ohne Gewähr. Hieß bis 0.7.0 `Range` und stand auf `50`. |
 | `Ping.Seconds` | `8` | Sekunden, bis ein Ping verschwindet. |
 | `Ping.MaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `Ping.PauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |

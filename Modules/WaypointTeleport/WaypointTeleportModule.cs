@@ -39,24 +39,30 @@ public sealed class WaypointTeleportModule : IEssentialsModule
         channel = api.Network.RegisterChannel(WaypointTeleportNetwork.ChannelName);
         foreach (var type in WaypointTeleportNetwork.MessageTypes) channel.RegisterMessageType(type);
         channel.SetMessageHandler<TeleportRequest>(OnRequest);
-        api.Event.PlayerNowPlaying += SendRights;
+
+        // The client has to ask. When the game says that a player is playing, the server does not know yet if that player has the mod.
+        channel.SetMessageHandler<TeleportRightsRequest>((player, _) => SendRights(player));
     }
 
     public void OnSettingsChanged()
     {
-        foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>().Where(player => player.ConnectionState == EnumClientState.Playing)) SendRights(player);
+        foreach (var player in api.World.AllOnlinePlayers.OfType<IServerPlayer>().Where(player => ClientMods.Has(api, player, TrksEssentialsModSystem.LangDomain))) SendRights(player);
     }
 
-    public void Dispose() => api.Event.PlayerNowPlaying -= SendRights;
-
-    private void SendRights(IServerPlayer player)
+    public void Dispose()
     {
-        if (ClientMods.Has(api, player, TrksEssentialsModSystem.LangDomain)) channel!.SendPacket(new TeleportRights { Privilege = config.RequiredPrivilege }, player);
     }
+
+    private void SendRights(IServerPlayer player) => channel!.SendPacket(new TeleportRights { Privilege = config.RequiredPrivilege }, player);
 
     private void OnRequest(IServerPlayer player, TeleportRequest request)
     {
-        if (!player.HasPrivilege(config.RequiredPrivilege) || player.Entity is not { Alive: true } entity) return;
+        if (player.Entity is not { Alive: true } entity) return;
+        if (!player.HasPrivilege(config.RequiredPrivilege))
+        {
+            player.Tell("wptp-notallowed", config.RequiredPrivilege);
+            return;
+        }
 
         var layer = api.ModLoader.GetModSystem<WorldMapManager>()?.MapLayers.OfType<WaypointMapLayer>().FirstOrDefault();
         var waypoint = layer?.Waypoints.Find(waypoint => waypoint.Guid == request.WaypointId && waypoint.OwningPlayerUid == player.PlayerUID);

@@ -9,7 +9,7 @@ public static class ShareNetwork
     public const string ChannelName = "trksessentials-waypoints";
 
     // Order matters, it has to be the same on both sides.
-    public static readonly Type[] MessageTypes = [typeof(ShareWindowRequest), typeof(ShareWindow), typeof(ShareRequest), typeof(ShareReply)];
+    public static readonly Type[] MessageTypes = [typeof(ShareWindowRequest), typeof(ShareWindow), typeof(ShareRequest), typeof(ShareReply), typeof(OwnWaypointsRequest)];
 }
 
 public enum ShareTarget
@@ -18,6 +18,13 @@ public enum ShareTarget
     Group = 2,
     Everyone = 3
 }
+
+/// <summary>
+/// Client to server: the game has loaded, please send my waypoints. The game only sends them once the map is open, but the key for
+/// quick waypoints needs them earlier to find the next free name.
+/// </summary>
+[ProtoContract]
+public class OwnWaypointsRequest;
 
 /// <summary>Client to server: the player clicked "Share" on the map.</summary>
 [ProtoContract]

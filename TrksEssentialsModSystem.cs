@@ -53,7 +53,7 @@ public class TrksEssentialsModSystem : ModSystem
     public override void StartServerSide(ICoreServerAPI api)
     {
         TrksMod.Register(api, Mod, Repository, ModDbPage, ConsoleNotes);
-        var settings = new SettingsFile<EssentialsConfig>(api, Mod.Logger, SettingsFileName, prepare: DropGuilds);
+        var settings = new SettingsFile<EssentialsConfig>(api, Mod.Logger, SettingsFileName, prepare: BringUpToDate);
         var commands = new ModCommands(api, Mod, PlayerText.Texts, "trks-essentials", "essentials");
         foreach (var module in CreateModules(api, commands, settings.Current)) TryStart(api, module);
         settings.Reloaded = (_, changed) =>
@@ -132,6 +132,13 @@ public class TrksEssentialsModSystem : ModSystem
         if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
         foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
         foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Incompatible, Text(key, args));
+    }
+
+    /// <summary>Runs after each reading of the settings file, which can come from an older version.</summary>
+    private static void BringUpToDate(EssentialsConfig config)
+    {
+        DropGuilds(config);
+        config.Ping.TakeOverRange();
     }
 
     /// <summary>The settings of the guilds from before 0.6.1 stay in the file until TRKS Guilds has taken them over.</summary>

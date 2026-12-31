@@ -31,7 +31,10 @@ public sealed class WaypointTeleportClient : IDisposable
         this.buttons = buttons;
     }
 
-    private bool IsAllowed => channel is { Connected: true } && privilege != null && api.World.Player.Privileges?.Contains(privilege) == true;
+    // The server only answers if the teleport is switched on there.
+    private bool IsAvailable => channel is { Connected: true } && privilege != null;
+
+    private bool IsAllowed => IsAvailable && api.World.Player.Privileges?.Contains(privilege!) == true;
 
     private bool IsShiftPressed => api.Input.KeyboardKeyStateRaw[(int)GlKeys.ShiftLeft] || api.Input.KeyboardKeyStateRaw[(int)GlKeys.ShiftRight];
 
@@ -40,8 +43,12 @@ public sealed class WaypointTeleportClient : IDisposable
         channel = api.Network.RegisterChannel(WaypointTeleportNetwork.ChannelName);
         foreach (var type in WaypointTeleportNetwork.MessageTypes) channel.RegisterMessageType(type);
         channel.SetMessageHandler<TeleportRights>(rights => privilege = rights.Privilege);
+        api.Event.LevelFinalize += () =>
+        {
+            if (channel.Connected) channel.SendPacket(new TeleportRightsRequest());
+        };
 
-        buttons.ForExisting.Add(window => CanGoTo(window.Waypoint) ? new WaypointButton(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:wptp-button"), () => Go(window)) : null);
+        buttons.ForExisting.Add(window => IsAllowed && IsOwn(window.Waypoint) ? new WaypointButton(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:wptp-button"), () => Go(window)) : null);
 
         current = this;
         try
@@ -62,12 +69,13 @@ public sealed class WaypointTeleportClient : IDisposable
         if (current == this) current = null;
     }
 
-    private bool CanGoTo(Waypoint waypoint) => IsAllowed && waypoint.Guid != null && waypoint.OwningPlayerUid == api.World.Player.PlayerUID;
+    private bool IsOwn(Waypoint waypoint) => waypoint.Guid != null && waypoint.OwningPlayerUid == api.World.Player.PlayerUID;
 
     private static bool BeforeOpen(GuiDialogEditWayPoint __instance, ref bool __result)
     {
-        if (current is not { IsShiftPressed: true } client || !client.CanGoTo(__instance.Waypoint)) return true;
-        client.Go(__instance);
+        if (current is not { IsShiftPressed: true, IsAvailable: true } client || !client.IsOwn(__instance.Waypoint)) return true;
+        if (client.IsAllowed) client.Go(__instance);
+        else client.api.TriggerIngameError(client, "wptp-notallowed", Lang.Get($"{TrksEssentialsModSystem.LangDomain}:wptp-notallowed", client.privilege));
         __result = false;
         return false;
     }

@@ -47,7 +47,7 @@ public sealed class WaypointShareModule : IEssentialsModule
         channel.SetMessageHandler<ShareWindowRequest>(OnWindowRequest);
         channel.SetMessageHandler<ShareRequest>(OnShareRequest);
 
-        api.Event.PlayerNowPlaying += SendWaypoints;
+        channel.SetMessageHandler<OwnWaypointsRequest>((player, _) => Layer()?.ResendWaypoints(player));
 
         var parsers = api.ChatCommands.Parsers;
         Register("wp-share", "share-description", OnShare).WithArgs(parsers.OptionalWord("all|id"), parsers.OptionalAll("player|group|all"));
@@ -60,7 +60,9 @@ public sealed class WaypointShareModule : IEssentialsModule
         foreach (string command in Commands) commands.Get(command)?.RequiresPrivilege(config.RequiredPrivilege);
     }
 
-    public void Dispose() => api.Event.PlayerNowPlaying -= SendWaypoints;
+    public void Dispose()
+    {
+    }
 
     public IEnumerable<Suggestion> Suggest(IServerPlayer player, string command, string[] arguments)
     {
@@ -82,12 +84,6 @@ public sealed class WaypointShareModule : IEssentialsModule
             .RequiresPrivilege(config.RequiredPrivilege)
             .RequiresPlayer()
             .HandleWith(handler);
-
-    /// <summary>The game only sends them once the map is open. The key for quick waypoints needs them earlier to find the next free name.</summary>
-    private void SendWaypoints(IServerPlayer player)
-    {
-        if (ClientMods.Has(api, player, TrksEssentialsModSystem.LangDomain)) Layer()?.ResendWaypoints(player);
-    }
 
     /// <summary>Null if maps are switched off in this world.</summary>
     private WaypointMapLayer? Layer()

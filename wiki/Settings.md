@@ -44,7 +44,7 @@ Admins can also change them in the game, without touching the file: `/op-trks es
   },
   "Ping": {
     "Enabled": true,
-    "Range": 50,
+    "MaxDistance": 150,
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
@@ -95,7 +95,7 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `NameColors.RequiredPrivilege` | `chat` | Privilege needed to choose a colour. Everyone has a colour without it. |
 | `Fly.Enabled` | `true` | Switches `/fly` for admins on or off. |
 | `Ping.Enabled` | `true` | Switches the ping in the world on or off. |
-| `Ping.Range` | `50` | How many blocks away players can ping something, and how close to it others have to be to see it. |
+| `Ping.MaxDistance` | `150` | How many blocks away players can ping something, and how close to it others have to be to see it. By command up to `500`, more than `150` at your own risk. Until 0.7.0 it was called `Range` and set to `50`. |
 | `Ping.Seconds` | `8` | Seconds until a ping disappears. |
 | `Ping.MaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
 | `Ping.PauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |

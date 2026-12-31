@@ -34,6 +34,10 @@ public class ShareClient : IDisposable
         foreach (var type in ShareNetwork.MessageTypes) channel.RegisterMessageType(type);
         channel.SetMessageHandler<ShareWindow>(OnWindow);
         channel.SetMessageHandler<ShareReply>(reply => dialog?.ShowReply(reply));
+        api.Event.LevelFinalize += () =>
+        {
+            if (channel.Connected) channel.SendPacket(new OwnWaypointsRequest());
+        };
 
         buttons.ForExisting.Add(ButtonFor);
         buttons.ForNew.Add(ButtonFor);

@@ -53,9 +53,9 @@ public sealed class PingModule : IEssentialsModule
 
         // Written this way it also refuses values that are not numbers.
         var place = new Vec3d(request.X, request.Y, request.Z);
-        if (!(EyesOf(entity).DistanceTo(place) <= config.Range + Tolerance))
+        if (!(EyesOf(entity).DistanceTo(place) <= config.MaxDistance + Tolerance))
         {
-            Refuse(player, "ping-toofar", config.Range);
+            Refuse(player, "ping-toofar", config.MaxDistance);
             return;
         }
 
@@ -69,13 +69,13 @@ public sealed class PingModule : IEssentialsModule
         // Whoever pinged always sees it, also at the end of the range.
         var receivers = api.World.AllOnlinePlayers.OfType<IServerPlayer>()
             .Where(other => other == player || other is { ConnectionState: EnumClientState.Playing, Entity: not null }
-                && other.Entity.Pos.Dimension == entity.Pos.Dimension && EyesOf(other.Entity).DistanceTo(place) <= config.Range)
+                && other.Entity.Pos.Dimension == entity.Pos.Dimension && EyesOf(other.Entity).DistanceTo(place) <= config.MaxDistance)
             .Where(other => ClientMods.Has(api, other, TrksEssentialsModSystem.LangDomain));
         Show(place, player.PlayerName, colorOf(player), receivers.ToArray());
     }
 
     private void Show(Vec3d place, string name, string color, params IServerPlayer[] receivers)
-        => channel!.SendPacket(new PingShown { Name = name, Color = color, X = place.X, Y = place.Y, Z = place.Z, Seconds = config.Seconds, Range = config.Range }, receivers);
+        => channel!.SendPacket(new PingShown { Name = name, Color = color, X = place.X, Y = place.Y, Z = place.Z, Seconds = config.Seconds, Range = config.MaxDistance }, receivers);
 
     /// <summary>With the height that also counts the dimension, as the client sends it.</summary>
     private static Vec3d EyesOf(EntityPlayer entity) => new Vec3d(entity.Pos.X, entity.Pos.InternalY, entity.Pos.Z).Add(entity.LocalEyePos);
