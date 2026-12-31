@@ -36,6 +36,7 @@ Was wo funktioniert:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Ping** | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
 | **Namen im Chat** | Für alle farbig, `/namecolor` | Nichts weiter nötig |
 | **Fliegen für Admins** | `/fly` | Nichts weiter nötig |
@@ -97,6 +98,12 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
     <td width="50%" valign="top">
       <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> /fly</h3>
       <p>Mit <code>/fly</code> fliegen Admins im Überlebensmodus. Die Landung tut nicht weh.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping</h3>
+      <p>Mit <code>V</code> zeigst du allen in der Nähe, was du ansiehst. Die Markierung verschwindet von selbst.</p>
     </td>
   </tr>
 </table>
@@ -188,6 +195,18 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
 
+## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping
+
+Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
+- Du kannst Blöcke und Kreaturen bis zu 50 Blöcke weit anpingen. Spieler im Umkreis von 50 Blöcken um die Markierung sehen sie, auch durch Wände.
+- Nach 8 Sekunden verschwindet sie von selbst.
+- Nach drei Pings hintereinander musst du 10 Sekunden warten. Liegen 10 Sekunden zwischen zwei Pings, wird neu gezählt.
+- Sie hat die Farbe deines Namens im Chat.
+- Du brauchst die Mod und TRKS Core in deinem eigenen Spiel, zum Pingen und zum Sehen. Wer sie nicht hat, merkt nichts davon.
+
+Admins können Reichweite, Dauer und Pause ändern. Pings auf der Karte für deine Gilde gehören zu [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).
+
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Verlassen und neu verbinden
 
 - `/quit` oder `/exit` trennt dich vom Server, genau wie der Knopf im Pausenmenü.
@@ -258,6 +277,13 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Fly": {
     "Enabled": true
+  },
+  "Ping": {
+    "Enabled": true,
+    "Range": 50,
+    "Seconds": 8,
+    "MaxInARow": 3,
+    "PauseSeconds": 10
   }
 }
 ```
@@ -284,6 +310,11 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `NameColors.Enabled` | `true` | Schaltet die farbigen Namen im Chat und `/namecolor` an oder aus. |
 | `NameColors.RequiredPrivilege` | `chat` | Recht, das man für die Farbwahl braucht. Eine Farbe haben alle auch ohne. |
 | `Fly.Enabled` | `true` | Schaltet `/fly` für Admins an oder aus. |
+| `Ping.Enabled` | `true` | Schaltet den Ping in der Welt an oder aus. |
+| `Ping.Range` | `50` | Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen. |
+| `Ping.Seconds` | `8` | Sekunden, bis ein Ping verschwindet. |
+| `Ping.MaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
+| `Ping.PauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
@@ -296,6 +327,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
+| `/op-trks debug ping` | Zeigt den Ping eines erfundenen Spielers vor dir. Nur du siehst ihn. |
 | `/op-trks debug names` | Zeigt alle Namensfarben im Chat. |
 | `/op-trks debug changes` | Die Meldung über Änderungen durch einen Admin, mit erfundenen Werten. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |

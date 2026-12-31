@@ -13,3 +13,15 @@
 - Was schon auf der Karte des anderen steht, kommt nicht doppelt dazu.
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
+
+## Ping
+
+Ab 0.7.0. Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
+- Du kannst Blöcke und Kreaturen bis zu 50 Blöcke weit anpingen. Spieler im Umkreis von 50 Blöcken um die Markierung sehen sie, auch durch Wände.
+- Nach 8 Sekunden verschwindet sie von selbst.
+- Nach drei Pings hintereinander musst du 10 Sekunden warten. Liegen 10 Sekunden zwischen zwei Pings, wird neu gezählt.
+- Sie hat die Farbe deines Namens im Chat.
+- Du brauchst die Mod und TRKS Core in deinem eigenen Spiel, zum Pingen und zum Sehen. Wer sie nicht hat, merkt nichts davon.
+
+Admins können Reichweite, Dauer und Pause ändern. Pings auf der Karte für deine Gilde gehören zu [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).

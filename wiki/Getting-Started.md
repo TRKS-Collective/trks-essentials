@@ -15,6 +15,7 @@ What works where:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
 | **Sorting** | `/sort` | + middle mouse button |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
+| **Ping** (from 0.7.0) | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
 | **Chat** | `/help essentials` | + `Tab` completes commands, `.home` works like `/home` |
 

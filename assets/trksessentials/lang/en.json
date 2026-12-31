@@ -123,7 +123,7 @@
   "syntax-quit": "",
   "help-reconnect": "Leaves the server and joins again after 3 seconds",
   "syntax-reconnect": "",
-  "help-keys": "Keys: middle mouse button sorts. Tab completes commands and names in the chat, and .home works just like /home. For these you need this mod and TRKS Core in your own game too.",
+  "help-keys": "Keys: V pings what you look at, middle mouse button sorts. Tab completes commands and names in the chat, and .home works just like /home. For these you need this mod and TRKS Core in your own game too.",
   "guilds-moved": "The guilds are now their own mod. This world has guilds, and they are kept. Install <a href=\"https://github.com/TRKS-Collective/trks-guilds/releases\">TRKS Guilds</a> on the server to use them again.",
   "console-modules": "Modules: {0}",
   "console-modules-off": "Switched off in the settings: {0}",
@@ -173,5 +173,17 @@
   "debug-names-done": "The samples are in the chat. Your colour stays the same.",
   "setting-NameColors.Enabled": "Switches coloured names in the chat and /namecolor on or off",
   "setting-NameColors.RequiredPrivilege": "Privilege needed to choose a colour, every player has chat",
-  "setting-Fly.Enabled": "Switches /fly for admins on or off"
+  "setting-Fly.Enabled": "Switches /fly for admins on or off",
+  "ping-hotkey": "Ping what you look at",
+  "ping-nothing": "There is nothing to ping there.",
+  "ping-toofar": "That is too far away. Pings reach up to {0} blocks.",
+  "ping-wait": "Too many pings in a row. You can ping again in {0} seconds.",
+  "debug-ping": "a ping of an invented player in front of you",
+  "debug-ping-done": "The ping is right in front of you for {0} seconds. Only you see it.",
+  "debug-ping-nomod": "To see pings you need TRKS Essentials and TRKS Core in your own game too.",
+  "setting-Ping.Enabled": "Switches the ping in the world on or off",
+  "setting-Ping.Range": "How many blocks away players can ping something, and how close to it others have to be to see it",
+  "setting-Ping.Seconds": "Seconds until a ping disappears",
+  "setting-Ping.MaxInARow": "How many pings in a row are allowed before a player has to wait",
+  "setting-Ping.PauseSeconds": "Seconds a player has to wait then, 0 for no wait"
 }

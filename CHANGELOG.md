@@ -5,6 +5,7 @@
 - Changed: TRKS Essentials now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Essentials there, in your own game too. Without it the game leaves TRKS Essentials out.
 - New: names in the chat are coloured. Every player gets a colour and can choose another one with `/namecolor`.
 - New: `/fly` lets admins fly in survival. If you switch it off in the air, the landing does not hurt.
+- New: ping what you look at with `V`. Everybody within 50 blocks sees a mark there with your name and the distance for 8 seconds, and hears it. After three pings in a row there is a pause of 10 seconds. It needs the mod in your own game, for pinging and for seeing. Admins can change range, time and pause.
 - New: when an admin changes a setting, a message in the chat says who changed what. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
 - New: the admin who switches on the test mode loses no health, hunger or thirst until it is off again.
 - Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` switches the search for updates on or off.
