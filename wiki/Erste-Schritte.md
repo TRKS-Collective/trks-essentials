@@ -15,6 +15,7 @@ Was wo funktioniert:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Ping** (ab 0.7.0) | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
 | **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
 

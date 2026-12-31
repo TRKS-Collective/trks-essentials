@@ -9,6 +9,7 @@ Version **0.7.0**. Zum Herunterladen gibt es bisher **0.6.1**. Neu in 0.7.0 und 
 - Update-Popup im Spiel
 - Testmodus `/op-trks debug`
 - Farbige Namen im Chat mit `/namecolor` und `/fly` für Admins
+- Ein Ping in der Welt mit `V`
 - Eine Chatmeldung, wenn ein Admin eine Einstellung ändert
 - Die Einstellungen für Meldungen und Updates stehen jetzt in `trkscore.json`, einmal für alle TRKS-Mods
 
@@ -34,6 +35,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
+| `/op-trks debug ping` | Zeigt den Ping eines erfundenen Spielers vor dir. Nur du siehst ihn. |
 | `/op-trks debug names` | Zeigt alle Namensfarben im Chat. |
 | `/op-trks debug changes` | Die Meldung über Änderungen durch einen Admin, mit erfundenen Werten. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |

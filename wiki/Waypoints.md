@@ -13,3 +13,15 @@
 - What the other player already has on the map is not added twice.
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
 - Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
+
+## Ping
+
+From 0.7.0 on. Look at something and press `V`. Everyone close to it sees a mark there with your name and the distance, and hears a short bell. You can change the key in the controls settings of the game.
+
+- You can ping blocks and creatures up to 50 blocks away. Players within 50 blocks of the mark see it, also through walls.
+- It disappears by itself after 8 seconds.
+- After three pings in a row you have to wait 10 seconds. A break of 10 seconds between two pings starts the count again.
+- It has the colour of your name in the chat.
+- You need the mod and TRKS Core in your own game, for pinging and for seeing. Players without them do not notice anything.
+
+Admins can change the range, the time and the pause. Pings on the map for your guild are a part of [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).

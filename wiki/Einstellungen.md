@@ -41,6 +41,13 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Fly": {
     "Enabled": true
+  },
+  "Ping": {
+    "Enabled": true,
+    "Range": 50,
+    "Seconds": 8,
+    "MaxInARow": 3,
+    "PauseSeconds": 10
   }
 }
 ```
@@ -67,6 +74,11 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `NameColors.Enabled` | `true` | Schaltet die farbigen Namen im Chat und `/namecolor` an oder aus. |
 | `NameColors.RequiredPrivilege` | `chat` | Recht, das man für die Farbwahl braucht. Eine Farbe haben alle auch ohne. |
 | `Fly.Enabled` | `true` | Schaltet `/fly` für Admins an oder aus. |
+| `Ping.Enabled` | `true` | Schaltet den Ping in der Welt an oder aus. |
+| `Ping.Range` | `50` | Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen. |
+| `Ping.Seconds` | `8` | Sekunden, bis ein Ping verschwindet. |
+| `Ping.MaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
+| `Ping.PauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 

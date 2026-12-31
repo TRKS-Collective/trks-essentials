@@ -11,6 +11,7 @@ using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Fly;
 using TrksEssentials.Modules.Homes;
 using TrksEssentials.Modules.NameColors;
+using TrksEssentials.Modules.Ping;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.WaypointShare;
@@ -35,6 +36,7 @@ public class TrksEssentialsModSystem : ModSystem
     private readonly List<string> switchedOff = new();
     private readonly List<(string TextKey, object[] Args)> problems = new();
     private ShareClient? shareClient;
+    private PingClient? pingClient;
     private CompletionClient? completionClient;
 
     // After TRKS Stacks (10), so its command is already known, and before TRKS Guilds (12).
@@ -68,6 +70,8 @@ public class TrksEssentialsModSystem : ModSystem
         new SessionClient(api, Mod.Logger).Start();
         shareClient = new ShareClient(api, Mod.Logger);
         shareClient.Start();
+        pingClient = new PingClient(api);
+        pingClient.Start();
         completionClient = new CompletionClient(api, TrksCoreModSystem.DotCommandsOf(api));
         completionClient.Start();
     }
@@ -77,6 +81,7 @@ public class TrksEssentialsModSystem : ModSystem
         foreach (var module in running) module.Dispose();
         running.Clear();
         shareClient?.Dispose();
+        pingClient?.Dispose();
         completionClient?.Dispose();
     }
 
@@ -126,7 +131,8 @@ public class TrksEssentialsModSystem : ModSystem
             new WaypointShareModule(api, commands, config.WaypointShare),
             new SessionModule(api, commands, config.Session),
             new NameColorsModule(api, commands, config.NameColors),
-            new FlyModule(api, commands, config.Fly)
+            new FlyModule(api, commands, config.Fly),
+            new PingModule(api, config.Ping, player => config.NameColors.Enabled ? NameColorsModule.ColorOf(player) : PingMark.DefaultColor)
         ];
     }
 

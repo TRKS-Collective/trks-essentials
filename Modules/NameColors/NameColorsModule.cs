@@ -62,7 +62,7 @@ public sealed partial class NameColorsModule : IEssentialsModule
     public IEnumerable<Suggestion> Suggest(IServerPlayer player, string command, string[] arguments)
         => arguments.Length == 0 ? Palette.Select(color => new Suggestion(color.Name, color.Hex)).Append(new(Reset)) : [];
 
-    private static string ColorOf(IServerPlayer player) => player.GetModData<string?>(StorageKey, null) ?? DefaultOf(player);
+    public static string ColorOf(IServerPlayer player) => player.GetModData<string?>(StorageKey, null) ?? DefaultOf(player);
 
     private static string DefaultOf(IServerPlayer player)
     {

@@ -123,7 +123,7 @@
   "syntax-quit": "",
   "help-reconnect": "Verlässt den Server und verbindet dich nach 3 Sekunden neu",
   "syntax-reconnect": "",
-  "help-keys": "Tasten: Mittlere Maustaste sortiert. Tab ergänzt Befehle und Namen im Chat, und .home geht genauso wie /home. Dafür brauchst du diese Mod und TRKS Core auch in deinem Spiel.",
+  "help-keys": "Tasten: V pingt an, was du ansiehst, die mittlere Maustaste sortiert. Tab ergänzt Befehle und Namen im Chat, und .home geht genauso wie /home. Dafür brauchst du diese Mod und TRKS Core auch in deinem Spiel.",
   "guilds-moved": "Die Gilden sind jetzt eine eigene Mod. Diese Welt hat Gilden, und sie bleiben erhalten. Installiere <a href=\"https://github.com/TRKS-Collective/trks-guilds/releases\">TRKS Guilds</a> auf dem Server, um sie wieder zu nutzen.",
   "console-modules": "Module: {0}",
   "console-modules-off": "In den Einstellungen abgeschaltet: {0}",
@@ -173,5 +173,17 @@
   "debug-names-done": "Die Beispiele stehen im Chat. Deine Farbe bleibt, wie sie ist.",
   "setting-NameColors.Enabled": "Schaltet farbige Namen im Chat und /namecolor an oder aus",
   "setting-NameColors.RequiredPrivilege": "Recht, das man für die Farbwahl braucht, chat hat jeder Spieler",
-  "setting-Fly.Enabled": "Schaltet /fly für Admins an oder aus"
+  "setting-Fly.Enabled": "Schaltet /fly für Admins an oder aus",
+  "ping-hotkey": "Anpingen, was du ansiehst",
+  "ping-nothing": "Dort ist nichts, was du anpingen kannst.",
+  "ping-toofar": "Das ist zu weit weg. Pings reichen bis zu {0} Blöcke.",
+  "ping-wait": "Zu viele Pings hintereinander. In {0} Sekunden kannst du wieder pingen.",
+  "debug-ping": "Ping eines erfundenen Spielers vor dir",
+  "debug-ping-done": "Der Ping ist {0} Sekunden lang direkt vor dir. Nur du siehst ihn.",
+  "debug-ping-nomod": "Um Pings zu sehen, brauchst du TRKS Essentials und TRKS Core auch in deinem Spiel.",
+  "setting-Ping.Enabled": "Schaltet den Ping in der Welt ein oder aus",
+  "setting-Ping.Range": "Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen",
+  "setting-Ping.Seconds": "Sekunden, bis ein Ping verschwindet",
+  "setting-Ping.MaxInARow": "Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss",
+  "setting-Ping.PauseSeconds": "Sekunden, die ein Spieler dann warten muss, 0 für keine Wartezeit"
 }

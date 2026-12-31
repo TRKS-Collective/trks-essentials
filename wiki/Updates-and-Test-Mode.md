@@ -9,6 +9,7 @@ Version **0.7.0**. The newest public download is **0.6.1**. New in 0.7.0, so not
 - Update popup in the game
 - Test mode `/op-trks debug`
 - Coloured names in the chat with `/namecolor`, and `/fly` for admins
+- A ping in the world with `V`
 - A chat message when an admin changes a setting
 - The settings for messages and updates are now in `trkscore.json`, once for all TRKS mods
 
@@ -34,6 +35,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 | Command | What it does |
 |---|---|
 | `/op-trks debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
+| `/op-trks debug ping` | Shows a ping of an invented player in front of you. Only you see it. |
 | `/op-trks debug names` | Shows all name colours in the chat. |
 | `/op-trks debug changes` | The message about changes by an admin, with invented values. |
 | `/op-trks debug popup` | The update popup with invented versions. |

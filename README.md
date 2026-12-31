@@ -36,6 +36,7 @@ What works where:
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
 | **Sorting** | `/sort` | + middle mouse button |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
+| **Ping** | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
 | **Names in the chat** | Coloured for everyone, `/namecolor` | Nothing more needed |
 | **Flying for admins** | `/fly` | Nothing more needed |
@@ -97,6 +98,12 @@ If the mod is only on the client, you can join servers without it as usual. The 
     <td width="50%" valign="top">
       <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> /fly</h3>
       <p><code>/fly</code> lets admins fly in survival. The landing does not hurt.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping</h3>
+      <p>Press <code>V</code> to show everyone nearby what you look at. The mark disappears by itself.</p>
     </td>
   </tr>
 </table>
@@ -188,6 +195,18 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
 - Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
 
+## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping
+
+Look at something and press `V`. Everyone close to it sees a mark there with your name and the distance, and hears a short bell. You can change the key in the controls settings of the game.
+
+- You can ping blocks and creatures up to 50 blocks away. Players within 50 blocks of the mark see it, also through walls.
+- It disappears by itself after 8 seconds.
+- After three pings in a row you have to wait 10 seconds. A break of 10 seconds between two pings starts the count again.
+- It has the colour of your name in the chat.
+- You need the mod and TRKS Core in your own game, for pinging and for seeing. Players without them do not notice anything.
+
+Admins can change the range, the time and the pause. Pings on the map for your guild are a part of [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).
+
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Leave and rejoin
 
 - `/quit` or `/exit` disconnects you from the server, just like the button in the pause menu.
@@ -258,6 +277,13 @@ Admins can also change them in the game, without touching the file: `/op-trks es
   },
   "Fly": {
     "Enabled": true
+  },
+  "Ping": {
+    "Enabled": true,
+    "Range": 50,
+    "Seconds": 8,
+    "MaxInARow": 3,
+    "PauseSeconds": 10
   }
 }
 ```
@@ -284,6 +310,11 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `NameColors.Enabled` | `true` | Switches the coloured names in the chat and `/namecolor` on or off. |
 | `NameColors.RequiredPrivilege` | `chat` | Privilege needed to choose a colour. Everyone has a colour without it. |
 | `Fly.Enabled` | `true` | Switches `/fly` for admins on or off. |
+| `Ping.Enabled` | `true` | Switches the ping in the world on or off. |
+| `Ping.Range` | `50` | How many blocks away players can ping something, and how close to it others have to be to see it. |
+| `Ping.Seconds` | `8` | Seconds until a ping disappears. |
+| `Ping.MaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
+| `Ping.PauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 
@@ -296,6 +327,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 | Command | What it does |
 |---|---|
 | `/op-trks debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
+| `/op-trks debug ping` | Shows a ping of an invented player in front of you. Only you see it. |
 | `/op-trks debug names` | Shows all name colours in the chat. |
 | `/op-trks debug changes` | The message about changes by an admin, with invented values. |
 | `/op-trks debug popup` | The update popup with invented versions. |
