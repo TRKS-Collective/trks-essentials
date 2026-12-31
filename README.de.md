@@ -35,6 +35,8 @@ Was wo funktioniert:
 | **Back** | `/back` | Nichts weiter nötig |
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
+| **Nehmen, Einlagern, Auffüllen** | `/takeall`, `/storeall`, `/autofill` | + Knöpfe über Inventar und Truhen |
+| **Mülleimer** | Nichts | Knopf über dem Inventar, `/trash` |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
 | **Ping** | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
@@ -104,6 +106,10 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
     <td width="50%" valign="top">
       <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping</h3>
       <p>Mit <code>V</code> zeigst du allen in der Nähe, was du ansiehst. Die Markierung verschwindet von selbst.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Knöpfe am Inventar</h3>
+      <p>Nimm oder lagere alles mit einem Klick ein, wirf Gegenstände in einen Mülleimer, und lass deine Hand aus den Taschen auffüllen.</p>
     </td>
   </tr>
 </table>
@@ -176,6 +182,23 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 > [!TIP]
 > Wir empfehlen dazu [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks). Es erhöht die Stapelgrößen, und das Sortieren nutzt sie automatisch. Nötig ist es nicht.
+
+## <img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Knöpfe für Truhen, Mülleimer und Auffüllen
+
+Ist die Mod auch bei dir installiert, sitzen kleine Knöpfe über deinem Inventar und über jeder offenen Truhe, jedem Gefäß und jedem Korb. Die Befehle gehen auch, ohne dass du die Mod hast, nur der Mülleimer nicht.
+
+| Knopf | Befehl | Was er macht |
+|---|---|---|
+| Alles nehmen | `/takeall` | Legt alles aus der offenen Truhe in deine Taschen. |
+| Alles einlagern | `/storeall` | Legt alles aus deinen Taschen in die offene Truhe. Mit `Umschalt` auf dem Knopf oder mit `/storeall same` nur, was dort schon liegt. |
+| Mülleimer | `/trash` | Öffnet ein Fenster für Gegenstände, die du loswerden willst. |
+| Auffüllen | `/autofill` | Schaltet das Auffüllen an oder aus, nur für dich. |
+| Sortieren | `/sort` | Sortiert die Truhe oder deine Taschen. |
+
+- Die Schnellleiste bleibt immer, wie sie ist. Was keinen Platz findet, bleibt, wo es war.
+- **Mülleimer:** Leg Gegenstände hinein, auch mit `Umschalt` und Klick. Beim Schließen werden sie gelöscht, bis dahin kannst du sie zurücknehmen. Liegt eine Tasche mit Inhalt darin, fragt das Spiel vorher nach. Verlierst du die Verbindung, stirbst du oder wird der Server beendet, während das Fenster offen ist, bekommst du alles zurück.
+- **Auffüllen:** Ist in der Hand etwas aufgebraucht, zum Beispiel der letzte Block eines Stapels, kommt das Gleiche aus deinen Taschen nach. Verschiebst du es selbst oder wirfst es weg, bleibt der Platz leer.
+- Im Kreativmodus gibt es über dem Inventar keine Knöpfe, und das Auffüllen macht nichts.
 
 ## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte
 
@@ -284,6 +307,15 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
+  },
+  "Storage": {
+    "Enabled": true
+  },
+  "Trash": {
+    "Enabled": true
+  },
+  "Autofill": {
+    "Enabled": true
   }
 }
 ```
@@ -315,6 +347,9 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `Ping.Seconds` | `8` | Sekunden, bis ein Ping verschwindet. |
 | `Ping.MaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `Ping.PauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
+| `Storage.Enabled` | `true` | Schaltet `/takeall`, `/storeall` und ihre Knöpfe an oder aus. |
+| `Trash.Enabled` | `true` | Schaltet den Mülleimer an oder aus. |
+| `Autofill.Enabled` | `true` | Schaltet das Auffüllen für den ganzen Server an oder aus. Jeder Spieler kann es auch nur für sich ausschalten. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 

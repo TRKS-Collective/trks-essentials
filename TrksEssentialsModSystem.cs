@@ -5,8 +5,10 @@ using System.Linq;
 using TrksCore;
 using TrksCore.Api;
 using TrksCore.Internal;
+using TrksEssentials.InventoryBar;
 using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
+using TrksEssentials.Modules.Autofill;
 using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Fly;
 using TrksEssentials.Modules.Homes;
@@ -14,6 +16,8 @@ using TrksEssentials.Modules.NameColors;
 using TrksEssentials.Modules.Ping;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
+using TrksEssentials.Modules.Storage;
+using TrksEssentials.Modules.Trash;
 using TrksEssentials.Modules.WaypointShare;
 using TrksEssentials.ChatCompletion;
 using Vintagestory.API.Client;
@@ -37,6 +41,8 @@ public class TrksEssentialsModSystem : ModSystem
     private readonly List<(string TextKey, object[] Args)> problems = new();
     private ShareClient? shareClient;
     private PingClient? pingClient;
+    private TrashClient? trashClient;
+    private InventoryButtons? inventoryButtons;
     private CompletionClient? completionClient;
 
     // After TRKS Stacks (10), so its command is already known, and before TRKS Guilds (12).
@@ -66,12 +72,21 @@ public class TrksEssentialsModSystem : ModSystem
     /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
-        new SortClient(api).Start();
+        var sort = new SortClient(api);
+        sort.Start();
         new SessionClient(api, Mod.Logger).Start();
         shareClient = new ShareClient(api, Mod.Logger);
         shareClient.Start();
         pingClient = new PingClient(api);
         pingClient.Start();
+        var storage = new StorageClient(api);
+        storage.Start();
+        trashClient = new TrashClient(api);
+        trashClient.Start();
+        var autofill = new AutofillClient(api);
+        autofill.Start();
+        inventoryButtons = new InventoryButtons(api, sort, storage, trashClient, autofill);
+        inventoryButtons.Start();
         completionClient = new CompletionClient(api, TrksCoreModSystem.DotCommandsOf(api));
         completionClient.Start();
     }
@@ -82,6 +97,8 @@ public class TrksEssentialsModSystem : ModSystem
         running.Clear();
         shareClient?.Dispose();
         pingClient?.Dispose();
+        inventoryButtons?.Dispose();
+        trashClient?.Dispose();
         completionClient?.Dispose();
     }
 
@@ -132,7 +149,10 @@ public class TrksEssentialsModSystem : ModSystem
             new SessionModule(api, commands, config.Session),
             new NameColorsModule(api, commands, config.NameColors),
             new FlyModule(api, commands, config.Fly),
-            new PingModule(api, config.Ping, player => config.NameColors.Enabled ? NameColorsModule.ColorOf(player) : PingMark.DefaultColor)
+            new PingModule(api, config.Ping, player => config.NameColors.Enabled ? NameColorsModule.ColorOf(player) : PingMark.DefaultColor),
+            new StorageModule(api, commands, config.Storage),
+            new TrashModule(api, commands, config.Trash),
+            new AutofillModule(api, commands, config.Autofill)
         ];
     }
 

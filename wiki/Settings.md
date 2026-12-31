@@ -48,6 +48,15 @@ Admins can also change them in the game, without touching the file: `/op-trks es
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
+  },
+  "Storage": {
+    "Enabled": true
+  },
+  "Trash": {
+    "Enabled": true
+  },
+  "Autofill": {
+    "Enabled": true
   }
 }
 ```
@@ -79,6 +88,9 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `Ping.Seconds` | `8` | Seconds until a ping disappears. |
 | `Ping.MaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
 | `Ping.PauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
+| `Storage.Enabled` | `true` | Switches `/takeall`, `/storeall` and their buttons on or off. |
+| `Trash.Enabled` | `true` | Switches the trash can on or off. |
+| `Autofill.Enabled` | `true` | Switches autofill on or off for the whole server. Every player can also switch it off alone. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 

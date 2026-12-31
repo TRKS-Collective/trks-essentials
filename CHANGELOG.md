@@ -6,6 +6,10 @@
 - New: names in the chat are coloured. Every player gets a colour and can choose another one with `/namecolor`.
 - New: `/fly` lets admins fly in survival. If you switch it off in the air, the landing does not hurt.
 - New: ping what you look at with `V`. Everybody within 50 blocks sees a mark there with your name and the distance for 8 seconds, and hears it. After three pings in a row there is a pause of 10 seconds. It needs the mod in your own game, for pinging and for seeing. Admins can change range, time and pause.
+- New: buttons above every open chest: take everything into your bags, or store everything from your bags. With `Shift` only what is already in the chest gets stored. The hotbar stays as it is. Without the mod in your own game, `/takeall`, `/storeall` and `/storeall same` do the same.
+- New: a trash can, with a button above your inventory or `/trash`. Put items in and close the window to delete them, until then you can take them back. It asks before it deletes a bag that is not empty. If you lose the connection, die, or the server stops in the meantime, you get everything back. It needs the mod in your own game.
+- New: autofill. When you use up what you hold, the same item comes from your bags. `/autofill` or the button above your inventory switches it off just for you.
+- New: a button to sort, above your inventory and above chests.
 - New: when an admin changes a setting, a message in the chat says who changed what. `ChangeMessage` in `trkscore.json` switches it off or shows it only to admins.
 - New: the admin who switches on the test mode loses no health, hunger or thirst until it is off again.
 - Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` switches the search for updates on or off.
