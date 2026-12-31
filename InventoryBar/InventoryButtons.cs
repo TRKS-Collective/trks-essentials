@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
 using TrksEssentials.Modules.Autofill;
+using TrksEssentials.Modules.Notes;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.Storage;
 using TrksEssentials.Modules.Trash;
@@ -32,16 +33,18 @@ public sealed class InventoryButtons : IDisposable
     private readonly StorageClient storage;
     private readonly TrashClient trash;
     private readonly AutofillClient autofill;
+    private readonly NotesClient notes;
     private readonly Dictionary<GuiDialog, List<string>> shown = new();
     private long listener;
 
-    public InventoryButtons(ICoreClientAPI api, SortClient sort, StorageClient storage, TrashClient trash, AutofillClient autofill)
+    public InventoryButtons(ICoreClientAPI api, SortClient sort, StorageClient storage, TrashClient trash, AutofillClient autofill, NotesClient notes)
     {
         this.api = api;
         this.sort = sort;
         this.storage = storage;
         this.trash = trash;
         this.autofill = autofill;
+        this.notes = notes;
     }
 
     private bool IsShiftPressed => api.Input.KeyboardKeyStateRaw[(int)GlKeys.ShiftLeft] || api.Input.KeyboardKeyStateRaw[(int)GlKeys.ShiftRight];
@@ -82,6 +85,7 @@ public sealed class InventoryButtons : IDisposable
         }
         if (autofill.IsAvailable) yield return new(autofill.IsOn ? BarIcon.AutofillOn : BarIcon.AutofillOff, autofill.IsOn ? "button-autofill-on" : "button-autofill-off", autofill.Switch);
         if (trash.IsAvailable) yield return new(BarIcon.Trash, "button-trash", trash.Toggle);
+        yield return new(BarIcon.Notes, "button-notes", notes.Toggle);
     }
 
     private IEnumerable<BarAction> ContainerActions(InventoryBase container)

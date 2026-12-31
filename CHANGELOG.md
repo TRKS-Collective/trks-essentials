@@ -6,6 +6,14 @@
 - New: a trash can, with a button above your inventory or `/trash`. Put items in and close the window to delete them, until then you can take them back. It asks before it deletes a bag that is not empty. If you lose the connection, die, or the server stops in the meantime, you get everything back. It needs the mod in your own game.
 - New: autofill. When you use up what you hold, the same item comes from your bags. `/autofill` or the button above your inventory switches it off just for you.
 - New: a button to sort, above your inventory and above chests.
+- New: your own colours for waypoints. "Own colour ..." below the window of a waypoint opens a window with sliders and a field for a code such as `#FF9D1C`. Your colours are offered for every waypoint from then on.
+- New: set a waypoint where you stand with `Keypad 3`, without opening the map.
+- New: share a waypoint already while you create it.
+- New: teleport to a waypoint with `Shift` and a right-click on the map, or with the button below its window. At first only admins can do that, `WaypointTeleport.RequiredPrivilege` opens it to others.
+- New: a slider next to the big map changes the size of the waypoint icons.
+- New: hold `Keypad +` to zoom. The mouse wheel changes how close it gets, up to 10 times.
+- New: notes. The button above your inventory or `.notes` opens a window for shopping lists, coordinates and everything else you want to remember. They are saved by themselves on your own computer, for every world. You can send a note to players who are online, or to your groups.
+- Changed: zoom, notes, own colours, the size of the icons and `Keypad 3` also work on servers without TRKS Essentials, if you have it and TRKS Core in your own game.
 
 ## 0.7.0
 

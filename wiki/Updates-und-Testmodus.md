@@ -36,6 +36,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 |---|---|
 | `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
 | `/op-trks debug ping` | Zeigt den Ping eines erfundenen Spielers vor dir. Nur du siehst ihn. |
+| `/op-trks debug note` | Schickt dir eine Notiz von einem erfundenen Spieler. Sie verschwindet, wenn du das Fenster schließt. Ab 0.8.0. |
 | `/op-trks debug names` | Zeigt alle Namensfarben im Chat. |
 | `/op-trks debug changes` | Die Meldung über Änderungen durch einen Admin, mit erfundenen Werten. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |

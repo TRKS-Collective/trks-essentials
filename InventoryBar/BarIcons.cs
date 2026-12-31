@@ -10,7 +10,8 @@ public enum BarIcon
     StoreAll,
     Trash,
     AutofillOn,
-    AutofillOff
+    AutofillOff,
+    Notes
 }
 
 /// <summary>The pictures on the buttons, drawn on a grid of 24 x 24.</summary>
@@ -52,6 +53,12 @@ public static class BarIcons
             case BarIcon.AutofillOff:
                 Refill(context);
                 Line(context, (5, 19), (19, 5));
+                break;
+            case BarIcon.Notes:
+                Line(context, (6, 4.5), (18, 4.5), (18, 19.5), (6, 19.5), (6, 4.5));
+                Line(context, (9, 9), (15, 9));
+                Line(context, (9, 12.5), (15, 12.5));
+                Line(context, (9, 16), (12.5, 16));
                 break;
         }
         context.Restore();

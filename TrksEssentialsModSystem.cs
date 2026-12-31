@@ -6,6 +6,7 @@ using TrksCore;
 using TrksCore.Api;
 using TrksCore.Internal;
 using TrksEssentials.InventoryBar;
+using TrksEssentials.MapTools;
 using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Autofill;
@@ -13,13 +14,16 @@ using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Fly;
 using TrksEssentials.Modules.Homes;
 using TrksEssentials.Modules.NameColors;
+using TrksEssentials.Modules.Notes;
 using TrksEssentials.Modules.Ping;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.Storage;
 using TrksEssentials.Modules.Trash;
 using TrksEssentials.Modules.WaypointShare;
+using TrksEssentials.Modules.WaypointTeleport;
 using TrksEssentials.ChatCompletion;
+using TrksEssentials.Zoom;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -39,11 +43,9 @@ public class TrksEssentialsModSystem : ModSystem
     private readonly List<IEssentialsModule> running = new();
     private readonly List<string> switchedOff = new();
     private readonly List<(string TextKey, object[] Args)> problems = new();
-    private ShareClient? shareClient;
-    private PingClient? pingClient;
-    private TrashClient? trashClient;
-    private InventoryButtons? inventoryButtons;
-    private CompletionClient? completionClient;
+
+    // The client parts that have something to give back when the player leaves the world.
+    private readonly List<IDisposable> clientParts = new();
 
     // After TRKS Stacks (10), so its command is already known, and before TRKS Guilds (12).
     public override double ExecuteOrder() => 11;
@@ -69,37 +71,57 @@ public class TrksEssentialsModSystem : ModSystem
         Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
     }
 
-    /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
+    /// <summary>
+    /// Only runs for players who installed the mod. Everybody else can join and use the commands. It also runs on servers without the
+    /// mod, so a part that needs the server has to check first if its network channel is connected.
+    /// </summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
+        new SessionClient(api, Mod.Logger).Start();
+        Keep(new PingClient(api)).Start();
+        Keep(new ZoomClient(api, Mod.Logger)).Start();
+        StartMapTools(api, Keep(new WaypointButtons(api, Mod.Logger)));
+
         var sort = new SortClient(api);
         sort.Start();
-        new SessionClient(api, Mod.Logger).Start();
-        shareClient = new ShareClient(api, Mod.Logger);
-        shareClient.Start();
-        pingClient = new PingClient(api);
-        pingClient.Start();
         var storage = new StorageClient(api);
         storage.Start();
-        trashClient = new TrashClient(api);
-        trashClient.Start();
+        var trash = Keep(new TrashClient(api));
+        trash.Start();
         var autofill = new AutofillClient(api);
         autofill.Start();
-        inventoryButtons = new InventoryButtons(api, sort, storage, trashClient, autofill);
-        inventoryButtons.Start();
-        completionClient = new CompletionClient(api, TrksCoreModSystem.DotCommandsOf(api));
-        completionClient.Start();
+        var notes = Keep(new NotesClient(api, Mod.Logger));
+        notes.Start();
+        Keep(new InventoryButtons(api, sort, storage, trash, autofill, notes)).Start();
+
+        Keep(new CompletionClient(api, TrksCoreModSystem.DotCommandsOf(api))).Start();
+    }
+
+    /// <summary>Everything around the map. The order of the buttons below the waypoint windows is the order in which they are added here.</summary>
+    private void StartMapTools(ICoreClientAPI api, WaypointButtons buttons)
+    {
+        var preferences = MapPreferences.Load(api, Mod.Logger);
+        buttons.Start();
+        new OwnColors(api, preferences, buttons).Start();
+        new QuickWaypoint(api).Start();
+
+        Keep(new IconSize(api, Mod.Logger, preferences)).Start();
+        Keep(new ShareClient(api, buttons)).Start();
+        Keep(new WaypointTeleportClient(api, Mod.Logger, buttons)).Start();
+    }
+
+    private T Keep<T>(T part) where T : IDisposable
+    {
+        clientParts.Add(part);
+        return part;
     }
 
     public override void Dispose()
     {
         foreach (var module in running) module.Dispose();
         running.Clear();
-        shareClient?.Dispose();
-        pingClient?.Dispose();
-        inventoryButtons?.Dispose();
-        trashClient?.Dispose();
-        completionClient?.Dispose();
+        foreach (var part in clientParts) part.Dispose();
+        clientParts.Clear();
     }
 
     private IEnumerable<KeyValuePair<string, string>> ConsoleNotes(string language)
@@ -152,7 +174,9 @@ public class TrksEssentialsModSystem : ModSystem
             new PingModule(api, config.Ping, player => config.NameColors.Enabled ? NameColorsModule.ColorOf(player) : PingMark.DefaultColor),
             new StorageModule(api, commands, config.Storage),
             new TrashModule(api, commands, config.Trash),
-            new AutofillModule(api, commands, config.Autofill)
+            new AutofillModule(api, commands, config.Autofill),
+            new WaypointTeleportModule(api, config.WaypointTeleport, teleport),
+            new NotesModule(api, commands, config.Notes)
         ];
     }
 

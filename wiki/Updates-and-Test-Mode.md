@@ -36,6 +36,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 |---|---|
 | `/op-trks debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
 | `/op-trks debug ping` | Shows a ping of an invented player in front of you. Only you see it. |
+| `/op-trks debug note` | Sends you a note from an invented player. It disappears when you close the window. From 0.8.0 on. |
 | `/op-trks debug names` | Shows all name colours in the chat. |
 | `/op-trks debug changes` | The message about changes by an admin, with invented values. |
 | `/op-trks debug popup` | The update popup with invented versions. |

@@ -17,11 +17,14 @@ What works where:
 | **Take, store, autofill** (from 0.8.0) | `/takeall`, `/storeall`, `/autofill` | + buttons above the inventory and chests |
 | **Trash can** (from 0.8.0) | Nothing | Button above the inventory, `/trash` |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
+| **Teleport to waypoints** (from 0.8.0) | Nothing | `Shift` and right-click on the map, at first only for admins |
+| **Zoom** (from 0.8.0) | Nothing | Hold `Keypad +` |
+| **Notes** (from 0.8.0) | Nothing | Button above the inventory, `.notes` |
 | **Ping** (from 0.7.0) | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
 | **Chat** | `/help essentials` | + `Tab` completes commands, `.home` works like `/home` |
 
-If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
+If the mod is only on the client, you can join servers without it as usual. Up to 0.7.0 the game switches it off there. From 0.8.0 on, zoom, notes, own colours for waypoints, the size of the icons and `Keypad 3` work there too.
 
 > **Important:** **Are you looking for the guilds?** Since 0.6.1 they are their own mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). If you update from 0.5.0 or 0.6.0, install it on the server together with this version. Guilds, ranks, homes and their settings are taken over. If you do not install it, they stay saved in the world.
 

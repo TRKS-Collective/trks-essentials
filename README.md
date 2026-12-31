@@ -37,14 +37,17 @@ What works where:
 | **Sorting** | `/sort` | + middle mouse button |
 | **Take, store, autofill** | `/takeall`, `/storeall`, `/autofill` | + buttons above the inventory and chests |
 | **Trash can** | Nothing | Button above the inventory, `/trash` |
-| **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
+| **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, own colours, `Keypad 3` sets one, size of the icons |
+| **Teleport to waypoints** | Nothing | `Shift` and right-click on the map, at first only for admins |
+| **Zoom** | Nothing | Hold `Keypad +` |
+| **Notes** | Nothing | Button above the inventory, `.notes` |
 | **Ping** | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
 | **Names in the chat** | Coloured for everyone, `/namecolor` | Nothing more needed |
 | **Flying for admins** | `/fly` | Nothing more needed |
 | **Chat** | `/help essentials` | + `Tab` completes commands, `.home` works like `/home` |
 
-If the mod is only on the client, you can join servers without it as usual. The game switches it off there.
+If the mod is only on the client, you can join servers without it as usual. Zoom, notes, own colours for waypoints, the size of the icons and `Keypad 3` work there too, everything else needs the server.
 
 > [!IMPORTANT]
 > **Are you looking for the guilds?** Since 0.6.1 they are their own mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). If you update from 0.5.0 or 0.6.0, install it on the server together with this version. Guilds, ranks, homes and their settings are taken over. If you do not install it, they stay saved in the world.
@@ -110,6 +113,16 @@ If the mod is only on the client, you can join servers without it as usual. The 
     <td width="50%" valign="top">
       <h3><img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Inventory buttons</h3>
       <p>Take or store everything with one click, throw items into a trash can, and let your hand refill itself from your bags.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Zoom</h3>
+      <p>Hold <code>Keypad +</code> to see far away things up close, on every server.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Notes</h3>
+      <p>Write down what you want to remember, and send notes to other players.</p>
     </td>
   </tr>
 </table>
@@ -218,6 +231,18 @@ If the mod is installed on your side too, small buttons sit above your inventory
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
 - Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
 
+### Colours, teleport and more
+
+For this the mod has to be installed on your side.
+
+- **Share a new waypoint:** "Share ..." is also there while you create one. Choose the players first, they get it as soon as you save.
+- **Own colours:** "Own colour ..." below the window of a waypoint. Set the colour with three sliders or type a code such as `#FF9D1C`. Up to 24 colours of your own are saved on your computer and offered for every waypoint.
+- **Quick waypoint:** `Keypad 3` sets one where you stand, named "Waypoint 1", "Waypoint 2" and so on.
+- **Teleport:** `Shift` and a right-click on a waypoint, or the button below its window. If the place is not safe, you arrive at the nearest safe one. At first only admins with the privilege `tp` can do that. `/op-trks essentials WaypointTeleport.RequiredPrivilege chat` opens it to everyone.
+- **Size of the icons:** the slider next to the big map, from 50 % to 250 %.
+
+Own colours, `Keypad 3` and the size of the icons also work on servers without the mod. You can change the key in the controls settings of the game.
+
 ## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping
 
 Look at something and press `V`. Everyone close to it sees a mark there with your name and the distance, and hears a short bell. You can change the key in the controls settings of the game.
@@ -229,6 +254,23 @@ Look at something and press `V`. Everyone close to it sees a mark there with you
 - You need the mod and TRKS Core in your own game, for pinging and for seeing. Players without them do not notice anything.
 
 Admins can change the range, the time and the pause. Pings on the map for your guild are a part of [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Zoom
+
+Hold `Keypad +` and everything comes closer, 4 times at first. The mouse wheel changes that between 2 and 10 times as long as you hold the key, and the mouse gets slower with it. You can change the key in the controls settings of the game.
+
+It needs the mod only on your side and works on every server.
+
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Notes
+
+The button above your inventory, `.notes` or `/notes` opens your notes: the list on the left, the chosen note on the right. For this the mod has to be installed on your side.
+
+- Everything you type is saved by itself.
+- Your notes stay on your own computer, separately for every world. Nobody else can read them, not even the server. On another computer you do not have them.
+- You can have up to 200 notes for each world, with up to 5000 characters each.
+- "Send ..." sends a copy to players who are online and have the mod too, or to a group you are a member of. If you change your note later, theirs stays the same.
+- After three sent notes in a row you have to wait 30 seconds. Admins can change that.
+- On servers without the mod, the button and `.notes` work too. Only sending does not.
 
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Leave and rejoin
 
@@ -316,6 +358,17 @@ Admins can also change them in the game, without touching the file: `/op-trks es
   },
   "Autofill": {
     "Enabled": true
+  },
+  "WaypointTeleport": {
+    "Enabled": true,
+    "RequiredPrivilege": "tp",
+    "CooldownSeconds": 0
+  },
+  "Notes": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat",
+    "MaxInARow": 3,
+    "PauseSeconds": 30
   }
 }
 ```
@@ -350,6 +403,13 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `Storage.Enabled` | `true` | Switches `/takeall`, `/storeall` and their buttons on or off. |
 | `Trash.Enabled` | `true` | Switches the trash can on or off. |
 | `Autofill.Enabled` | `true` | Switches autofill on or off for the whole server. Every player can also switch it off alone. |
+| `WaypointTeleport.Enabled` | `true` | Switches the teleport to waypoints on or off. |
+| `WaypointTeleport.RequiredPrivilege` | `tp` | Privilege needed for it. Usually only admins have `tp`, everyone has `chat`. |
+| `WaypointTeleport.CooldownSeconds` | `0` | Wait between two uses. |
+| `Notes.Enabled` | `true` | Switches `/notes` and sending notes on or off. Writing notes always works. |
+| `Notes.RequiredPrivilege` | `chat` | Privilege needed to send notes. |
+| `Notes.MaxInARow` | `3` | How many notes in a row a player can send before a wait. |
+| `Notes.PauseSeconds` | `30` | Seconds of that wait. `0` switches it off. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 
@@ -363,6 +423,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 |---|---|
 | `/op-trks debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
 | `/op-trks debug ping` | Shows a ping of an invented player in front of you. Only you see it. |
+| `/op-trks debug note` | Sends you a note from an invented player. It disappears when you close the window. |
 | `/op-trks debug names` | Shows all name colours in the chat. |
 | `/op-trks debug changes` | The message about changes by an admin, with invented values. |
 | `/op-trks debug popup` | The update popup with invented versions. |

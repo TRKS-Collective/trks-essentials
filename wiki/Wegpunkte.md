@@ -14,6 +14,20 @@
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
 
+## Farben, Teleport und mehr
+
+> **Ab 0.8.0.**
+
+Dafür muss die Mod bei dir installiert sein.
+
+- **Neuen Wegpunkt teilen:** „Teilen ...“ gibt es auch schon beim Anlegen. Wähl zuerst die Spieler, sie bekommen ihn, sobald du speicherst.
+- **Eigene Farben:** „Eigene Farbe ...“ unter dem Fenster eines Wegpunkts. Stell die Farbe mit drei Reglern ein oder tipp einen Code wie `#FF9D1C`. Bis zu 24 eigene Farben werden auf deinem Computer gespeichert und stehen dann bei jedem Wegpunkt zur Wahl.
+- **Schneller Wegpunkt:** `Num 3` setzt einen dort, wo du stehst, mit dem Namen „Wegpunkt 1“, „Wegpunkt 2“ und so weiter.
+- **Teleport:** `Umschalt` und Rechtsklick auf einen Wegpunkt oder der Knopf unter seinem Fenster. Ist der Ort nicht sicher, kommst du am nächsten sicheren an. Am Anfang dürfen das nur Admins mit dem Recht `tp`. `/op-trks essentials WaypointTeleport.RequiredPrivilege chat` erlaubt es allen.
+- **Größe der Symbole:** der Regler neben der großen Karte, von 50 % bis 250 %.
+
+Eigene Farben, `Num 3` und die Größe der Symbole gehen auch auf Servern ohne die Mod. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
 ## Ping
 
 Ab 0.7.0. Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.

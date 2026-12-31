@@ -37,14 +37,17 @@ Was wo funktioniert:
 | **Sortieren** | `/sort` | + mittlere Maustaste |
 | **Nehmen, Einlagern, Auffüllen** | `/takeall`, `/storeall`, `/autofill` | + Knöpfe über Inventar und Truhen |
 | **Mülleimer** | Nichts | Knopf über dem Inventar, `/trash` |
-| **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, eigene Farben, `Num 3` setzt einen, Größe der Symbole |
+| **Teleport zu Wegpunkten** | Nichts | `Umschalt` und Rechtsklick in der Karte, am Anfang nur für Admins |
+| **Zoom** | Nichts | `Num +` gedrückt halten |
+| **Notizen** | Nichts | Knopf über dem Inventar, `.notes` |
 | **Ping** | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
 | **Namen im Chat** | Für alle farbig, `/namecolor` | Nichts weiter nötig |
 | **Fliegen für Admins** | `/fly` | Nichts weiter nötig |
 | **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
 
-Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Zoom, Notizen, eigene Farben für Wegpunkte, die Größe der Symbole und `Num 3` gehen auch dort, alles andere braucht den Server.
 
 > [!IMPORTANT]
 > **Du suchst die Gilden?** Seit 0.6.1 sind sie eine eigene Mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). Wenn du von 0.5.0 oder 0.6.0 aktualisierst, installiere sie zusammen mit dieser Version auf dem Server. Gilden, Ränge, Homes und ihre Einstellungen werden übernommen. Installierst du sie nicht, bleiben sie in der Welt gespeichert.
@@ -110,6 +113,16 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
     <td width="50%" valign="top">
       <h3><img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Knöpfe am Inventar</h3>
       <p>Nimm oder lagere alles mit einem Klick ein, wirf Gegenstände in einen Mülleimer, und lass deine Hand aus den Taschen auffüllen.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Zoom</h3>
+      <p>Halt <code>Num +</code> gedrückt und sieh Entferntes ganz nah, auf jedem Server.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Notizen</h3>
+      <p>Schreib auf, was du dir merken willst, und schick Notizen an andere Spieler.</p>
     </td>
   </tr>
 </table>
@@ -218,6 +231,18 @@ Ist die Mod auch bei dir installiert, sitzen kleine Knöpfe über deinem Inventa
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
 
+### Farben, Teleport und mehr
+
+Dafür muss die Mod bei dir installiert sein.
+
+- **Neuen Wegpunkt teilen:** „Teilen ...“ gibt es auch schon beim Anlegen. Wähl zuerst die Spieler, sie bekommen ihn, sobald du speicherst.
+- **Eigene Farben:** „Eigene Farbe ...“ unter dem Fenster eines Wegpunkts. Stell die Farbe mit drei Reglern ein oder tipp einen Code wie `#FF9D1C`. Bis zu 24 eigene Farben werden auf deinem Computer gespeichert und stehen dann bei jedem Wegpunkt zur Wahl.
+- **Schneller Wegpunkt:** `Num 3` setzt einen dort, wo du stehst, mit dem Namen „Wegpunkt 1“, „Wegpunkt 2“ und so weiter.
+- **Teleport:** `Umschalt` und Rechtsklick auf einen Wegpunkt oder der Knopf unter seinem Fenster. Ist der Ort nicht sicher, kommst du am nächsten sicheren an. Am Anfang dürfen das nur Admins mit dem Recht `tp`. `/op-trks essentials WaypointTeleport.RequiredPrivilege chat` erlaubt es allen.
+- **Größe der Symbole:** der Regler neben der großen Karte, von 50 % bis 250 %.
+
+Eigene Farben, `Num 3` und die Größe der Symbole gehen auch auf Servern ohne die Mod. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
 ## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping
 
 Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
@@ -229,6 +254,23 @@ Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit d
 - Du brauchst die Mod und TRKS Core in deinem eigenen Spiel, zum Pingen und zum Sehen. Wer sie nicht hat, merkt nichts davon.
 
 Admins können Reichweite, Dauer und Pause ändern. Pings auf der Karte für deine Gilde gehören zu [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Zoom
+
+Halt `Num +` gedrückt, und alles kommt näher, am Anfang 4-fach. Mit dem Mausrad änderst du das zwischen 2-fach und 10-fach, solange du die Taste hältst. Die Maus wird dabei langsamer. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
+Der Zoom braucht die Mod nur bei dir und geht auf jedem Server.
+
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Notizen
+
+Der Knopf über deinem Inventar, `.notes` oder `/notes` öffnet deine Notizen: links die Liste, rechts die gewählte Notiz. Dafür muss die Mod bei dir installiert sein.
+
+- Alles, was du tippst, wird von selbst gespeichert.
+- Deine Notizen bleiben auf deinem eigenen Computer, für jede Welt getrennt. Niemand sonst kann sie lesen, auch der Server nicht. Auf einem anderen Computer hast du sie nicht.
+- Für jede Welt sind bis zu 200 Notizen möglich, mit je bis zu 5000 Zeichen.
+- „Senden ...“ schickt eine Kopie an Spieler, die online sind und die Mod auch haben, oder an eine Gruppe, in der du Mitglied bist. Änderst du deine Notiz später, bleibt die andere, wie sie ist.
+- Nach drei gesendeten Notizen hintereinander musst du 30 Sekunden warten. Admins können das ändern.
+- Auf Servern ohne die Mod gehen der Knopf und `.notes` auch. Nur das Senden nicht.
 
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Verlassen und neu verbinden
 
@@ -316,6 +358,17 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Autofill": {
     "Enabled": true
+  },
+  "WaypointTeleport": {
+    "Enabled": true,
+    "RequiredPrivilege": "tp",
+    "CooldownSeconds": 0
+  },
+  "Notes": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat",
+    "MaxInARow": 3,
+    "PauseSeconds": 30
   }
 }
 ```
@@ -350,6 +403,13 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `Storage.Enabled` | `true` | Schaltet `/takeall`, `/storeall` und ihre Knöpfe an oder aus. |
 | `Trash.Enabled` | `true` | Schaltet den Mülleimer an oder aus. |
 | `Autofill.Enabled` | `true` | Schaltet das Auffüllen für den ganzen Server an oder aus. Jeder Spieler kann es auch nur für sich ausschalten. |
+| `WaypointTeleport.Enabled` | `true` | Schaltet den Teleport zu Wegpunkten an oder aus. |
+| `WaypointTeleport.RequiredPrivilege` | `tp` | Recht, das man dafür braucht. `tp` haben normalerweise nur Admins, `chat` hat jeder. |
+| `WaypointTeleport.CooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports. |
+| `Notes.Enabled` | `true` | Schaltet `/notes` und das Senden von Notizen an oder aus. Schreiben geht immer. |
+| `Notes.RequiredPrivilege` | `chat` | Recht, das man zum Senden braucht. |
+| `Notes.MaxInARow` | `3` | Wie viele Notizen hintereinander ein Spieler senden kann, bevor er warten muss. |
+| `Notes.PauseSeconds` | `30` | Sekunden dieser Pause. `0` schaltet sie aus. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
@@ -363,6 +423,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 |---|---|
 | `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
 | `/op-trks debug ping` | Zeigt den Ping eines erfundenen Spielers vor dir. Nur du siehst ihn. |
+| `/op-trks debug note` | Schickt dir eine Notiz von einem erfundenen Spieler. Sie verschwindet, wenn du das Fenster schließt. |
 | `/op-trks debug names` | Zeigt alle Namensfarben im Chat. |
 | `/op-trks debug changes` | Die Meldung über Änderungen durch einen Admin, mit erfundenen Werten. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |

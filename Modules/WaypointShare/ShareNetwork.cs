@@ -24,6 +24,9 @@ public enum ShareTarget
 public class ShareWindowRequest
 {
     [ProtoMember(1)] public string WaypointId { get; set; } = "";
+
+    /// <summary>For a waypoint that is just being created.</summary>
+    [ProtoMember(2)] public bool ForNew { get; set; }
 }
 
 /// <summary>Server to client: open the window with these choices.</summary>
@@ -40,6 +43,9 @@ public class ShareWindow
     [ProtoMember(4)] public List<string> Players { get; set; } = new();
     [ProtoMember(5)] public int OnlineCount { get; set; }
     [ProtoMember(6)] public List<string> Groups { get; set; } = new();
+
+    /// <summary>The waypoint does not exist yet, so the window only asks for the receivers.</summary>
+    [ProtoMember(7)] public bool ForNew { get; set; }
 }
 
 /// <summary>Client to server: share. The server checks everything again.</summary>
@@ -49,6 +55,9 @@ public class ShareRequest
     /// <summary>Empty for all waypoints.</summary>
     [ProtoMember(1)] public string WaypointId { get; set; } = "";
     [ProtoMember(4)] public List<ShareReceiver> Receivers { get; set; } = new();
+
+    /// <summary>Title of the waypoint that was created right before this message. Empty otherwise.</summary>
+    [ProtoMember(5)] public string NewTitle { get; set; } = "";
 }
 
 [ProtoContract]

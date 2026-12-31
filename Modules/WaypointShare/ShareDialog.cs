@@ -2,37 +2,54 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrksCore.Api;
+using TrksEssentials.MapTools;
 using Vintagestory.API.Client;
 
 namespace TrksEssentials.Modules.WaypointShare;
 
-/// <summary>Window to pick a waypoint and a receiver. Opens from the map and with /wp-share.</summary>
-public class ShareDialog : GuiDialog
+/// <summary>Asks only who should get something, for example a new waypoint or a note.</summary>
+/// <param name="IsInFront">True if the window lies in front of a waypoint window.</param>
+/// <param name="WithEveryone">Also offers everyone who is online.</param>
+/// <param name="Done">Gets who was chosen and a short text for them. Both are empty if the player chose nobody.</param>
+public sealed record ReceiverQuestion(string Title, string Confirm, string Cancel, bool IsInFront, bool WithEveryone, Action<List<ShareReceiver>, string> Done);
+
+/// <summary>Window to pick a waypoint and a receiver. Opens from the map and with /wp-share. With a question it only picks the receivers.</summary>
+public class ShareDialog : FrontDialog
 {
     private const double Width = 400;
     private const double ListHeight = RowList.RowHeight * 10;
 
     private sealed record Receiver(ShareTarget Target, string Name);
 
-    private readonly Action<ShareRequest> send;
+    private Action<ShareRequest>? send;
+    private ReceiverQuestion? question;
     private ShareWindow content = new();
     private List<ListRow> allRows = new();
     private string waypointId = "";
     private string search = "";
 
-    public ShareDialog(ICoreClientAPI capi, Action<ShareRequest> send) : base(capi)
+    public ShareDialog(ICoreClientAPI capi) : base(capi)
     {
-        this.send = send;
     }
 
-    public override string ToggleKeyCombinationCode => null!; // No hotkey, the map or the command opens it.
+    protected override bool IsInFront => question?.IsInFront == true;
 
-    // In front of the map.
-    public override double DrawOrder => 0.2;
+    /// <summary>To share waypoints that exist.</summary>
+    public void Show(ShareWindow newContent, Action<ShareRequest> onSend)
+    {
+        question = null;
+        send = onSend;
+        Open(newContent);
+    }
 
-    public override bool PrefersUngrabbedMouse => true;
+    /// <summary>Only asks for the receivers.</summary>
+    public void Ask(ShareWindow receivers, ReceiverQuestion newQuestion)
+    {
+        question = newQuestion;
+        Open(receivers);
+    }
 
-    public void Show(ShareWindow newContent)
+    private void Open(ShareWindow newContent)
     {
         content = newContent;
         waypointId = content.WaypointIds.Contains(content.SelectedId) ? content.SelectedId : "";
@@ -54,7 +71,7 @@ public class ShareDialog : GuiDialog
     private List<ListRow> BuildRows()
     {
         var rows = new List<ListRow>();
-        if (content.OnlineCount > 0) rows.Add(new(new Receiver(ShareTarget.Everyone, ""), Text("share-row-everyone"), content.OnlineCount.ToString()));
+        if (content.OnlineCount > 0 && question?.WithEveryone != false) rows.Add(new(new Receiver(ShareTarget.Everyone, ""), Text("share-row-everyone"), content.OnlineCount.ToString()));
         rows.AddRange(content.Groups.Select(name => new ListRow(new Receiver(ShareTarget.Group, name), name, Text("share-row-group"))));
         rows.AddRange(content.Players.Select((name, i) => new ListRow(new Receiver(ShareTarget.Player, name), name, Text(i < content.OnlineCount ? "share-row-online" : "share-row-offline"))));
         return rows;
@@ -76,13 +93,16 @@ public class ShareDialog : GuiDialog
         SingleComposer?.Dispose();
         var composer = capi.Gui.CreateCompo("trksessentials-sharewindow", window)
             .AddShadedDialogBG(background)
-            .AddDialogTitleBar(Text("share-title"), () => TryClose())
+            .AddDialogTitleBar(question?.Title ?? Text("share-title"), () => TryClose())
             .BeginChildElements(background);
 
-        composer.AddStaticText(Text("share-what"), normal, Row(0, Width, 22));
-        y += 24;
-        composer.AddDropDown(ids, titles, Array.IndexOf(ids, waypointId), (id, _) => OnWaypoint(id), Row(0, Width, 30), "waypoint");
-        y += 42;
+        if (question == null)
+        {
+            composer.AddStaticText(Text("share-what"), normal, Row(0, Width, 22));
+            y += 24;
+            composer.AddDropDown(ids, titles, Array.IndexOf(ids, waypointId), (id, _) => OnWaypoint(id), Row(0, Width, 30), "waypoint");
+            y += 42;
+        }
         composer.AddStaticText(Text("share-withwhom"), normal, Row(0, Width, 22));
         y += 24;
         composer.AddTextInput(Row(0, Width, 30), OnSearch, CairoFont.WhiteSmallishText(), "search");
@@ -96,8 +116,8 @@ public class ShareDialog : GuiDialog
         composer.AddDynamicText("", normal, Row(0, Width, 42), "status");
         y += 46;
         composer
-            .AddSmallButton(Text("share-close"), TryClose, Row(0, 130, 30))
-            .AddSmallButton(Text("share-send"), OnSend, Row(Width - 130, 130, 30), key: "send");
+            .AddSmallButton(question?.Cancel ?? Text("share-close"), OnClose, Row(0, 130, 30))
+            .AddSmallButton(question?.Confirm ?? Text("share-send"), OnSend, Row(Width - 130, 130, 30), key: "send");
 
         SingleComposer = composer.EndChildElements().Compose(focusFirstElement: false);
         SingleComposer.FocusElement(SingleComposer.GetTextInput("search").TabIndex);
@@ -135,13 +155,21 @@ public class ShareDialog : GuiDialog
         ShowStatus(count == 0 ? "" : count <= 3 ? Text("share-selected", string.Join(", ", List.AllSelected.Select(row => row.Label))) : Text("share-selected-count", count), false);
     }
 
+    private bool OnClose()
+    {
+        question?.Done([], "");
+        return TryClose();
+    }
+
     private bool OnSend()
     {
-        send(new ShareRequest
+        var receivers = List.AllSelected.Select(row => (Receiver)row.Value).Select(receiver => new ShareReceiver { Target = receiver.Target, Name = receiver.Name }).ToList();
+        if (question != null)
         {
-            WaypointId = waypointId,
-            Receivers = List.AllSelected.Select(row => (Receiver)row.Value).Select(receiver => new ShareReceiver { Target = receiver.Target, Name = receiver.Name }).ToList()
-        });
+            question.Done(receivers, receivers.Count == 1 ? List.AllSelected[0].Label : Text("share-new-count", receivers.Count));
+            return TryClose();
+        }
+        send!(new ShareRequest { WaypointId = waypointId, Receivers = receivers });
         return true;
     }
 

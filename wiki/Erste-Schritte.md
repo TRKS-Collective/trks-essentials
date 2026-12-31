@@ -17,11 +17,14 @@ Was wo funktioniert:
 | **Nehmen, Einlagern, Auffüllen** (ab 0.8.0) | `/takeall`, `/storeall`, `/autofill` | + Knöpfe über Inventar und Truhen |
 | **Mülleimer** (ab 0.8.0) | Nichts | Knopf über dem Inventar, `/trash` |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Teleport zu Wegpunkten** (ab 0.8.0) | Nichts | `Umschalt` und Rechtsklick in der Karte, am Anfang nur für Admins |
+| **Zoom** (ab 0.8.0) | Nichts | `Num +` gedrückt halten |
+| **Notizen** (ab 0.8.0) | Nichts | Knopf über dem Inventar, `.notes` |
 | **Ping** (ab 0.7.0) | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
 | **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
 
-Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Bis 0.7.0 schaltet das Spiel sie dort ab. Ab 0.8.0 gehen Zoom, Notizen, eigene Farben für Wegpunkte, die Größe der Symbole und `Num 3` auch dort.
 
 > **Wichtig:** **Du suchst die Gilden?** Seit 0.6.1 sind sie eine eigene Mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). Wenn du von 0.5.0 oder 0.6.0 aktualisierst, installiere sie zusammen mit dieser Version auf dem Server. Gilden, Ränge, Homes und ihre Einstellungen werden übernommen. Installierst du sie nicht, bleiben sie in der Welt gespeichert.
 

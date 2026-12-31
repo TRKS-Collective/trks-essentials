@@ -1,4 +1,4 @@
-> **From 0.7.0 on:** the settings of TRKS Core. In 0.6.1 `JoinMessage` and `UpdateCheck` are still in this file, and the command to read the file again is `/reload essentials`.
+> **From 0.7.0 on:** the settings of TRKS Core. In 0.6.1 `JoinMessage` and `UpdateCheck` are still in this file, and the command to read the file again is `/reload essentials`. `Storage`, `Trash`, `Autofill`, `WaypointTeleport` and `Notes` exist from 0.8.0 on.
 
 The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled` needs a restart, and so does a new version of the mod.
 
@@ -57,6 +57,17 @@ Admins can also change them in the game, without touching the file: `/op-trks es
   },
   "Autofill": {
     "Enabled": true
+  },
+  "WaypointTeleport": {
+    "Enabled": true,
+    "RequiredPrivilege": "tp",
+    "CooldownSeconds": 0
+  },
+  "Notes": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat",
+    "MaxInARow": 3,
+    "PauseSeconds": 30
   }
 }
 ```
@@ -91,6 +102,13 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `Storage.Enabled` | `true` | Switches `/takeall`, `/storeall` and their buttons on or off. |
 | `Trash.Enabled` | `true` | Switches the trash can on or off. |
 | `Autofill.Enabled` | `true` | Switches autofill on or off for the whole server. Every player can also switch it off alone. |
+| `WaypointTeleport.Enabled` | `true` | Switches the teleport to waypoints on or off. |
+| `WaypointTeleport.RequiredPrivilege` | `tp` | Privilege needed for it. Usually only admins have `tp`, everyone has `chat`. |
+| `WaypointTeleport.CooldownSeconds` | `0` | Wait between two uses. |
+| `Notes.Enabled` | `true` | Switches `/notes` and sending notes on or off. Writing notes always works. |
+| `Notes.RequiredPrivilege` | `chat` | Privilege needed to send notes. |
+| `Notes.MaxInARow` | `3` | How many notes in a row a player can send before a wait. |
+| `Notes.PauseSeconds` | `30` | Seconds of that wait. `0` switches it off. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 

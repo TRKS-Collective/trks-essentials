@@ -14,6 +14,20 @@
 - It is a copy. If you change or delete your waypoint later, theirs stays the same.
 - Waypoints shared with version 0.3.0 do not appear in `/wplist shared`, because that version did not save who sent them.
 
+## Colours, teleport and more
+
+> **From 0.8.0 on.**
+
+For this the mod has to be installed on your side.
+
+- **Share a new waypoint:** "Share ..." is also there while you create one. Choose the players first, they get it as soon as you save.
+- **Own colours:** "Own colour ..." below the window of a waypoint. Set the colour with three sliders or type a code such as `#FF9D1C`. Up to 24 colours of your own are saved on your computer and offered for every waypoint.
+- **Quick waypoint:** `Keypad 3` sets one where you stand, named "Waypoint 1", "Waypoint 2" and so on.
+- **Teleport:** `Shift` and a right-click on a waypoint, or the button below its window. If the place is not safe, you arrive at the nearest safe one. At first only admins with the privilege `tp` can do that. `/op-trks essentials WaypointTeleport.RequiredPrivilege chat` opens it to everyone.
+- **Size of the icons:** the slider next to the big map, from 50 % to 250 %.
+
+Own colours, `Keypad 3` and the size of the icons also work on servers without the mod. You can change the key in the controls settings of the game.
+
 ## Ping
 
 From 0.7.0 on. Look at something and press `V`. Everyone close to it sees a mark there with your name and the distance, and hears a short bell. You can change the key in the controls settings of the game.
