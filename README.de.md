@@ -187,6 +187,8 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/op-trks reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled` braucht einen Neustart, ebenso eine neue Version der Mod.
 
+Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks essentials MaxHomes 3`. Das wird gespeichert und gilt sofort. Braucht eine Einstellung einen Neustart, sagt es die Antwort. `/op-trks essentials` zeigt alle Einstellungen mit ihren Werten, und nur mit dem Namen siehst du, was erlaubt ist. Den Abschnitt davor, wie in `Homes.MaxHomes`, brauchst du nur, wenn mehrere Abschnitte denselben Namen haben, wie bei `Afk.Enabled`.
+
 ```json
 {
   "Afk": {

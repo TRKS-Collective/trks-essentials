@@ -9,6 +9,7 @@
 | `/wplist`, `/wpdel`, `/wp-share` | List, delete and share waypoints. | [Waypoints](Waypoints) |
 | `/quit`, `/exit`, `/reconnect` | Leave the server, or leave and join again. | [Leave and Rejoin](Leave-and-Rejoin) |
 | `/help essentials` | Lists all commands of the mod. | |
+| `/op-trks essentials {setting} {value}` | Admins: changes a setting, for example `MaxHomes 3`. | [Settings](Settings) |
 | `/op-trks reload essentials` | Admins: reads the settings file again. | [Settings](Settings) |
 | `/op-trks debug` | Admins: test mode, from 0.7.0 on. | [Updates and Test Mode](Updates-and-Test-Mode) |
 
