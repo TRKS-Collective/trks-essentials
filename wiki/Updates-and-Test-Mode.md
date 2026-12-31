@@ -1,6 +1,6 @@
 ## Which version does this wiki describe?
 
-Version **0.7.0**. The newest public download is **0.6.1**. New in 0.7.0, so not in 0.6.1 yet:
+Version **0.7.0**, the [newest download](https://github.com/TRKS-Collective/trks-essentials/releases/tag/v0.7.0). New since 0.6.1:
 
 - The mod needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - Long names for all commands, for example `/trks-essentials home`
