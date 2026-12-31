@@ -1,4 +1,4 @@
-using TrksEssentials.Shared;
+using TrksCore.Api;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -11,15 +11,13 @@ public sealed class SessionModule : IEssentialsModule
     private readonly ICoreServerAPI api;
     private readonly ModCommands commands;
     private readonly SessionConfig config;
-    private readonly ClientPresence clients;
     private IServerNetworkChannel? channel;
 
-    public SessionModule(ICoreServerAPI api, ModCommands commands, SessionConfig config, ClientPresence clients)
+    public SessionModule(ICoreServerAPI api, ModCommands commands, SessionConfig config)
     {
         this.api = api;
         this.commands = commands;
         this.config = config;
-        this.clients = clients;
     }
 
     public string Name => "Session";
@@ -50,7 +48,7 @@ public sealed class SessionModule : IEssentialsModule
         var player = (IServerPlayer)args.Caller.Player!; // guaranteed by RequiresPlayer()
 
         // With the mod the player lands in the main menu, without it on the screen for lost connections.
-        if (clients.HasMod(player)) channel!.SendPacket(new LeaveServer(), player);
+        if (ClientMods.Has(api, player, TrksEssentialsModSystem.LangDomain)) channel!.SendPacket(new LeaveServer(), player);
         else api.Event.EnqueueMainThreadTask(() => player.Disconnect("used /quit", player.Translate("quit-goodbye")), "trksessentials-quit");
         return TextCommandResult.Success();
     }
@@ -60,7 +58,7 @@ public sealed class SessionModule : IEssentialsModule
         var player = (IServerPlayer)args.Caller.Player!;
 
         // Only the client knows the address of the server. The game has its own client command for players without the mod.
-        if (!clients.HasMod(player)) return TextCommandResult.Success(player.Translate("reconnect-noclient"));
+        if (!ClientMods.Has(api, player, TrksEssentialsModSystem.LangDomain)) return TextCommandResult.Success(player.Translate("reconnect-noclient"));
 
         channel!.SendPacket(new LeaveServer { Reconnect = true }, player);
         return TextCommandResult.Success();

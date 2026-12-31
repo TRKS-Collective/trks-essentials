@@ -1,7 +1,10 @@
+using TrksCore.Api;
+
 namespace TrksEssentials.Modules.Homes;
 
 public class HomesConfig
 {
+    [NeedsRestart]
     public bool Enabled { get; set; } = true;
 
     /// <summary>Privilege needed for the home commands. "chat" is granted to every player by default.</summary>

@@ -1,8 +1,11 @@
+**Die Mod fehlt nach dem Start.**
+Lege TRKS Core in denselben `Mods`-Ordner. Ohne Core lässt das Spiel TRKS Essentials weg, und im Log steht, dass `trkscore` fehlt.
+
 **Wo sind die Gilden?**
 Seit 0.6.1 sind sie eine eigene Mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds/wiki). Gilden, Ränge, Homes und Einstellungen werden übernommen.
 
 **`Tab`, die mittlere Maustaste oder `/reconnect` tun nichts.**
-Dafür brauchst du die Mod auch in deinem eigenen Spiel, nicht nur auf dem Server. Im Einzelspieler gibt es `/reconnect` nicht.
+Dafür brauchst du TRKS Essentials und TRKS Core auch in deinem eigenen Spiel, in denselben Versionen wie auf dem Server. Bei einer anderen Version schaltet das Spiel die Mod ohne Hinweis ab. Nach einem Update von TRKS Core das ganze Spiel neu starten. Im Einzelspieler gibt es `/reconnect` nicht.
 
 **`/back` sagt, dass es keinen sicheren Platz gibt.**
 Im Umkreis von 24 Blöcken um den Todespunkt kannst du nirgends sicher stehen, zum Beispiel mitten im Meer. Admins können `Back.SafeSearchRadius` auf bis zu 48 erhöhen.

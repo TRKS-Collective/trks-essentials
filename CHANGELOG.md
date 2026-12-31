@@ -2,14 +2,17 @@
 
 ## 0.7.0
 
+- Changed: TRKS Essentials now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Essentials there, in your own game too. Without it the game leaves TRKS Essentials out.
+- Changed: the settings for messages and updates moved to `trkscore.json` and count for all TRKS mods. Your old values are taken over. `/op-trks updates` switches the search for updates on or off.
+- Fixed: updates are also found if the chat message for admins is switched off.
 - New: every command also has a long name, for example `/trks-essentials home`. The short ones stay. If another mod already uses a short name, only that one is missing and no longer the whole module.
 - Changed: admin commands of all TRKS mods are now together under `/op-trks`. `/reload essentials` became `/op-trks reload essentials`, the old name still works for now and tells you the new one.
 - New: start message in the console of a dedicated server. It shows the TRKS logo, the server, every installed TRKS mod with its version and state, mods of others that ours work with, missing dependencies, and links to our Discord, GitHub and website. The result of the update check follows as a table with download links. All TRKS mods share one message. Consoles that cannot show the logo get a plain one.
-- New: a popup in the game when there is an update, with links to GitHub and the ModDB. It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs one of the TRKS mods in your own game.
+- New: a popup in the game when there is an update, with links to GitHub and the ModDB. It appears once per new version and closes by itself after a minute. By default only admins see it, in single player that is you. It needs TRKS Core in your own game.
 - New: test mode for admins. `/op-trks debug on` switches it on until the next restart, then `/op-trks debug popup`, `chat`, `console` and `check` show the popup and the messages on demand. Samples are marked and nothing is saved. TRKS Essentials adds `safe-place`, which says where `/back` and `/home` would put you.
-- New settings: `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`. All three need a restart.
-- With the mod Hydrate or Diedrate installed, the start message also says whether `/afk` can pause its values.
-- The update to this version and later ones works without a restart of the whole game: leave the world, replace the zip, join again.
+- New: settings for the popup and the start message, `UpdatePopup`, `ConsoleReport` and `ConsoleLogo` in `trkscore.json`.
+- New: with the mod Hydrate or Diedrate installed, the start message also says whether `/afk` can pause its values.
+- Changed: later updates of TRKS Essentials work without a restart of the whole game: leave the world, replace the zip, join again. Only an update of TRKS Core needs one.
 - Fixed: `/help essentials` in the server console showed formatting characters. A mistake with braces in the settings file no longer causes an error in the log when it is read again.
 
 ## 0.6.1

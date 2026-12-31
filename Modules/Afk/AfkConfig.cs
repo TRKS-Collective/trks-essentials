@@ -1,7 +1,10 @@
+using TrksCore.Api;
+
 namespace TrksEssentials.Modules.Afk;
 
 public class AfkConfig
 {
+    [NeedsRestart]
     public bool Enabled { get; set; } = true;
 
     /// <summary>Seconds a player has to stand still after /afk until the protection starts.</summary>

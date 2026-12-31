@@ -4,6 +4,8 @@
 | **Client** (your own game) | **Optional**, recommended | Adds windows, keys and chat completion. Players without it can still join. |
 | **Single player** | **Install it once** | Your game is the server too, so everything works. |
 
+It needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods, everywhere you install it. Version 0.6.1 does not need it yet.
+
 What works where:
 
 | Feature | Mod only on the server | Also on the client |
@@ -22,9 +24,9 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 ## Install
 
-1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials). **Server:** put it into the `Mods` folder of the server. **Client, optional:** put the same zip into `VintagestoryData/Mods` of your own game. For single player, only that one.
+1. Download two zips: TRKS Essentials from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Essentials does not start. **Server:** put both into the `Mods` folder of the server. **Client, optional:** put the same two zips into `VintagestoryData/Mods` of your own game, in the same versions as on the server. For single player, only there.
 2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
-3. When you update, delete the old zip. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself.
+3. When you update, delete the old zips. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself. After an update of TRKS Core, restart the whole game.
 4. Start the game or server once. The settings file is created.
 
 > **Note:** If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. Settings of the two single mods are not taken over.

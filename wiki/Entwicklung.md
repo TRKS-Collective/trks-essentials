@@ -15,7 +15,7 @@ Soll `/afk` auch die Werte einer anderen Mod einfrieren, trage ihre Mod-ID und d
 
 ## Bauen
 
-.NET 10 SDK installieren, die Umgebungsvariable `VINTAGE_STORY` auf den Spielordner setzen, dann:
+.NET 10 SDK installieren, die Umgebungsvariable `VINTAGE_STORY` auf den Spielordner setzen. Die Mod braucht außerdem `TrksCore.dll`: [trks-core](https://github.com/TRKS-Collective/trks-core) neben diesen Ordner klonen und zuerst bauen, oder `TRKS_CORE` auf einen Ordner mit der entpackten Zip von TRKS Core setzen. Dann:
 
 ```
 dotnet build -c Release
