@@ -1,8 +1,11 @@
+**The mod is missing after the start.**
+Put TRKS Core into the same `Mods` folder. Without it the game leaves TRKS Essentials out, and the log says `trkscore` is missing.
+
 **Where are the guilds?**
 Since 0.6.1 they are their own mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds/wiki). Guilds, ranks, homes and settings are taken over.
 
 **`Tab`, the middle mouse button or `/reconnect` do nothing.**
-These need the mod in your own game too, not only on the server. `/reconnect` does not exist in single player.
+These need TRKS Essentials and TRKS Core in your own game too, in the same versions as on the server. With another version the game switches the mod off without telling you. After an update of TRKS Core, restart the whole game. `/reconnect` does not exist in single player.
 
 **`/back` says there is no safe place.**
 Within 24 blocks of the death point there is nowhere you could stand safely, for example in the middle of the sea. Admins can raise `Back.SafeSearchRadius` up to 48.

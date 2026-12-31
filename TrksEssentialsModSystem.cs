@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using TrksCore;
+using TrksCore.Api;
+using TrksCore.Internal;
 using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
@@ -8,10 +12,10 @@ using TrksEssentials.Modules.Homes;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.WaypointShare;
-using TrksEssentials.Shared;
-using TrksEssentials.Shared.ChatCompletion;
+using TrksEssentials.ChatCompletion;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace TrksEssentials;
@@ -21,65 +25,55 @@ public class TrksEssentialsModSystem : ModSystem
 {
     public const string LangDomain = "trksessentials";
 
-    private const string HelpTopic = "essentials";
+    private const string SettingsFileName = "trksessentials.json", GuildsFileName = "trksguilds.json";
     private const string Repository = "https://github.com/TRKS-Collective/trks-essentials";
     private const string ModDbPage = "https://mods.vintagestory.at/trkscollectiveessentials";
 
     private readonly List<IEssentialsModule> running = new();
     private readonly List<string> switchedOff = new();
     private readonly List<(string TextKey, object[] Args)> problems = new();
-    private ModCommands? commands;
-    private UpdateCheck? updateCheck;
-    private ClientPresence? clients;
     private ShareClient? shareClient;
     private CompletionClient? completionClient;
 
-    // After TRKS Stacks (10), so its switch for update notifications controls the check that all TRKS mods share.
+    // After TRKS Stacks (10), so its command is already known, and before TRKS Guilds (12).
     public override double ExecuteOrder() => 11;
 
     public override void StartServerSide(ICoreServerAPI api)
     {
-        var settings = new SettingsFile(api, Mod.Logger);
-        var config = settings.Current;
-        new ConsoleReport(api, Mod, config.ConsoleReport, config.ConsoleLogo, ConsoleNotes);
-        UpdatePopup.Start(api, config.UpdatePopup);
-        commands = new ModCommands(api, Mod.Logger, HelpTopic);
-        foreach (var module in CreateModules(api, commands, config)) TryStart(api, module);
-        ReloadCommand.Register(commands, language => settings.Reload(language, () => running.ForEach(module => module.OnSettingsChanged())));
-        DebugCommand.Register(commands);
-        DebugCommand.Add(api, "safe-place", "debug-safe-place", (player, language) => FindSafePlace(api, player, language));
-        clients!.Commands = () => commands.Names.Union(SharedCommands.All(api).Keys);
-        if (api.ModLoader.IsModEnabled("trksstacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
-        new CompletionServer(api, commands, running);
-        new CommandHelp(commands, Mod.Info!).Start();
-        Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
+        TrksMod.Register(api, Mod, Repository, ModDbPage, ConsoleNotes);
+        var settings = new SettingsFile<EssentialsConfig>(api, Mod.Logger, SettingsFileName, prepare: DropGuilds);
+        var commands = new ModCommands(api, Mod, PlayerText.Texts, "trks-essentials", "essentials");
+        foreach (var module in CreateModules(api, commands, settings.Current)) TryStart(api, module);
+        settings.Reloaded = (_, changed) =>
+        {
+            if (changed.Count > 0) running.ForEach(module => module.OnSettingsChanged());
+            return null;
+        };
+        commands.UseSettings(settings);
+        DebugCommand.Add(api, PlayerText.Texts, "safe-place", "debug-safe-place", (player, language) => FindSafePlace(api, player, language));
 
-        if (!config.JoinMessage) return;
+        // Versions of TRKS Stacks before 0.3.0 do not tell their command.
+        if (api.ModLoader.IsModEnabled("trksstacks") && !SharedCommands.All(api).ContainsKey("stacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
+        new CompletionServer(api, commands, running);
         new GuildsMovedNotice(api).Start(Mod.Logger);
-        var message = new ActiveModsMessage(api, Mod.Info!, Repository, ModDbPage);
-        updateCheck = new UpdateCheck(api, Mod.Logger, message.SetPublishedMods);
-        if (config.UpdateCheck) updateCheck.Start();
+        Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
     }
 
     /// <summary>Only runs for players who installed the mod. Everybody else can join and use the commands.</summary>
     public override void StartClientSide(ICoreClientAPI api)
     {
-        var dotCommands = new DotCommands(api);
-        ClientPresence.Announce(api, dotCommands.SetNames);
         new SortClient(api).Start();
         new SessionClient(api, Mod.Logger).Start();
         shareClient = new ShareClient(api, Mod.Logger);
         shareClient.Start();
-        completionClient = new CompletionClient(api, dotCommands);
+        completionClient = new CompletionClient(api, TrksCoreModSystem.DotCommandsOf(api));
         completionClient.Start();
-        UpdatePopup.Start(api);
     }
 
     public override void Dispose()
     {
         foreach (var module in running) module.Dispose();
         running.Clear();
-        updateCheck?.Dispose();
         shareClient?.Dispose();
         completionClient?.Dispose();
     }
@@ -91,8 +85,13 @@ public class TrksEssentialsModSystem : ModSystem
         if (running.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules", string.Join(", ", running.Select(module => module.Name))));
         if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
         foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
-        foreach (var note in commands?.ConsoleNotes(language) ?? []) yield return note;
         foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Incompatible, Text(key, args));
+    }
+
+    /// <summary>The settings of the guilds from before 0.6.1 stay in the file until TRKS Guilds has taken them over.</summary>
+    private static void DropGuilds(EssentialsConfig config)
+    {
+        if (File.Exists(Path.Combine(GamePaths.ModConfig, GuildsFileName))) config.Guild = null;
     }
 
     /// <summary>Where /back and /home would put a player who had died or saved a home right here. Nobody is moved.</summary>
@@ -115,7 +114,6 @@ public class TrksEssentialsModSystem : ModSystem
     {
         var afk = new AfkModule(api, commands, config.Afk, Mod.Logger);
         var teleport = new SafeTeleport(api);
-        clients = new ClientPresence(api);
 
         return
         [
@@ -123,8 +121,8 @@ public class TrksEssentialsModSystem : ModSystem
             new BackModule(api, commands, config.Back, teleport),
             new HomesModule(api, commands, config.Homes, teleport),
             new SortModule(api, commands, config.Sort),
-            new WaypointShareModule(api, commands, config.WaypointShare, clients),
-            new SessionModule(api, commands, config.Session, clients)
+            new WaypointShareModule(api, commands, config.WaypointShare),
+            new SessionModule(api, commands, config.Session)
         ];
     }
 

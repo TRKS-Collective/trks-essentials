@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using TrksEssentials.Shared.ChatCompletion;
+using TrksCore.Api;
+using TrksEssentials.ChatCompletion;
 using Vintagestory.API.Server;
 
 namespace TrksEssentials.Modules;

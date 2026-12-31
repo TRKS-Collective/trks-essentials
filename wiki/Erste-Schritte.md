@@ -4,6 +4,8 @@
 | **Client** (dein eigenes Spiel) | **Freiwillig**, empfohlen | Bringt Fenster, Tasten und das Ergänzen im Chat dazu. Wer sie nicht hat, kann trotzdem beitreten. |
 | **Einzelspieler** | **Einmal installieren** | Dein Spiel ist zugleich der Server, daher funktioniert alles. |
 
+Sie braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods, überall, wo du sie installierst. Version 0.6.1 braucht Core noch nicht.
+
 Was wo funktioniert:
 
 | Funktion | Mod nur auf dem Server | Auch auf dem Client |
@@ -22,9 +24,9 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
 
 ## Installieren
 
-1. Die Zip unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) oder in der [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials) herunterladen. **Server:** in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselbe Zip in `VintagestoryData/Mods` deines eigenen Spiels legen. Im Einzelspieler reicht das allein.
+1. Zwei Zips herunterladen: TRKS Essentials unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) oder in der [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Essentials nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselben zwei Zips in `VintagestoryData/Mods` deines eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
 2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
-3. Beim Aktualisieren die alte Zip löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst.
+3. Beim Aktualisieren die alten Zips löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst. Nach einem Update von TRKS Core das ganze Spiel neu starten.
 4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 
 > **Hinweis:** Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.

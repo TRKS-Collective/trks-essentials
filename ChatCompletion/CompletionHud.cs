@@ -1,8 +1,9 @@
 using System.Linq;
+using TrksCore.Api;
 using Vintagestory.API.Client;
 using Vintagestory.API.Config;
 
-namespace TrksEssentials.Shared.ChatCompletion;
+namespace TrksEssentials.ChatCompletion;
 
 /// <summary>The list of possible words next to the chat. It only shows something, the keyboard stays with the chat.</summary>
 public class CompletionHud : HudElement

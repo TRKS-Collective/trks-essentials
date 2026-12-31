@@ -20,6 +20,6 @@ Every command also has a long name that starts with `/trks-essentials`: `/trks-e
 
 All admin commands of the TRKS mods are together under `/op-trks`, which lists them.
 
-If the mod is installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
+If this mod and TRKS Core are installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
 
 With the mod on your side, all commands of the TRKS mods also work with a dot: `.home` is the same as `/home`. Commands of the game with a dot, such as `.reconnect`, stay as they are.

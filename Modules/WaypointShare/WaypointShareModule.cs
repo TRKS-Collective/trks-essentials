@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using TrksEssentials.Shared;
-using TrksEssentials.Shared.ChatCompletion;
+using TrksCore.Api;
+using TrksEssentials.ChatCompletion;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Server;
@@ -23,17 +23,15 @@ public sealed class WaypointShareModule : IEssentialsModule
     private readonly ICoreServerAPI api;
     private readonly ModCommands commands;
     private readonly WaypointShareConfig config;
-    private readonly ClientPresence clients;
     private readonly Dictionary<string, long> deleteAllUntilMs = new();
     private ReceivedWaypoints? received;
     private IServerNetworkChannel? channel;
 
-    public WaypointShareModule(ICoreServerAPI api, ModCommands commands, WaypointShareConfig config, ClientPresence clients)
+    public WaypointShareModule(ICoreServerAPI api, ModCommands commands, WaypointShareConfig config)
     {
         this.api = api;
         this.commands = commands;
         this.config = config;
-        this.clients = clients;
     }
 
     public string Name => "Waypoint sharing";
@@ -167,7 +165,7 @@ public sealed class WaypointShareModule : IEssentialsModule
         if (target == "")
         {
             // The window lets the player search for the name.
-            if (!clients.HasMod(sender)) return Fail(sender, "share-usage");
+            if (!ClientMods.Has(api, sender, TrksEssentialsModSystem.LangDomain)) return Fail(sender, "share-usage");
             SendWindow(sender, own, IsAll(which) ? "" : shared[0].Guid);
             return TextCommandResult.Success();
         }

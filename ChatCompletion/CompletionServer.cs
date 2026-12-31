@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TrksCore.Api;
+using TrksCore.Internal;
 using TrksEssentials.Modules;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 
-namespace TrksEssentials.Shared.ChatCompletion;
+namespace TrksEssentials.ChatCompletion;
 
 /// <summary>Answers what a command with a slash could continue with. For the commands of this mod the modules know the words, see IEssentialsModule.Suggest.</summary>
 public class CompletionServer

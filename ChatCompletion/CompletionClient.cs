@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TrksCore.Internal;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.Client.NoObf;
 
-namespace TrksEssentials.Shared.ChatCompletion;
+namespace TrksEssentials.ChatCompletion;
 
 /// <summary>
 /// Client part: shows the possible words above the chat while the player types a command, with a slash or a dot. Tab takes the first

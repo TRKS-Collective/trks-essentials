@@ -1,7 +1,10 @@
+using TrksCore.Api;
+
 namespace TrksEssentials.Modules.Back;
 
 public class BackConfig
 {
+    [NeedsRestart]
     public bool Enabled { get; set; } = true;
 
     /// <summary>Privilege needed to run /back. "chat" is granted to every player by default.</summary>

@@ -91,9 +91,9 @@ If the mod is only on the client, you can join servers without it as usual. The 
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
 
-1. Download the zip from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials). **Server:** put it into the `Mods` folder of the server. **Client, optional:** put the same zip into `VintagestoryData/Mods` of your own game. For single player, only that one.
+1. Download two zips: TRKS Essentials from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Essentials does not start. **Server:** put both into the `Mods` folder of the server. **Client, optional:** put the same two zips into `VintagestoryData/Mods` of your own game, in the same versions as on the server. For single player, only there.
 2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
-3. When you update, delete the old zip. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself.
+3. When you update, delete the old zips. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself. After an update of TRKS Core, restart the whole game.
 4. Start the game or server once. The settings file is created.
 
 > [!NOTE]
@@ -107,7 +107,7 @@ Every command also has a long name that starts with `/trks-essentials`: `/trks-e
 
 All admin commands of the TRKS mods are together under `/op-trks`, which lists them.
 
-If the mod is installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
+If this mod and TRKS Core are installed on your side too, the chat helps while you type a command, also for commands of the game and of other mods. A list above the chat shows what fits: commands, subcommands, players, roles, groups and items, and also your waypoints for `/wp-share` or your homes for `/home`. It only offers commands you are allowed to use. `Tab` takes the first entry, `Tab` again the next one, `Shift+Tab` the previous one. For waypoints you can also type the title, the mod puts in the number.
 
 With the mod on your side, all commands of the TRKS mods also work with a dot: `.home` is the same as `/home`. Commands of the game with a dot, such as `.reconnect`, stay as they are.
 
@@ -185,7 +185,7 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Settings
 
-The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
+The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled` needs a restart, and so does a new version of the mod.
 
 ```json
 {
@@ -217,12 +217,7 @@ The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload
   },
   "Session": {
     "Enabled": true
-  },
-  "JoinMessage": true,
-  "UpdateCheck": true,
-  "ConsoleReport": true,
-  "ConsoleLogo": "auto",
-  "UpdatePopup": "admins"
+  }
 }
 ```
 
@@ -245,11 +240,8 @@ The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload
 | `WaypointShare.Enabled` | `true` | Switches `/wp-share`, `/wplist`, `/wpdel` and the button on the map on or off. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Privilege needed for these commands. |
 | `Session.Enabled` | `true` | Switches `/quit`, `/exit` and `/reconnect` on or off. |
-| `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
-| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
-| `ConsoleReport` | `true` | Shows the start message in the console of a dedicated server. `false` in one TRKS mod switches it off for all of them. |
-| `ConsoleLogo` | `auto` | The logo in it. `auto` uses simple characters if the console cannot show the real one, `full` and `plain` force one of them, `off` leaves the logo out. |
-| `UpdatePopup` | `admins` | Who sees the popup in the game when there is an update: `admins`, `all` or `off`. `off` in one TRKS mod counts for all of them. Needs `UpdateCheck`. |
+
+The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 
 The answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.
 
@@ -282,7 +274,7 @@ To let `/afk` freeze the values of another mod, add its mod id and the class of 
 
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Build
 
-Install the .NET 10 SDK, set the environment variable `VINTAGE_STORY` to the game folder, then run:
+Install the .NET 10 SDK, and set the environment variable `VINTAGE_STORY` to the game folder. The mod also needs `TrksCore.dll`: clone [trks-core](https://github.com/TRKS-Collective/trks-core) next to this folder and build it first, or set `TRKS_CORE` to a folder with the unpacked zip of TRKS Core. Then run:
 
 ```
 dotnet build -c Release

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
-namespace TrksEssentials.Shared.ChatCompletion;
+namespace TrksEssentials.ChatCompletion;
 
 public static class CompletionNetwork
 {

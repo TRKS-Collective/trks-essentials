@@ -1,6 +1,6 @@
 using System;
 
-namespace TrksEssentials.Shared.ChatCompletion;
+namespace TrksEssentials.ChatCompletion;
 
 /// <summary>One possible word.</summary>
 /// <param name="Value">What is written into the chat.</param>

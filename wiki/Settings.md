@@ -1,6 +1,6 @@
-> **From 0.7.0 on:** `ConsoleReport`, `ConsoleLogo` and `UpdatePopup`. In 0.6.1 the command to read the file again is `/reload essentials`.
+> **From 0.7.0 on:** the settings of TRKS Core. In 0.6.1 `JoinMessage` and `UpdateCheck` are still in this file, and the command to read the file again is `/reload essentials`.
 
-The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled`, `JoinMessage`, `UpdateCheck`, `ConsoleReport`, `ConsoleLogo` and `UpdatePopup` need a restart, and so does a new version of the mod.
+The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled` needs a restart, and so does a new version of the mod.
 
 ```json
 {
@@ -32,12 +32,7 @@ The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload
   },
   "Session": {
     "Enabled": true
-  },
-  "JoinMessage": true,
-  "UpdateCheck": true,
-  "ConsoleReport": true,
-  "ConsoleLogo": "auto",
-  "UpdatePopup": "admins"
+  }
 }
 ```
 
@@ -60,10 +55,7 @@ The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload
 | `WaypointShare.Enabled` | `true` | Switches `/wp-share`, `/wplist`, `/wpdel` and the button on the map on or off. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Privilege needed for these commands. |
 | `Session.Enabled` | `true` | Switches `/quit`, `/exit` and `/reconnect` on or off. |
-| `JoinMessage` | `true` | Shows admins a chat list of the installed TRKS mods with version and links. |
-| `UpdateCheck` | `true` | Looks for newer versions and other TRKS mods on GitHub and in the ModDB, at start and once per hour. Only active together with `JoinMessage`. |
-| `ConsoleReport` | `true` | Shows the start message in the console of a dedicated server. `false` in one TRKS mod switches it off for all of them. |
-| `ConsoleLogo` | `auto` | The logo in it. `auto` uses simple characters if the console cannot show the real one, `full` and `plain` force one of them, `off` leaves the logo out. |
-| `UpdatePopup` | `admins` | Who sees the popup in the game when there is an update: `admins`, `all` or `off`. `off` in one TRKS mod counts for all of them. Needs `UpdateCheck`. |
+
+The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 
 The answers of the commands follow the language of each player. English and German are included, texts without a translation appear in English.

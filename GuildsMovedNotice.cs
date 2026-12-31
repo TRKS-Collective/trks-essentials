@@ -1,7 +1,7 @@
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 
-namespace TrksEssentials.Shared;
+namespace TrksEssentials;
 
 /// <summary>Until 0.6.0 the guilds were a part of this mod. Tells admins about TRKS Guilds while the world has guilds that wait for it.</summary>
 public class GuildsMovedNotice
