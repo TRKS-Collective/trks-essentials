@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrksCore.Api;
+using TrksCore.Internal;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
@@ -19,47 +20,40 @@ public sealed class AfkModule : IEssentialsModule
 {
     private const int TickMs = 200;
 
-    // Other mods with their own body values. While a player is AFK, the behavior does not tick, so its values stay as they are.
-    // The mods stay optional, that is why they are only known by name. To support another mod, add a line.
-    private static readonly (string ModId, string BehaviorType)[] FrozenBehaviors =
-    [
-        ("hydrateordiedrate", "HydrateOrDiedrate.EntityBehaviorThirst")
-    ];
-
     private readonly ICoreServerAPI api;
     private readonly ModCommands commands;
     private readonly AfkConfig config;
-    private readonly ILogger logger;
-    private readonly AfkProtection protection;
+    private readonly PlayerProtection protection;
+    private readonly PlayerProtection.Group protectedPlayers;
 
     // All by player UID, times in milliseconds since the start of the server.
     private readonly HashSet<string> afk = new();
     private readonly Dictionary<string, long> pendingUntilMs = new();
     private readonly Dictionary<string, long> lastDamageMs = new();
     private readonly Dictionary<string, long> lastEndMs = new();
-    private readonly List<(bool IsGood, string TextKey, object[] Args)> otherMods = new();
     private long tickListener;
 
-    public AfkModule(ICoreServerAPI api, ModCommands commands, AfkConfig config, ILogger logger)
+    public AfkModule(ICoreServerAPI api, ModCommands commands, AfkConfig config)
     {
         this.api = api;
         this.commands = commands;
         this.config = config;
-        this.logger = logger;
-        protection = new AfkProtection(api, afk.Contains, OnDamaged, logger);
+        protection = PlayerProtection.Of(api);
+        protectedPlayers = new(afk.Contains, IsAway: true);
     }
 
     public string Name => "AFK";
     public bool Enabled => config.Enabled;
     public string[] Commands => ["afk"];
     public string StandaloneModId => "afkmod";
-    public IEnumerable<(bool IsGood, string TextKey, object[] Args)> OtherMods => otherMods;
+    public IEnumerable<(bool IsGood, string TextKey, object[] Args)> OtherMods
+        => protection.OtherMods.Select(mod => (mod.Works, mod.Works ? "console-afk-freezes" : "console-afk-unsupported", new object[] { mod.ModName }));
 
     public void Start()
     {
         // First, because without the protection there must be no command that promises it.
-        protection.Apply();
-        FreezeOtherMods();
+        protection.Add(protectedPlayers);
+        protection.Damaged += OnDamaged;
 
         commands.Add("afk")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:afk-description"))
@@ -81,7 +75,8 @@ public sealed class AfkModule : IEssentialsModule
 
     public void Dispose()
     {
-        protection.Remove();
+        protection.Remove(protectedPlayers);
+        protection.Damaged -= OnDamaged;
         api.Event.UnregisterGameTickListener(tickListener);
         api.Event.PlayerDisconnect -= OnDisconnect;
         api.Event.UnregisterEventBusListener(OnTeleporting);
@@ -97,26 +92,6 @@ public sealed class AfkModule : IEssentialsModule
     {
         if (pendingUntilMs.Remove(player.PlayerUID)) player.Tell("afk-cancelled");
         End(player);
-    }
-
-    private void FreezeOtherMods()
-    {
-        foreach (var (modId, behaviorType) in FrozenBehaviors)
-        {
-            if (api.ModLoader.GetMod(modId) is not { } mod) continue;
-            try
-            {
-                protection.FreezeBehavior(behaviorType);
-                logger.Notification("AFK also freezes the values of the mod \"{0}\".", modId);
-                otherMods.Add((true, "console-afk-freezes", [mod.Info!.Name!]));
-            }
-            catch (Exception e)
-            {
-                // The protection against damage still works, so the module can stay on.
-                logger.Warning("AFK cannot freeze the values of the mod \"{0}\", its version may not be supported: {1}", modId, e.Message);
-                otherMods.Add((false, "console-afk-unsupported", [mod.Info!.Name!]));
-            }
-        }
     }
 
     private TextCommandResult OnCommand(TextCommandCallingArgs args)

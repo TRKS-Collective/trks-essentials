@@ -11,7 +11,7 @@ Jedes Modul hat einen eigenen Ordner in `Modules` und kennt die anderen nicht.
 
 Um den Schalter und um Konflikte mit anderen Mods kümmert sich das Mod-System. Startet ein Modul nicht, laufen die anderen trotzdem.
 
-Soll `/afk` auch die Werte einer anderen Mod einfrieren, trage ihre Mod-ID und die Klasse ihres Entity-Behaviors in `FrozenBehaviors` in `AfkModule.cs` ein.
+Soll `/afk` auch die Werte einer anderen Mod einfrieren, trage ihre Mod-ID und die Klasse ihres Entity-Behaviors in `FrozenBehaviors` in `PlayerProtection.cs` von TRKS Core ein.
 
 ## Bauen
 

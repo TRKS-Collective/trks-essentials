@@ -34,6 +34,13 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Session": {
     "Enabled": true
+  },
+  "NameColors": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat"
+  },
+  "Fly": {
+    "Enabled": true
   }
 }
 ```
@@ -57,6 +64,9 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `WaypointShare.Enabled` | `true` | Schaltet `/wp-share`, `/wplist`, `/wpdel` und den Knopf in der Karte an oder aus. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für diese Befehle braucht. |
 | `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
+| `NameColors.Enabled` | `true` | Schaltet die farbigen Namen im Chat und `/namecolor` an oder aus. |
+| `NameColors.RequiredPrivilege` | `chat` | Recht, das man für die Farbwahl braucht. Eine Farbe haben alle auch ohne. |
+| `Fly.Enabled` | `true` | Schaltet `/fly` für Admins an oder aus. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 

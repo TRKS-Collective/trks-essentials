@@ -37,6 +37,8 @@ Was wo funktioniert:
 | **Sortieren** | `/sort` | + mittlere Maustaste |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
+| **Namen im Chat** | Für alle farbig, `/namecolor` | Nichts weiter nötig |
+| **Fliegen für Admins** | `/fly` | Nichts weiter nötig |
 | **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
 
 Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
@@ -85,6 +87,16 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
     <td width="50%" valign="top">
       <h3><img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Module</h3>
       <p>Jede Funktion hat einen eigenen Schalter und eigene Einstellungen, alles in einer Datei.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Farbige Namen</h3>
+      <p>Jeder Spieler hat im Chat eine Farbe, und <code>/namecolor</code> ändert sie.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> /fly</h3>
+      <p>Mit <code>/fly</code> fliegen Admins im Überlebensmodus. Die Landung tut nicht weh.</p>
     </td>
   </tr>
 </table>
@@ -183,6 +195,26 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 `/reconnect` braucht die Mod bei dir. Ohne sie nimm den eigenen Befehl des Spiels, `.reconnect` mit einem Punkt. Mit der Mod hat auch der den Countdown. `/quit` geht immer, aber ohne die Mod siehst du statt des Hauptmenüs den Bildschirm für getrennte Verbindungen. Im Einzelspieler speichert und schließt `/quit` die Welt, `/reconnect` gibt es dort nicht.
 
+## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Farbige Namen im Chat
+
+Jeder Spieler bekommt eine Farbe für seinen Namen im Chat, und zwar immer dieselbe. Mit `/namecolor` nimmst du eine andere:
+
+- `/namecolor` zeigt deinen Namen und alle Farben.
+- `/namecolor blue` nimmt eine davon: `red`, `orange`, `gold`, `yellow`, `lime`, `green`, `mint`, `cyan`, `blue`, `violet`, `magenta`, `pink`.
+- `/namecolor #ff9d1c` nimmt eine eigene. Sehr dunkle Farben gehen nicht, weil sie niemand lesen könnte.
+- `/namecolor reset` bringt deine erste Farbe zurück.
+
+Alle sehen die Farben, mit oder ohne die Mod. Namen, die das Spiel selbst färbt, also die seines Teams und seiner Unterstützer, bleiben, wie sie sind. Mit [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds) steht die Gilde hinter dem Namen.
+
+## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> /fly für Admins
+
+Mit `/fly` fliegen Admins mit dem Recht `controlserver` im Überlebensmodus, noch einmal `/fly` beendet es. `/fly on` und `/fly off` gehen auch, der lange Name ist `/op-trks fly`.
+
+- Springen bringt dich nach oben, Schleichen nach unten.
+- Schaltest du es in der Luft aus, tut die Landung nicht weh.
+- Verlässt du den Server und kommst zurück, fliegst du weiter. Wer kein Admin mehr ist, kommt sicher herunter.
+- `/fly` lässt dich nur fliegen. Kreaturen können dich weiter verletzen.
+
 ## <img src="docs/icons/settings.svg" width="24" height="24" align="top" alt=""> Einstellungen
 
 Die Datei ist `ModConfig/trksessentials.json` im Datenordner. `/op-trks reload essentials` liest sie bei laufendem Server neu ein, für Spieler mit dem Recht `controlserver` und in der Server-Konsole. Nur `Enabled` braucht einen Neustart, ebenso eine neue Version der Mod.
@@ -219,6 +251,13 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Session": {
     "Enabled": true
+  },
+  "NameColors": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat"
+  },
+  "Fly": {
+    "Enabled": true
   }
 }
 ```
@@ -242,6 +281,9 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `WaypointShare.Enabled` | `true` | Schaltet `/wp-share`, `/wplist`, `/wpdel` und den Knopf in der Karte an oder aus. |
 | `WaypointShare.RequiredPrivilege` | `chat` | Recht, das man für diese Befehle braucht. |
 | `Session.Enabled` | `true` | Schaltet `/quit`, `/exit` und `/reconnect` an oder aus. |
+| `NameColors.Enabled` | `true` | Schaltet die farbigen Namen im Chat und `/namecolor` an oder aus. |
+| `NameColors.RequiredPrivilege` | `chat` | Recht, das man für die Farbwahl braucht. Eine Farbe haben alle auch ohne. |
+| `Fly.Enabled` | `true` | Schaltet `/fly` für Admins an oder aus. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
@@ -249,11 +291,13 @@ Die Antworten der Befehle folgen der Sprache des jeweiligen Spielers. Deutsch un
 
 ## <img src="docs/icons/server.svg" width="24" height="24" align="top" alt=""> Testmodus für Admins
 
-Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus.
+Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder andere Spieler braucht. Der Befehl geht auch in der Server-Konsole, und alle TRKS-Mods teilen ihn sich. Beispiele sind mit `[Test]` markiert. Nichts davon wird gespeichert, und echte neue Versionen meldet das Popup danach trotzdem. `/op-trks debug off` oder ein Neustart des Servers schaltet den Testmodus wieder aus. Solange er an ist, verliert der Admin, der ihn eingeschaltet hat, kein Leben, keinen Hunger und keinen Durst.
 
 | Befehl | Was er macht |
 |---|---|
 | `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
+| `/op-trks debug names` | Zeigt alle Namensfarben im Chat. |
+| `/op-trks debug changes` | Die Meldung über Änderungen durch einen Admin, mit erfundenen Werten. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
 | `/op-trks debug chat` | Die Chatmeldung mit erfundenen Versionen. |
 | `/op-trks debug console` | Die Startmeldung noch einmal in der Server-Konsole, dazu erfundene Updates. |
@@ -272,7 +316,7 @@ Jedes Modul hat einen eigenen Ordner in `Modules` und kennt die anderen nicht.
 
 Um den Schalter und um Konflikte mit anderen Mods kümmert sich das Mod-System. Startet ein Modul nicht, laufen die anderen trotzdem.
 
-Soll `/afk` auch die Werte einer anderen Mod einfrieren, trage ihre Mod-ID und die Klasse ihres Entity-Behaviors in `FrozenBehaviors` in `AfkModule.cs` ein.
+Soll `/afk` auch die Werte einer anderen Mod einfrieren, trage ihre Mod-ID und die Klasse ihres Entity-Behaviors in `FrozenBehaviors` in `PlayerProtection.cs` von TRKS Core ein.
 
 ## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Bauen
 
