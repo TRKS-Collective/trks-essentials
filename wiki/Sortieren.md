@@ -11,7 +11,7 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 
 ## Knöpfe für Truhen, Mülleimer und Auffüllen
 
-> **Ab 0.7.0.**
+> **Ab 0.8.0.**
 
 Ist die Mod auch bei dir installiert, sitzen kleine Knöpfe über deinem Inventar und über jeder offenen Truhe, jedem Gefäß und jedem Korb. Die Befehle gehen auch, ohne dass du die Mod hast, nur der Mülleimer nicht.
 

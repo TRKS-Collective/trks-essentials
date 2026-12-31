@@ -14,8 +14,8 @@ Was wo funktioniert:
 | **Back** | `/back` | Nichts weiter nötig |
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
-| **Nehmen, Einlagern, Auffüllen** (ab 0.7.0) | `/takeall`, `/storeall`, `/autofill` | + Knöpfe über Inventar und Truhen |
-| **Mülleimer** (ab 0.7.0) | Nichts | Knopf über dem Inventar, `/trash` |
+| **Nehmen, Einlagern, Auffüllen** (ab 0.8.0) | `/takeall`, `/storeall`, `/autofill` | + Knöpfe über Inventar und Truhen |
+| **Mülleimer** (ab 0.8.0) | Nichts | Knopf über dem Inventar, `/trash` |
 | **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
 | **Ping** (ab 0.7.0) | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |

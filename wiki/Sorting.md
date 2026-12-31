@@ -11,7 +11,7 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 
 ## Buttons for chests, trash can and autofill
 
-> **From 0.7.0 on.**
+> **From 0.8.0 on.**
 
 If the mod is installed on your side too, small buttons sit above your inventory and above every open chest, vessel or basket. The commands work without the mod on your side, except for the trash can.
 

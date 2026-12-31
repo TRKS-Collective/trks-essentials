@@ -6,7 +6,7 @@
 | `/back` | Brings you back to where you last died. | [AFK Back and Homes](AFK-Back-and-Homes) |
 | `/sethome`, `/home`, `/delhome`, `/listhome` | Save places and return to them. | [AFK Back and Homes](AFK-Back-and-Homes) |
 | `/sort` | Sorts the open chest or your bags. | [Sorting](Sorting) |
-| `/takeall`, `/storeall`, `/trash`, `/autofill` | Take or store everything, trash can, refill of your hand. From 0.7.0 on. | [Sorting](Sorting) |
+| `/takeall`, `/storeall`, `/trash`, `/autofill` | Take or store everything, trash can, refill of your hand. From 0.8.0 on. | [Sorting](Sorting) |
 | `/wplist`, `/wpdel`, `/wp-share` | List, delete and share waypoints. | [Waypoints](Waypoints) |
 | `/quit`, `/exit`, `/reconnect` | Leave the server, or leave and join again. | [Leave and Rejoin](Leave-and-Rejoin) |
 | `/namecolor` | Changes the colour of your name in the chat: a name such as `blue`, your own such as `#ff9d1c`, or `reset`. From 0.7.0 on. | |
