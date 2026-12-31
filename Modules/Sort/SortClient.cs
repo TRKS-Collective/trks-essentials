@@ -21,6 +21,9 @@ public class SortClient
         this.api = api;
     }
 
+    /// <summary>False if the module is switched off on the server.</summary>
+    public bool IsAvailable => channel is { Connected: true };
+
     public void Start()
     {
         channel = api.Network.RegisterChannel(SortNetwork.ChannelName).RegisterMessageType<SortRequest>();
@@ -35,15 +38,20 @@ public class SortClient
 
     private bool OnHotkey(KeyCombination keys)
     {
-        if (channel is not { Connected: true } || api.Input.MouseGrabbed) return false;
+        if (!IsAvailable || api.Input.MouseGrabbed) return false;
 
         // In creative mode the middle mouse button copies the stack.
         if (keys.KeyCode == MiddleMouse && api.World.Player.WorldData.CurrentGameMode == EnumGameMode.Creative) return false;
 
         var inventory = api.World.Player.InventoryManager.CurrentHoveredSlot?.Inventory;
-        if (inventory == null || !InventorySorter.CanSort(inventory)) return false;
+        return inventory != null && Sort(inventory);
+    }
 
-        channel.SendPacket(new SortRequest { InventoryId = inventory.InventoryID });
+    /// <summary>False if the server does not sort or the inventory cannot be sorted.</summary>
+    public bool Sort(InventoryBase inventory)
+    {
+        if (!IsAvailable || !InventorySorter.CanSort(inventory)) return false;
+        channel!.SendPacket(new SortRequest { InventoryId = inventory.InventoryID });
         return true;
     }
 }

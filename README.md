@@ -35,6 +35,8 @@ What works where:
 | **Back** | `/back` | Nothing more needed |
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
 | **Sorting** | `/sort` | + middle mouse button |
+| **Take, store, autofill** | `/takeall`, `/storeall`, `/autofill` | + buttons above the inventory and chests |
+| **Trash can** | Nothing | Button above the inventory, `/trash` |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
 | **Ping** | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
@@ -104,6 +106,10 @@ If the mod is only on the client, you can join servers without it as usual. The 
     <td width="50%" valign="top">
       <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping</h3>
       <p>Press <code>V</code> to show everyone nearby what you look at. The mark disappears by itself.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Inventory buttons</h3>
+      <p>Take or store everything with one click, throw items into a trash can, and let your hand refill itself from your bags.</p>
     </td>
   </tr>
 </table>
@@ -176,6 +182,23 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 
 > [!TIP]
 > We recommend [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks) with it. It raises the stack sizes, and sorting uses them automatically. You do not need it.
+
+## <img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Buttons for chests, trash can and autofill
+
+If the mod is installed on your side too, small buttons sit above your inventory and above every open chest, vessel or basket. The commands work without the mod on your side, except for the trash can.
+
+| Button | Command | What it does |
+|---|---|---|
+| Take everything | `/takeall` | Moves everything from the open chest into your bags. |
+| Store everything | `/storeall` | Moves everything from your bags into the open chest. With `Shift` on the button or with `/storeall same` only items that are already in there. |
+| Trash can | `/trash` | Opens a window for items you want to get rid of. |
+| Autofill | `/autofill` | Switches autofill on or off, only for you. |
+| Sort | `/sort` | Sorts the chest or your bags. |
+
+- The hotbar always stays as it is. What finds no space stays where it was.
+- **Trash can:** put items in, also with `Shift` and a click. Closing the window deletes them, until then you can take them back. If a bag with something in it is among them, the game asks first. If you lose the connection, die, or the server stops while the window is open, you get everything back.
+- **Autofill:** when you use up what you hold, for example the last block of a stack, the same item comes from your bags. If you move or drop it yourself, the slot stays empty.
+- In creative mode there are no buttons above the inventory, and autofill does nothing.
 
 ## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Waypoints
 
@@ -284,6 +307,15 @@ Admins can also change them in the game, without touching the file: `/op-trks es
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
+  },
+  "Storage": {
+    "Enabled": true
+  },
+  "Trash": {
+    "Enabled": true
+  },
+  "Autofill": {
+    "Enabled": true
   }
 }
 ```
@@ -315,6 +347,9 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `Ping.Seconds` | `8` | Seconds until a ping disappears. |
 | `Ping.MaxInARow` | `3` | How many pings in a row are allowed before a player has to wait. |
 | `Ping.PauseSeconds` | `10` | Seconds of that wait. `0` switches it off. |
+| `Storage.Enabled` | `true` | Switches `/takeall`, `/storeall` and their buttons on or off. |
+| `Trash.Enabled` | `true` | Switches the trash can on or off. |
+| `Autofill.Enabled` | `true` | Switches autofill on or off for the whole server. Every player can also switch it off alone. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 

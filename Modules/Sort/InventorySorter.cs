@@ -18,9 +18,11 @@ public static class InventorySorter
     /// True for the bags a player wears and for plain storage like chests, vessels and bags on animals or on the ground.
     /// Everything else, such as ovens, barrels or traders, gives each slot a meaning and must stay as it is.
     /// </summary>
-    public static bool CanSort(InventoryBase inventory)
+    public static bool CanSort(InventoryBase inventory) => !inventory.PutLocked && !inventory.TakeLocked && IsStorage(inventory);
+
+    /// <summary>The same, but also true for storage that only allows to take something out.</summary>
+    public static bool IsStorage(InventoryBase inventory)
     {
-        if (inventory.PutLocked || inventory.TakeLocked) return false;
         if (inventory.ClassName == GlobalConstants.backpackInvClassName) return true;
         if (inventory is not InventoryGeneric || !SortableSlots(inventory).Any()) return false;
 
@@ -39,8 +41,8 @@ public static class InventorySorter
         Order(slots);
     }
 
-    // The four slots for the bags themselves are not part of this.
-    private static IEnumerable<ItemSlot> SortableSlots(InventoryBase inventory)
+    /// <summary>The slots that hold any item. The four slots for the bags themselves are not part of this.</summary>
+    public static IEnumerable<ItemSlot> SortableSlots(InventoryBase inventory)
         => inventory.Where(slot => slot is ItemSlotBagContent || slot.GetType() == typeof(ItemSlotSurvival) || slot.GetType() == typeof(ItemSlot));
 
     private static void Merge(IWorldAccessor world, List<ItemSlot> slots)

@@ -48,6 +48,15 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
+  },
+  "Storage": {
+    "Enabled": true
+  },
+  "Trash": {
+    "Enabled": true
+  },
+  "Autofill": {
+    "Enabled": true
   }
 }
 ```
@@ -79,6 +88,9 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `Ping.Seconds` | `8` | Sekunden, bis ein Ping verschwindet. |
 | `Ping.MaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `Ping.PauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
+| `Storage.Enabled` | `true` | Schaltet `/takeall`, `/storeall` und ihre Knöpfe an oder aus. |
+| `Trash.Enabled` | `true` | Schaltet den Mülleimer an oder aus. |
+| `Autofill.Enabled` | `true` | Schaltet das Auffüllen für den ganzen Server an oder aus. Jeder Spieler kann es auch nur für sich ausschalten. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 

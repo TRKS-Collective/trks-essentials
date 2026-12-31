@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+- New: buttons above every open chest: take everything into your bags, or store everything from your bags. With `Shift` only what is already in the chest gets stored. The hotbar stays as it is. Without the mod in your own game, `/takeall`, `/storeall` and `/storeall same` do the same.
+- New: a trash can, with a button above your inventory or `/trash`. Put items in and close the window to delete them, until then you can take them back. It asks before it deletes a bag that is not empty. If you lose the connection, die, or the server stops in the meantime, you get everything back. It needs the mod in your own game.
+- New: autofill. When you use up what you hold, the same item comes from your bags. `/autofill` or the button above your inventory switches it off just for you.
+- New: a button to sort, above your inventory and above chests.
+
 ## 0.7.0
 
 - Changed: TRKS Essentials now needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods. Put its zip into the same `Mods` folder, on the server and, if you have TRKS Essentials there, in your own game too. Without it the game leaves TRKS Essentials out.

@@ -14,6 +14,8 @@ What works where:
 | **Back** | `/back` | Nothing more needed |
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nothing more needed |
 | **Sorting** | `/sort` | + middle mouse button |
+| **Take, store, autofill** (from 0.8.0) | `/takeall`, `/storeall`, `/autofill` | + buttons above the inventory and chests |
+| **Trash can** (from 0.8.0) | Nothing | Button above the inventory, `/trash` |
 | **Waypoints** | `/wplist`, `/wpdel`, `/wp-share` | + "Share ..." on the map, window with search |
 | **Ping** (from 0.7.0) | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |

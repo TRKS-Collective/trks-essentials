@@ -3,6 +3,7 @@ using TrksCore.Internal;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using TrksEssentials.Modules.Afk;
+using TrksEssentials.Modules.Autofill;
 using TrksEssentials.Modules.Back;
 using TrksEssentials.Modules.Fly;
 using TrksEssentials.Modules.Homes;
@@ -10,6 +11,8 @@ using TrksEssentials.Modules.NameColors;
 using TrksEssentials.Modules.Ping;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
+using TrksEssentials.Modules.Storage;
+using TrksEssentials.Modules.Trash;
 using TrksEssentials.Modules.WaypointShare;
 
 namespace TrksEssentials;
@@ -34,6 +37,12 @@ public class EssentialsConfig
     public FlyConfig Fly { get; set; } = new();
 
     public PingConfig Ping { get; set; } = new();
+
+    public StorageConfig Storage { get; set; } = new();
+
+    public TrashConfig Trash { get; set; } = new();
+
+    public AutofillConfig Autofill { get; set; } = new();
 
     /// <summary>The settings of the guilds until 0.6.0. Stay in the file until TRKS Guilds has taken them over, see DropGuilds in TrksEssentialsModSystem.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
