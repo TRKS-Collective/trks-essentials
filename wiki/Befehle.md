@@ -9,6 +9,7 @@
 | `/wplist`, `/wpdel`, `/wp-share` | Wegpunkte anzeigen, löschen und teilen. | [Wegpunkte](Wegpunkte) |
 | `/quit`, `/exit`, `/reconnect` | Den Server verlassen, oder verlassen und neu verbinden. | [Verlassen und neu verbinden](Verlassen-und-neu-verbinden) |
 | `/help essentials` | Zeigt alle Befehle der Mod. | |
+| `/op-trks essentials {Einstellung} {Wert}` | Admins: ändert eine Einstellung, zum Beispiel `MaxHomes 3`. | [Einstellungen](Einstellungen) |
 | `/op-trks reload essentials` | Admins: liest die Einstellungen neu ein. | [Einstellungen](Einstellungen) |
 | `/op-trks debug` | Admins: Testmodus, ab 0.7.0. | [Updates und Testmodus](Updates-und-Testmodus) |
 

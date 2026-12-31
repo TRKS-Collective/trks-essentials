@@ -187,6 +187,8 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 
 The file is `ModConfig/trksessentials.json` in the data folder. `/op-trks reload essentials` reads it again while the server runs, for players with the privilege `controlserver` and in the server console. Only `Enabled` needs a restart, and so does a new version of the mod.
 
+Admins can also change them in the game, without touching the file: `/op-trks essentials MaxHomes 3`. It is saved and counts right away. If a setting needs a restart, the answer says so. `/op-trks essentials` lists all settings with their values, and with only the name you see what a setting allows. The section in front, as in `Homes.MaxHomes`, is only needed if several sections have the same name, as with `Afk.Enabled`.
+
 ```json
 {
   "Afk": {
