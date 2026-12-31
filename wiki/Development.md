@@ -11,7 +11,7 @@ Each module has its own folder in `Modules` and does not know the others.
 
 The mod system takes care of the switch and of conflicts with other mods. If a module fails to start, the others keep running.
 
-To let `/afk` freeze the values of another mod, add its mod id and the class of its entity behavior to `FrozenBehaviors` in `AfkModule.cs`.
+To let `/afk` freeze the values of another mod, add its mod id and the class of its entity behavior to `FrozenBehaviors` in `PlayerProtection.cs` of TRKS Core.
 
 ## Build
 

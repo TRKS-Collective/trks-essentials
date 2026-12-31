@@ -8,7 +8,9 @@ using TrksCore.Internal;
 using TrksEssentials.Modules;
 using TrksEssentials.Modules.Afk;
 using TrksEssentials.Modules.Back;
+using TrksEssentials.Modules.Fly;
 using TrksEssentials.Modules.Homes;
+using TrksEssentials.Modules.NameColors;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
 using TrksEssentials.Modules.WaypointShare;
@@ -112,7 +114,7 @@ public class TrksEssentialsModSystem : ModSystem
 
     private IEssentialsModule[] CreateModules(ICoreServerAPI api, ModCommands commands, EssentialsConfig config)
     {
-        var afk = new AfkModule(api, commands, config.Afk, Mod.Logger);
+        var afk = new AfkModule(api, commands, config.Afk);
         var teleport = new SafeTeleport(api);
 
         return
@@ -122,7 +124,9 @@ public class TrksEssentialsModSystem : ModSystem
             new HomesModule(api, commands, config.Homes, teleport),
             new SortModule(api, commands, config.Sort),
             new WaypointShareModule(api, commands, config.WaypointShare),
-            new SessionModule(api, commands, config.Session)
+            new SessionModule(api, commands, config.Session),
+            new NameColorsModule(api, commands, config.NameColors),
+            new FlyModule(api, commands, config.Fly)
         ];
     }
 
