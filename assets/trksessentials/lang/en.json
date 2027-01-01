@@ -341,5 +341,6 @@
   "syntax-op-stacks": "list|info|factor|set|remove",
   "setting-Stacks.Enabled": "Switches the stack sizes on or off",
   "setting-Stacks.Multiplier": "Factor for everything that is already stackable, 1 for the original sizes",
-  "setting-Stacks.StackSizes": "Your own stack sizes by code, * stands for any text"
+  "setting-Stacks.StackSizes": "Your own stack sizes by code, * stands for any text",
+  "about": "Useful helpers for every day: homes, waypoints, notes, sorting, pings, stack sizes and more."
 }

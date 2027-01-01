@@ -341,5 +341,6 @@
   "syntax-op-stacks": "list|info|factor|set|remove",
   "setting-Stacks.Enabled": "Schaltet die Stapelgrößen ein oder aus",
   "setting-Stacks.Multiplier": "Faktor für alles, was schon stapelbar ist, 1 für die Originalgrößen",
-  "setting-Stacks.StackSizes": "Eigene Stapelgrößen für einzelne Codes, * steht für beliebigen Text"
+  "setting-Stacks.StackSizes": "Eigene Stapelgrößen für einzelne Codes, * steht für beliebigen Text",
+  "about": "Nützliche Helfer für jeden Tag: Homes, Wegpunkte, Notizen, Sortieren, Pings, Stapelgrößen und mehr."
 }
