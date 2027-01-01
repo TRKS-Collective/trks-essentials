@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cairo;
+using TrksCore.Internal.Ui;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -19,8 +20,6 @@ public sealed record StacksRow(string Code, string Name, ItemStack? Icon, int Si
 public class StacksList : GuiElement
 {
     public const int RowHeight = 36;
-
-    private static readonly double[] OwnValueColor = { 1, 0.616, 0.11, 1 };
 
     private readonly Action<StacksRow> onSelected;
     private readonly Dictionary<StacksRow, LoadedTexture> texts = new();
@@ -130,8 +129,8 @@ public class StacksList : GuiElement
         int height = (int)scaled(RowHeight);
         using var image = new ImageSurface(Format.Argb32, width, height);
         using var context = genContext(image);
-        var font = CairoFont.WhiteSmallText();
-        if (row.IsOwnValue) font.Color = OwnValueColor;
+        var font = UiLook.Current.Text;
+        if (row.IsOwnValue) font.Color = UiLook.Current.AccentColor;
         font.SetupContext(context);
 
         string size = row.Size.ToString(GlobalConstants.DefaultCultureInfo);

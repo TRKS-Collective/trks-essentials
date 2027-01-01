@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using TrksCore.Api;
+using TrksCore.Internal.Ui;
 using TrksEssentials.MapTools;
 using Vintagestory.API.Client;
 
@@ -14,10 +15,9 @@ namespace TrksEssentials.Modules.WaypointShare;
 public sealed record ReceiverQuestion(string Title, string Confirm, string Cancel, bool IsInFront, bool WithEveryone, Action<List<ShareReceiver>, string> Done);
 
 /// <summary>Window to pick a waypoint and a receiver. Opens from the map and with /wp-share. With a question it only picks the receivers.</summary>
-public class ShareDialog : FrontDialog
+public class ShareDialog(ICoreClientAPI capi) : FrontDialog(capi)
 {
-    private const double Width = 400;
-    private const double ListHeight = RowList.RowHeight * 10;
+    private const double Width = 420, ListHeight = RowList.RowHeight * 10;
 
     private sealed record Receiver(ShareTarget Target, string Name);
 
@@ -28,9 +28,11 @@ public class ShareDialog : FrontDialog
     private string waypointId = "";
     private string search = "";
 
-    public ShareDialog(ICoreClientAPI capi) : base(capi)
-    {
-    }
+    protected override string WindowId => "trksessentials-sharewindow";
+
+    protected override string Title => question?.Title ?? Text("share-title");
+
+    protected override (double Width, double Height) ContentSize => (Width, ListHeight + (question == null ? 216 : 148));
 
     protected override bool IsInFront => question?.IsInFront == true;
 
@@ -55,8 +57,8 @@ public class ShareDialog : FrontDialog
         waypointId = content.WaypointIds.Contains(content.SelectedId) ? content.SelectedId : "";
         search = "";
         allRows = BuildRows();
-        Compose();
-        TryOpen();
+        if (IsOpened()) Rebuild();
+        else TryOpen();
     }
 
     public void ShowReply(ShareReply reply)
@@ -66,7 +68,7 @@ public class ShareDialog : FrontDialog
 
     private static string Text(string key, params object[] args) => ShareClient.Text(key, args);
 
-    private RowList List => (RowList)SingleComposer.GetElement("list");
+    private RowList List => Page!.Get<RowList>("list")!;
 
     private List<ListRow> BuildRows()
     {
@@ -77,52 +79,34 @@ public class ShareDialog : FrontDialog
         return rows;
     }
 
-    private void Compose()
+    protected override void Build(UiPage page)
     {
-        double y = GuiStyle.TitleBarHeight + 8;
-        ElementBounds Row(double x, double width, double height) => ElementBounds.Fixed(x, y, width, height);
-
-        var background = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
-        background.BothSizing = ElementSizing.FitToChildren;
-        var window = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
-        var normal = CairoFont.WhiteSmallText();
-
-        string[] ids = ["", .. content.WaypointIds];
-        string[] titles = [Text("share-allwaypoints", content.WaypointIds.Count), .. content.WaypointTitles];
-
-        SingleComposer?.Dispose();
-        var composer = capi.Gui.CreateCompo("trksessentials-sharewindow", window)
-            .AddShadedDialogBG(background)
-            .AddDialogTitleBar(question?.Title ?? Text("share-title"), () => TryClose())
-            .BeginChildElements(background);
-
+        double y = 0;
         if (question == null)
         {
-            composer.AddStaticText(Text("share-what"), normal, Row(0, Width, 22));
-            y += 24;
-            composer.AddDropDown(ids, titles, Array.IndexOf(ids, waypointId), (id, _) => OnWaypoint(id), Row(0, Width, 30), "waypoint");
-            y += 42;
+            string[] ids = ["", .. content.WaypointIds];
+            string[] titles = [Text("share-allwaypoints", content.WaypointIds.Count), .. content.WaypointTitles];
+            page.Text(0, 0, Width, Text("share-what"));
+            page.DropDown(0, 24, Width, ids, titles, waypointId, OnWaypoint, "waypoint");
+            y = 68;
         }
-        composer.AddStaticText(Text("share-withwhom"), normal, Row(0, Width, 22));
-        y += 24;
-        composer.AddTextInput(Row(0, Width, 30), OnSearch, CairoFont.WhiteSmallishText(), "search");
-        y += 38;
-        var listBounds = Row(0, Width - 26, ListHeight);
-        composer
-            .AddInset(listBounds.FlatCopy(), 3)
-            .AddInteractiveElement(new RowList(capi, listBounds, OnReceiver) { MultiSelect = true }, "list")
-            .AddVerticalScrollbar(offset => List.ScrollOffset = offset, Row(Width - 20, 20, ListHeight), "scrollbar");
-        y += ListHeight + 10;
-        composer.AddDynamicText("", normal, Row(0, Width, 42), "status");
+        page.Text(0, y, Width, Text("share-withwhom"));
+        page.Input(0, y + 24, Width, search, onTyped: OnSearch, key: "search", placeholder: Text("share-search"));
+        y += 62;
+        double listWidth = Width - UiScrollbar.Width - 6;
+        page.Inset(0, y, listWidth, ListHeight);
+        var list = page.Add(new RowList(capi, page.At(0, y, listWidth, ListHeight), OnReceiver) { MultiSelect = true }, "list", isInteractive: true);
+        page.Scrollbar(Width - UiScrollbar.Width, y, ListHeight, offset => list.ScrollOffset = offset, "listbar");
+        y += ListHeight + 8;
+        page.ChangingText(0, y, Width, 42, "", key: "status");
         y += 46;
-        composer
-            .AddSmallButton(question?.Cancel ?? Text("share-close"), OnClose, Row(0, 130, 30))
-            .AddSmallButton(question?.Confirm ?? Text("share-send"), OnSend, Row(Width - 130, 130, 30), key: "send");
+        page.Button(0, y, 140, question?.Cancel ?? Text("share-close"), OnClose);
+        page.Button(Width - 140, y, 140, question?.Confirm ?? Text("share-send"), OnSend, UiButtonKind.Primary, "send").Enabled = false;
+    }
 
-        SingleComposer = composer.EndChildElements().Compose(focusFirstElement: false);
-        SingleComposer.FocusElement(SingleComposer.GetTextInput("search").TabIndex);
-        SingleComposer.GetTextInput("search").SetPlaceHolderText(Text("share-search"));
-        SingleComposer.GetButton("send").Enabled = false;
+    protected override void OnBuilt(UiPage page)
+    {
+        Focus("search");
         FilterRows();
         if (allRows.Count == 0) ShowStatus(Text("share-nobody"), true);
     }
@@ -130,14 +114,14 @@ public class ShareDialog : FrontDialog
     private void FilterRows()
     {
         List.SetRows(allRows.Where(row => row.Label.Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase)).ToList());
-        SingleComposer.GetScrollbar("scrollbar").SetHeights((float)List.Bounds.InnerHeight, Math.Max(1, List.TotalHeight));
+        Page!.Get<UiScrollbar>("listbar")!.SetHeights((float)List.Bounds.InnerHeight, Math.Max(1, List.TotalHeight));
     }
 
     private void OnSearch(string text)
     {
         if (text == search) return;
         search = text;
-        SingleComposer.GetScrollbar("scrollbar").CurrentYPosition = 0;
+        Page!.Get<UiScrollbar>("listbar")!.CurrentYPosition = 0;
         List.ScrollOffset = 0;
         FilterRows();
     }
@@ -151,32 +135,27 @@ public class ShareDialog : FrontDialog
     private void OnReceiver()
     {
         int count = List.AllSelected.Count;
-        SingleComposer.GetButton("send").Enabled = count > 0;
+        Page!.Get<UiButton>("send")!.Enabled = count > 0;
         ShowStatus(count == 0 ? "" : count <= 3 ? Text("share-selected", string.Join(", ", List.AllSelected.Select(row => row.Label))) : Text("share-selected-count", count), false);
     }
 
-    private bool OnClose()
+    private void OnClose()
     {
         question?.Done([], "");
-        return TryClose();
+        TryClose();
     }
 
-    private bool OnSend()
+    private void OnSend()
     {
         var receivers = List.AllSelected.Select(row => (Receiver)row.Value).Select(receiver => new ShareReceiver { Target = receiver.Target, Name = receiver.Name }).ToList();
         if (question != null)
         {
             question.Done(receivers, receivers.Count == 1 ? List.AllSelected[0].Label : Text("share-new-count", receivers.Count));
-            return TryClose();
+            TryClose();
+            return;
         }
         send!(new ShareRequest { WaypointId = waypointId, Receivers = receivers });
-        return true;
     }
 
-    private void ShowStatus(string text, bool isError)
-    {
-        var status = SingleComposer.GetDynamicText("status");
-        status.Font.Color = isError ? GuiStyle.ErrorTextColor : GuiStyle.SuccessTextColor;
-        status.SetNewText(text, forceRedraw: true);
-    }
+    private void ShowStatus(string text, bool isError) => ShowMessage(text, isError, "status");
 }

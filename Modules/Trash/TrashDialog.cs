@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using TrksCore.Internal.Ui;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -7,10 +8,12 @@ using Vintagestory.API.Config;
 namespace TrksEssentials.Modules.Trash;
 
 /// <summary>The window of the trash can. Closing it throws away what is in it. If there are bags with contents, it asks first.</summary>
-public class TrashDialog : GuiDialog
+public class TrashDialog : UiWindow
 {
     // The game places chests and similar windows side by side with this name.
     private const string PlaceGroup = "smallblockgui";
+
+    private const double Gap = 10, ButtonHeight = 32;
 
     private readonly InventoryGeneric can;
     private readonly Action<bool> empty;
@@ -23,10 +26,24 @@ public class TrashDialog : GuiDialog
         this.empty = empty;
         can = TrashCan.Create(capi, capi.World.Player);
         place = GetFreePos(PlaceGroup);
-        Compose();
     }
 
-    public override string? ToggleKeyCombinationCode => null;
+    protected override string WindowId => "trksessentials-trash";
+
+    protected override string Title => Text("trash-title");
+
+    protected override (double Width, double Height) ContentSize
+        => (SlotsWidth, SlotsHeight + Gap + TextHeight + (isAsking ? 2 * (ButtonHeight + Gap) : 0));
+
+    private static double SlotsWidth => TrashCan.Columns * SlotSize;
+
+    private static double SlotsHeight => TrashCan.Slots / TrashCan.Columns * SlotSize;
+
+    private static double SlotSize => GuiElementPassiveItemSlot.unscaledSlotSize + GuiElementItemSlotGridBase.unscaledSlotPadding;
+
+    private string Explanation => Text(isAsking ? "trash-question" : "trash-hint");
+
+    private double TextHeight => capi.Gui.Text.GetMultilineTextHeight(UiLook.Current.Text, Explanation, GuiElement.scaled(SlotsWidth)) / RuntimeEnv.GUIScale;
 
     public override double DrawOrder => 0.2;
 
@@ -39,7 +56,7 @@ public class TrashDialog : GuiDialog
         if (!isAnswered && !isAsking && can.Any(TrashCan.IsFullBag))
         {
             isAsking = true;
-            Compose();
+            Rebuild();
             return false;
         }
         if (!isAnswered) empty(false);
@@ -64,52 +81,38 @@ public class TrashDialog : GuiDialog
     public override void OnGuiClosed()
     {
         base.OnGuiClosed();
-        SingleComposer.GetSlotGrid("slots").OnGuiClosed(capi);
+        Page!.Get<GuiElementItemSlotGrid>("slots")!.OnGuiClosed(capi);
         capi.World.Player.InventoryManager.CloseInventory(can);
         FreePos(PlaceGroup, place);
     }
 
     private static string Text(string key) => Lang.Get($"{TrksEssentialsModSystem.LangDomain}:{key}");
 
-    private bool Answer(bool fullBagsToo)
+    private void Answer(bool fullBagsToo)
     {
         empty(fullBagsToo);
         isAnswered = true;
         TryClose();
-        return true;
     }
 
-    private void Compose()
+    /// <summary>Beside chests and similar windows that are open.</summary>
+    protected override ElementBounds PlaceOf(double width, double height)
     {
-        const double padding = 20, titleBar = 30, gap = 10, buttonHeight = 30;
-        var slots = ElementStdBounds.SlotGrid(EnumDialogArea.None, padding, padding + titleBar - 10, TrashCan.Columns, TrashCan.Slots / TrashCan.Columns);
-        double width = slots.fixedWidth, y = slots.fixedY + slots.fixedHeight + gap;
-
-        var font = CairoFont.WhiteDetailText();
-        string text = Text(isAsking ? "trash-question" : "trash-hint");
-        var textBounds = ElementBounds.Fixed(padding, y, width, 0);
-        textBounds.fixedHeight = capi.Gui.Text.GetMultilineTextHeight(font, text, GuiElement.scaled(width)) / RuntimeEnv.GUIScale + 4;
-        y += textBounds.fixedHeight;
-        if (isAsking) y += gap + 2 * (buttonHeight + gap) - gap;
-
         bool isRight = IsRight(place);
-        var window = ElementBounds.Fixed(isRight ? EnumDialogArea.RightMiddle : EnumDialogArea.LeftMiddle, 0, 0, width + 2 * padding, y + padding)
+        var window = ElementBounds.Fixed(isRight ? EnumDialogArea.RightMiddle : EnumDialogArea.LeftMiddle, 0, 0, width, height)
             .WithFixedAlignmentOffset(isRight ? -GuiStyle.DialogToScreenPadding : GuiStyle.DialogToScreenPadding, 0);
-        window.fixedOffsetX += (window.fixedWidth + 10) * XOffsetMul(place);
-        window.fixedOffsetY += (window.fixedHeight + 10) * YOffsetMul(place);
+        window.fixedOffsetX += (width + 10) * XOffsetMul(place);
+        window.fixedOffsetY += (height + 10) * YOffsetMul(place);
+        return window;
+    }
 
-        var composer = capi.Gui.CreateCompo("trksessentials-trash", window)
-            .AddShadedDialogBG(ElementBounds.Fill)
-            .AddDialogTitleBar(Text("trash-title"), () => TryClose())
-            .AddItemSlotGrid(can, packet => capi.Network.SendPacketClient(packet), TrashCan.Columns, slots, "slots")
-            .AddStaticText(text, font, textBounds);
-        if (isAsking)
-        {
-            double buttons = textBounds.fixedY + textBounds.fixedHeight + gap;
-            composer
-                .AddSmallButton(Text("trash-delete"), () => Answer(true), ElementBounds.Fixed(padding, buttons, width, buttonHeight), EnumButtonStyle.Small)
-                .AddSmallButton(Text("trash-keep"), () => Answer(false), ElementBounds.Fixed(padding, buttons + buttonHeight + gap, width, buttonHeight), EnumButtonStyle.Small);
-        }
-        SingleComposer = composer.Compose(focusFirstElement: false);
+    protected override void Build(UiPage page)
+    {
+        page.Slots(0, 0, can, TrashCan.Columns, TrashCan.Slots / TrashCan.Columns, packet => capi.Network.SendPacketClient(packet), "slots");
+        double y = SlotsHeight + Gap;
+        y += page.Text(0, y, page.Width, Explanation) + Gap;
+        if (!isAsking) return;
+        page.Button(0, y, page.Width, Text("trash-delete"), () => Answer(true));
+        page.Button(0, y + ButtonHeight + Gap, page.Width, Text("trash-keep"), () => Answer(false), UiButtonKind.Primary);
     }
 }

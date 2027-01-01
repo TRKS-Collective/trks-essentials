@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using TrksCore.Internal.Ui;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -9,10 +10,9 @@ using Vintagestory.API.Config;
 namespace TrksEssentials.Modules.Stacks;
 
 /// <summary>Window to search and change stack sizes. Players without the permission can only look.</summary>
-public class StacksDialog : GuiDialog
+public class StacksDialog : UiWindow
 {
-    private const double Width = 500;
-    private const double ListHeight = 324;
+    private const double Width = 520, ListHeight = StacksList.RowHeight * 8;
 
     private readonly StackSizeRules feature;
     private readonly Action<ChangeRequest> sendChange;
@@ -23,6 +23,7 @@ public class StacksDialog : GuiDialog
     private string search = "";
     private string code = "";
     private string size = "";
+    private (string Text, bool IsError) status = ("", false);
 
     public override string ToggleKeyCombinationCode { get; }
 
@@ -33,6 +34,12 @@ public class StacksDialog : GuiDialog
         ToggleKeyCombinationCode = hotkeyCode;
     }
 
+    protected override string WindowId => "trksessentials-stacks";
+
+    protected override string Title => Text("title");
+
+    protected override (double Width, double Height) ContentSize => (Width, CanEdit ? ListHeight + 278 : ListHeight + 104);
+
     /// <summary>Takes over new settings from the server, also while the window is open.</summary>
     public void ShowSettings(StacksConfig newConfig, string newReadOnlyReason)
     {
@@ -41,97 +48,76 @@ public class StacksDialog : GuiDialog
         readOnlyReason = newReadOnlyReason;
         if (!IsOpened()) return;
 
-        if (layoutChanged) Compose();
-        else if (CanEdit) SingleComposer.GetTextInput("multiplier").SetValue(FormatMultiplier());
         BuildRows();
+        if (layoutChanged)
+        {
+            Rebuild();
+            return;
+        }
+        Page!.Get<UiTextInput>("multiplier")?.SetValue(FormatMultiplier());
         FilterRows();
         ShowCodeInfo();
     }
 
     public void ShowReply(ChangeReply reply)
     {
-        if (!IsOpened() || !CanEdit) return;
-        ShowStatus(Text(reply.TextKey, reply.AffectedCount), !reply.Success);
+        if (IsOpened()) ShowStatus(Text(reply.TextKey, reply.AffectedCount), !reply.Success);
     }
 
     public override void OnGuiOpened()
     {
-        Compose();
+        status = ("", false);
         BuildRows();
-        FilterRows();
-        ShowCodeInfo();
+        base.OnGuiOpened();
     }
 
     private static string Text(string key, params object[] args) => StacksText.Local(key, args);
 
-    private void Compose()
+    protected override void Build(UiPage page)
     {
-        double y = GuiStyle.TitleBarHeight + 8;
-        ElementBounds Row(double x, double width, double height, double offset = 0) => ElementBounds.Fixed(x, y + offset, width, height);
-
-        var background = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
-        background.BothSizing = ElementSizing.FitToChildren;
-        var window = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
-        var small = CairoFont.WhiteDetailText();
-        var normal = CairoFont.WhiteSmallText();
-        var input = CairoFont.WhiteSmallishText();
-
-        SingleComposer?.Dispose();
-        var composer = capi.Gui.CreateCompo("trksessentials-stacks", window)
-            .AddShadedDialogBG(background)
-            .AddDialogTitleBar(Text("title"), () => TryClose())
-            .BeginChildElements(background);
-
+        double y = 0;
         if (CanEdit)
         {
-            composer
-                .AddStaticText(Text("multiplier"), normal, Row(0, 250, 25, 6))
-                .AddTextInput(Row(255, 95, 30), _ => { }, input, "multiplier")
-                .AddSmallButton(Text("apply"), OnApplyMultiplier, Row(365, 135, 30));
-            y += 42;
+            page.Text(0, 6, 250, Text("multiplier"));
+            page.Input(Width - 255, 0, 105, FormatMultiplier(), key: "multiplier");
+            page.Button(Width - 140, -1, 140, Text("apply"), OnApplyMultiplier);
+            y = 42;
         }
 
-        composer.AddTextInput(Row(0, Width, 30), OnSearch, input, "search");
-        y += 38;
+        page.Input(0, y, Width, search, onTyped: OnSearch, key: "search", placeholder: Text("search"));
+        y += 40;
+        double listWidth = Width - UiScrollbar.Width - 6;
+        page.Inset(0, y, listWidth, ListHeight);
+        page.Add(new StacksList(capi, page.At(0, y, listWidth, ListHeight), OnRowSelected) { SelectedCode = code }, "list", isInteractive: true);
+        page.Scrollbar(Width - UiScrollbar.Width, y, ListHeight, offset => List.ScrollOffset = offset, "listbar");
+        y += ListHeight + 12;
 
-        var listBounds = Row(0, Width - 26, ListHeight);
-        composer
-            .AddInset(listBounds.FlatCopy(), 3)
-            .AddInteractiveElement(new StacksList(capi, listBounds, OnRowSelected) { SelectedCode = code }, "list")
-            .AddVerticalScrollbar(offset => List.ScrollOffset = offset, Row(Width - 20, 20, ListHeight), "scrollbar");
-        y += ListHeight + 10;
-
-        if (CanEdit)
+        if (!CanEdit)
         {
-            composer
-                .AddStaticText(Text("code"), small, Row(0, 380, 18))
-                .AddStaticText(Text("size"), small, Row(395, 105, 18))
-                .AddTextInput(Row(0, 380, 30, 20), OnCodeChanged, input, "code")
-                .AddNumberInput(Row(395, 105, 30, 20), text => size = text, input, "size")
-                .AddDynamicText("", small, Row(0, Width, 36, 58), "info")
-                .AddSmallButton(Text("remove"), OnRemove, Row(0, 240, 30, 98))
-                .AddSmallButton(Text("save"), OnSave, Row(260, 240, 30, 98))
-                .AddDynamicText("", normal, Row(0, Width, 40, 138), "status");
+            page.Text(0, y, Width, Text(readOnlyReason));
+            return;
         }
-        else
-        {
-            composer.AddStaticText(Text(readOnlyReason), small, Row(0, Width, 54));
-        }
+        page.Muted(0, y, 390, Text("code"));
+        page.Muted(Width - 115, y, 115, Text("size"));
+        page.Input(0, y + 21, 390, code, onTyped: OnCodeChanged, key: "code");
+        page.Input(Width - 115, y + 21, 115, size, onTyped: text => size = text.Trim(), key: "size");
+        page.ChangingText(0, y + 58, Width, 38, "", UiLook.Current.Muted, "info");
+        page.Button(0, y + 100, 250, Text("remove"), OnRemove);
+        page.Button(Width - 250, y + 100, 250, Text("save"), OnSave, UiButtonKind.Primary);
+        page.ChangingText(0, y + 140, Width, 42, "", key: "status");
+    }
 
-        SingleComposer = composer.EndChildElements().Compose(focusFirstElement: false);
-        SingleComposer.FocusElement(SingleComposer.GetTextInput("search").TabIndex);
-        SingleComposer.GetTextInput("search").SetPlaceHolderText(Text("search"));
-        SingleComposer.GetTextInput("search").SetValue(search);
-        if (!CanEdit) return;
-
-        SingleComposer.GetTextInput("multiplier").SetValue(FormatMultiplier());
-        SingleComposer.GetNumberInput("size").IntMode = true;
-        SetEditFields(code, size);
+    protected override void OnBuilt(UiPage page)
+    {
+        Focus("search");
+        FilterRows();
+        ShowCodeInfo();
+        ShowStatus(status.Text, status.IsError);
     }
 
     private bool CanEdit => readOnlyReason == "";
 
-    private StacksList List => (StacksList)SingleComposer.GetElement("list");
+    private StacksList List => Page!.Get<StacksList>("list")!;
 
     /// <summary>Own values first, because groups appear nowhere else, then all items by name.</summary>
     private void BuildRows()
@@ -192,28 +178,23 @@ public class StacksDialog : GuiDialog
     {
         var words = search.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         List.SetRows(allRows.Where(row => words.All(row.SearchText.Contains)).ToList());
-        SingleComposer.GetScrollbar("scrollbar").SetHeights((float)List.Bounds.InnerHeight, Math.Max(1, List.TotalHeight));
+        Page!.Get<UiScrollbar>("listbar")!.SetHeights((float)List.Bounds.InnerHeight, Math.Max(1, List.TotalHeight));
     }
 
     private void OnSearch(string text)
     {
         if (text == search) return;
         search = text;
-        SingleComposer.GetScrollbar("scrollbar").CurrentYPosition = 0;
+        Page!.Get<UiScrollbar>("listbar")!.CurrentYPosition = 0;
         FilterRows();
     }
 
     private void OnRowSelected(StacksRow row)
     {
         if (!CanEdit) return;
-        SetEditFields(row.Code, row.Size.ToString(GlobalConstants.DefaultCultureInfo));
+        Page!.Get<UiTextInput>("size")!.SetValue(row.Size.ToString(GlobalConstants.DefaultCultureInfo));
+        Page.Get<UiTextInput>("code")!.SetValue(row.Code);
         ShowStatus("", false);
-    }
-
-    private void SetEditFields(string newCode, string newSize)
-    {
-        SingleComposer.GetNumberInput("size").SetValue(newSize);
-        SingleComposer.GetTextInput("code").SetValue(newCode);
     }
 
     private void OnCodeChanged(string text)
@@ -226,7 +207,7 @@ public class StacksDialog : GuiDialog
     /// <summary>Tells before saving what the entered code would change.</summary>
     private void ShowCodeInfo()
     {
-        if (!CanEdit || SingleComposer.GetDynamicText("info") is not { } info) return;
+        if (Page?.Get<GuiElementDynamicText>("info") is not { } info) return;
         if (code.Length == 0)
         {
             info.SetNewText(Text("info-empty"));
@@ -244,35 +225,31 @@ public class StacksDialog : GuiDialog
 
     private void ShowStatus(string text, bool isError)
     {
-        var status = SingleComposer.GetDynamicText("status");
-        status.Font.Color = isError ? GuiStyle.ErrorTextColor : GuiStyle.SuccessTextColor;
-        status.SetNewText(text, forceRedraw: true);
+        status = (text, isError);
+        ShowMessage(text, isError, "status");
     }
 
-    private bool OnApplyMultiplier()
+    private void OnApplyMultiplier()
     {
-        string text = SingleComposer.GetTextInput("multiplier").GetText().Trim().Replace(',', '.');
+        string text = Page!.Get<UiTextInput>("multiplier")!.GetText().Trim().Replace(',', '.');
         if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out double multiplier) && StackSizeRules.IsValidMultiplier(multiplier))
         {
             sendChange(new ChangeRequest { Change = StackSizeChange.SetMultiplier, Multiplier = multiplier });
         }
         else ShowStatus(Text("error-multiplier"), true);
-        return true;
     }
 
-    private bool OnSave()
+    private void OnSave()
     {
         if (code.Length == 0) ShowStatus(Text("error-code"), true);
         else if (!int.TryParse(size, out int newSize) || !StackSizeRules.IsValidSize(newSize)) ShowStatus(Text("error-size"), true);
         else sendChange(new ChangeRequest { Change = StackSizeChange.SetSize, Code = code, Size = newSize });
-        return true;
     }
 
-    private bool OnRemove()
+    private void OnRemove()
     {
         if (code.Length == 0) ShowStatus(Text("error-code"), true);
         else sendChange(new ChangeRequest { Change = StackSizeChange.RemoveSize, Code = code });
-        return true;
     }
 
     private string FormatMultiplier() => config.Multiplier.ToString(CultureInfo.InvariantCulture);

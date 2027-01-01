@@ -1,3 +1,4 @@
+using TrksCore.Internal.Ui;
 using Vintagestory.API.Client;
 
 namespace TrksEssentials.MapTools;
@@ -6,23 +7,15 @@ namespace TrksEssentials.MapTools;
 /// A window that can lie in front of the game's waypoint windows. Those take every input as long as they are open, so a window in
 /// front of them has to do the same, or nobody could click it.
 /// </summary>
-public abstract class FrontDialog : GuiDialog
+public abstract class FrontDialog(ICoreClientAPI capi) : UiWindow(capi)
 {
-    protected FrontDialog(ICoreClientAPI capi) : base(capi)
-    {
-    }
-
     /// <summary>True if there is a waypoint window behind this one.</summary>
     protected abstract bool IsInFront { get; }
 
     private bool TakesEverything => IsOpened() && IsInFront;
 
-    public override string ToggleKeyCombinationCode => null!; // No hotkey.
-
     // In front of the map.
     public override double DrawOrder => 0.2;
-
-    public override bool PrefersUngrabbedMouse => true;
 
     public override bool CaptureAllInputs() => TakesEverything;
 

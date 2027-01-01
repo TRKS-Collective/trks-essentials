@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using TrksCore.Internal.Window;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -46,6 +47,8 @@ public class StacksClient : IDisposable
         {
             if (channel.Connected) channel.SendPacket(new OpenRequest());
         };
+
+        TrksWindow.AddButton(api, TrksEssentialsModSystem.LangDomain, () => StacksText.Local("title"), () => StacksText.Local("about"), () => ToggleDialog(), () => dialog != null);
 
         KeepChosenKey();
         api.Input.RegisterHotKey(HotkeyCode, StacksText.Local("hotkey"), GlKeys.L, HotkeyType.GUIOrOtherControls, ctrlPressed: true, shiftPressed: true);

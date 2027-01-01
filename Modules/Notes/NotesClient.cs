@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TrksCore.Internal.Window;
 using TrksEssentials.Modules.WaypointShare;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -39,6 +40,8 @@ public sealed class NotesClient : IDisposable
         channel.SetMessageHandler<NoteReceivers>(AskReceivers);
         channel.SetMessageHandler<NoteReply>(OnReply);
         channel.SetMessageHandler<NoteReceived>(OnReceived);
+
+        TrksWindow.AddButton(api, TrksEssentialsModSystem.LangDomain, () => Text("notes-title"), () => Text("notes-about"), () => Show());
 
         // With a dot it also works on servers without the mod.
         if (api.ChatCommands.Get("notes") == null)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cairo;
+using TrksCore.Internal.Ui;
 using Vintagestory.API.Client;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
@@ -11,7 +12,8 @@ namespace TrksEssentials.MapTools;
 /// <summary>Window to mix a colour with three sliders or to type its code. Own colours can be used again and removed.</summary>
 public class ColorDialog : FrontDialog
 {
-    private const double Width = 300;
+    private const double Width = 340, Swatch = 24, SwatchSpace = 30;
+    private const int SwatchesPerLine = 11;
 
     private readonly IReadOnlyList<string> own;
     private readonly Action<string> use, remove;
@@ -20,7 +22,7 @@ public class ColorDialog : FrontDialog
     private string code = "";
     private HsvColor color;
 
-    // Changing a slider writes the code and the other way round. This keeps them from answering each other without end.
+    // Writing the code into the field is not typing.
     private bool isUpdating;
 
     /// <param name="own">The saved colours. The window shows them again after a change.</param>
@@ -31,84 +33,72 @@ public class ColorDialog : FrontDialog
         this.use = use;
         this.remove = remove;
         if (!TakeCode(start)) TakeCode("#FF9D1C");
-        Compose();
     }
 
     public override bool UnregisterOnClose => true;
 
+    protected override string WindowId => "trksessentials-color";
+
+    protected override string Title => Text("color-title");
+
+    protected override (double Width, double Height) ContentSize => (Width, 254 + OwnHeight);
+
     protected override bool IsInFront => true;
+
+    private double OwnHeight => own.Count == 0 ? 0 : 30 + Math.Ceiling(own.Count / (double)SwatchesPerLine) * SwatchSpace;
 
     private static string Text(string key) => Lang.Get($"{TrksEssentialsModSystem.LangDomain}:{key}");
 
-    private void Compose()
+    protected override void Build(UiPage page)
     {
-        double y = GuiStyle.TitleBarHeight + 8;
-        ElementBounds Row(double x, double width, double height) => ElementBounds.Fixed(x, y, width, height);
+        page.Add(new ColorSwatch(capi, page.At(0, 0, 60, 52), code, null), "preview", isInteractive: true);
+        page.Text(76, 0, Width - 76, Text("color-code"));
+        page.Input(76, 22, 130, code, onTyped: OnCode, key: "code").SetMaxLength(7);
 
-        var background = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
-        background.BothSizing = ElementSizing.FitToChildren;
-        var normal = CairoFont.WhiteSmallText();
-
-        SingleComposer?.Dispose();
-        var composer = capi.Gui.CreateCompo("trksessentials-color", ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle))
-            .AddShadedDialogBG(background)
-            .AddDialogTitleBar(Text("color-title"), () => TryClose())
-            .BeginChildElements(background);
-
-        composer
-            .AddDynamicCustomDraw(Row(0, 60, 56), DrawPreview, "preview")
-            .AddStaticText(Text("color-code"), normal, Row(75, Width - 75, 22));
-        y += 24;
-        composer.AddTextInput(Row(75, 130, 30), OnCode, CairoFont.WhiteSmallishText(), "code");
-        y += 44;
-
-        composer.AddStaticText(Text("color-hue"), normal, Row(0, Width, 20));
-        y += 22;
-        composer.AddStaticCustomDraw(Row(0, Width, 8), DrawRainbow);
-        y += 11;
-        composer.AddSlider(value => OnSlider(color with { Hue = value }), Row(0, Width, 20), "hue");
-        y += 30;
-        composer.AddStaticText(Text("color-saturation"), normal, Row(0, Width, 20));
-        y += 22;
-        composer.AddSlider(value => OnSlider(color with { Saturation = value }), Row(0, Width, 20), "saturation");
-        y += 30;
-        composer.AddStaticText(Text("color-brightness"), normal, Row(0, Width, 20));
-        y += 22;
-        composer.AddSlider(value => OnSlider(color with { Brightness = value }), Row(0, Width, 20), "brightness");
-        y += 36;
+        double y = 66;
+        page.Text(0, y, Width, Text("color-hue"));
+        page.Add(new UiDrawing(capi, page.At(0, y + 21, Width - 52, 5), DrawRainbow));
+        page.Slider(0, y + 27, Width, color.Hue, 0, 360, "°", value => OnSlider(color with { Hue = value }), "hue");
+        y += 54;
+        page.Text(0, y, Width, Text("color-saturation"));
+        page.Slider(0, y + 21, Width, color.Saturation, 0, 100, " %", value => OnSlider(color with { Saturation = value }), "saturation");
+        y += 48;
+        page.Text(0, y, Width, Text("color-brightness"));
+        page.Slider(0, y + 21, Width, color.Brightness, 0, 100, " %", value => OnSlider(color with { Brightness = value }), "brightness");
+        y += 54;
 
         if (own.Count > 0)
         {
-            composer.AddStaticText(Text("color-own"), normal, Row(0, Width, 20));
-            y += 24;
-            // The game puts 11 of them into a line of this width.
-            composer.AddColorListPicker(own.Select(ColorUtil.Hex2Int).ToArray(), OnOwn, Row(0, 22, 22), 270, "own");
-            y += Math.Ceiling(own.Count / 10.0) * 27 + 10;
+            page.Text(0, y, Width, Text("color-own"));
+            for (int i = 0; i < own.Count; i++)
+            {
+                string saved = own[i];
+                page.Add(new ColorSwatch(capi, page.At(i % SwatchesPerLine * SwatchSpace, y + 24 + i / SwatchesPerLine * SwatchSpace, Swatch, Swatch), saved, () => OnOwn(saved)), isInteractive: true);
+            }
+            y += OwnHeight;
         }
 
-        composer
-            .AddSmallButton(Text("color-cancel"), TryClose, Row(0, 90, 30))
-            .AddSmallButton(Text("color-remove"), OnRemove, Row(98, 100, 30), key: "remove")
-            .AddSmallButton(Text("color-use"), OnUse, Row(Width - 94, 94, 30), key: "use");
-
-        SingleComposer = composer.EndChildElements().Compose(focusFirstElement: false);
-        SingleComposer.GetTextInput("code").SetMaxLength(7);
-        ShowColor(writeCode: true);
+        page.Button(0, y, 105, Text("color-cancel"), () => TryClose());
+        page.Button(115, y, 105, Text("color-remove"), OnRemove, key: "remove");
+        page.Button(Width - 110, y, 110, Text("color-use"), OnUse, UiButtonKind.Primary, "use");
     }
+
+    protected override void OnBuilt(UiPage page) => ShowColor(writeCode: false);
 
     /// <summary>Brings every part of the window in line with the colour.</summary>
     private void ShowColor(bool writeCode)
     {
-        isUpdating = true;
-        SingleComposer.GetSlider("hue").SetValues(color.Hue, 0, 360, 1, "°");
-        SingleComposer.GetSlider("saturation").SetValues(color.Saturation, 0, 100, 1, "%");
-        SingleComposer.GetSlider("brightness").SetValues(color.Brightness, 0, 100, 1, "%");
-        if (writeCode) SingleComposer.GetTextInput("code").SetValue(code);
-        isUpdating = false;
+        Page!.Get<UiSlider>("hue")!.Value = color.Hue;
+        Page.Get<UiSlider>("saturation")!.Value = color.Saturation;
+        Page.Get<UiSlider>("brightness")!.Value = color.Brightness;
+        Page.Get<ColorSwatch>("preview")!.Code = code;
+        Page.Get<UiButton>("use")!.Enabled = true;
+        Page.Get<UiButton>("remove")!.Enabled = own.Contains(code);
+        if (!writeCode) return;
 
-        SingleComposer.GetCustomDraw("preview").Redraw();
-        SingleComposer.GetButton("use").Enabled = true;
-        SingleComposer.GetButton("remove").Enabled = own.Contains(code);
+        isUpdating = true;
+        Page.Get<UiTextInput>("code")!.SetValue(code);
+        isUpdating = false;
     }
 
     /// <summary>False if this is not a colour.</summary>
@@ -120,59 +110,69 @@ public class ColorDialog : FrontDialog
         return true;
     }
 
-    private bool OnSlider(HsvColor changed)
+    private void OnSlider(HsvColor changed)
     {
-        if (isUpdating) return true;
         color = changed;
         code = color.ToHex();
         ShowColor(writeCode: true);
-        return true;
     }
 
     private void OnCode(string text)
     {
         if (isUpdating) return;
         if (TakeCode(text)) ShowColor(writeCode: false);
-        else SingleComposer.GetButton("use").Enabled = false;
+        else Page!.Get<UiButton>("use")!.Enabled = false;
     }
 
-    private void OnOwn(int index)
+    private void OnOwn(string saved)
     {
-        if (index >= 0 && index < own.Count && TakeCode(own[index])) ShowColor(writeCode: true);
+        if (TakeCode(saved)) ShowColor(writeCode: true);
     }
 
-    private bool OnRemove()
+    private void OnRemove()
     {
         remove(code);
-        Compose();
-        return true;
+        Rebuild();
     }
 
-    private bool OnUse()
+    private void OnUse()
     {
         TryClose();
         use(code);
-        return true;
     }
 
-    private void DrawPreview(Context context, ImageSurface surface, ElementBounds bounds)
+    private static void DrawRainbow(Context context, double x, double y, double width, double height)
     {
-        int rgb = ColorUtil.Hex2Int(code);
-        GuiElement.RoundRectangle(context, 0, 0, bounds.InnerWidth, bounds.InnerHeight, 3);
-        context.SetSourceRGB((rgb >> 16 & 255) / 255.0, (rgb >> 8 & 255) / 255.0, (rgb & 255) / 255.0);
-        context.Fill();
-    }
-
-    private static void DrawRainbow(Context context, ImageSurface surface, ElementBounds bounds)
-    {
-        using var rainbow = new LinearGradient(bounds.drawX, 0, bounds.drawX + bounds.InnerWidth, 0);
+        using var rainbow = new LinearGradient(x, 0, x + width, 0);
         for (int hue = 0; hue <= 360; hue += 60)
         {
             var (red, green, blue) = new HsvColor(hue, 100, 100).ToRgb();
             rainbow.AddColorStop(hue / 360.0, new Color(red, green, blue));
         }
         context.SetSource(rainbow);
-        context.Rectangle(bounds.drawX, bounds.drawY, bounds.InnerWidth, bounds.InnerHeight);
+        context.Rectangle(x, y, width, height);
         context.Fill();
+    }
+
+    /// <summary>A field in one colour.</summary>
+    private sealed class ColorSwatch(ICoreClientAPI capi, ElementBounds bounds, string code, Action? onChosen) : UiControl(capi, bounds)
+    {
+        public string Code { get; set; } = code;
+
+        public override bool Focusable => onChosen != null;
+
+        protected override object State => (Code, IsHovered && onChosen != null);
+
+        protected override void Draw(Context context, double width, double height)
+        {
+            UiLook.Current.DrawInset(context, 0, 0, width, height);
+            int rgb = ColorUtil.Hex2Int(Code);
+            double border = scaled(IsHovered && onChosen != null ? 1 : 2);
+            RoundRectangle(context, border, border, width - 2 * border, height - 2 * border, scaled(2));
+            context.SetSourceRGB((rgb >> 16 & 255) / 255.0, (rgb >> 8 & 255) / 255.0, (rgb & 255) / 255.0);
+            context.Fill();
+        }
+
+        protected override void OnClick(int x) => onChosen?.Invoke();
     }
 }
