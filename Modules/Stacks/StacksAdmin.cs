@@ -1,0 +1,122 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using Vintagestory.API.Common;
+using Vintagestory.API.Config;
+using Vintagestory.API.Server;
+using Answer = (bool Success, string Text);
+
+namespace TrksEssentials.Modules.Stacks;
+
+/// <summary>
+/// "/op-trks stacks" lets server admins do everything the window can, also from the server console and without the mod in their own game.
+/// </summary>
+public class StacksAdmin
+{
+    public const string Area = "stacks";
+
+    private const int MaxListed = 30;
+
+    private static readonly string[] Subcommands = ["list", "info", "factor", "set", "remove"];
+
+    private readonly ICoreServerAPI api;
+    private readonly StacksServer server;
+
+    public StacksAdmin(ICoreServerAPI api, StacksServer server)
+    {
+        this.api = api;
+        this.server = server;
+    }
+
+    /// <param name="command">Gets all subcommands. It has to be for admins only.</param>
+    public void Register(IChatCommand command)
+    {
+        var parsers = api.ChatCommands.Parsers;
+        command.WithDescription(StacksText.In(Lang.CurrentLocale, "admin-description")).RequiresPrivilege(Privilege.controlserver);
+
+        void Add(string name, ICommandArgumentParser[] arguments, System.Func<string, Caller, string[], Answer> action)
+            => command.BeginSubCommand(name)
+                .WithDescription(StacksText.In(Lang.CurrentLocale, $"admin-{name}-description"))
+                .WithArgs(arguments)
+                .HandleWith(args =>
+                {
+                    string[] words = arguments.Select((_, index) => (args[index] as string ?? "").Trim()).ToArray();
+                    var (success, text) = action(PlayerText.LanguageOf(args.Caller), args.Caller, words);
+                    return success ? TextCommandResult.Success(text) : TextCommandResult.Error(text);
+                })
+                .EndSubCommand();
+
+        Add("list", [], (language, _, _) => List(language));
+        Add("info", [parsers.Word("code")], (language, _, words) => Info(language, words[0]));
+        Add("factor", [parsers.Word("number")], (language, caller, words) => SetFactor(language, caller, words[0]));
+        Add("set", [parsers.Word("code"), parsers.Word("size")], (language, caller, words) => SetSize(language, caller, words[0], words[1]));
+        Add("remove", [parsers.Word("code")], (language, caller, words) => Change(language, caller, new ChangeRequest { Change = StackSizeChange.RemoveSize, Code = words[0] }));
+    }
+
+    /// <summary>Possible next words with a hint for each, for the chat completion of TRKS Essentials.</summary>
+    public IEnumerable<KeyValuePair<string, string>> Suggest(IServerPlayer player, string[] arguments)
+    {
+        if (arguments.Length == 0) return Subcommands.Select(name => KeyValuePair.Create(name, StacksText.In(player.LanguageCode, $"admin-{name}-description")));
+        if (arguments.Length > 1) return [];
+        return arguments[0].ToLowerInvariant() switch
+        {
+            "info" or "set" => HeldCode(player).Concat(OwnCodes()).Concat(AllCodes()).DistinctBy(word => word.Key),
+            "remove" => OwnCodes(),
+            _ => []
+        };
+    }
+
+    private Answer List(string language)
+    {
+        var sizes = server.Config.StackSizes ?? new();
+        var text = new StringBuilder(StacksText.In(language, "admin-list-factor", Number(server.Config.Multiplier)));
+        text.Append('\n').Append(StacksText.In(language, sizes.Count == 0 ? "admin-list-none" : "admin-list-own", sizes.Count));
+        foreach (var (code, size) in sizes.Take(MaxListed)) text.Append($"\n{code} = {size}");
+        if (sizes.Count > MaxListed) text.Append('\n').Append(StacksText.In(language, "admin-list-more", sizes.Count - MaxListed));
+        return (true, text.ToString());
+    }
+
+    private Answer Info(string language, string code)
+    {
+        if (!StacksServer.IsUsableCode(code)) return (false, StacksText.In(language, "error-code"));
+        var found = server.Feature.FindChangeable(code);
+        if (found.Count == 0) return (false, StacksText.In(language, "error-nomatch"));
+        if (found.Count > 1) return (true, StacksText.In(language, "admin-info-many", found.Count, found.Count(server.Feature.HasOwnValue)));
+
+        var item = found[0];
+        string key = server.Feature.HasOwnValue(item) ? "admin-info-own" : "admin-info-factor";
+        return (true, StacksText.In(language, key, item.Code.ToString(), item.MaxStackSize, server.Feature.OriginalSize(item)));
+    }
+
+    private Answer SetFactor(string language, Caller caller, string number)
+        // "2,5" is what many players would type, but the comma means something else in .NET.
+        => double.TryParse(number.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out double factor)
+            ? Change(language, caller, new ChangeRequest { Change = StackSizeChange.SetMultiplier, Multiplier = factor }, "admin-done-factor", Number(factor))
+            : (false, StacksText.In(language, "error-multiplier"));
+
+    private Answer SetSize(string language, Caller caller, string code, string number)
+        => int.TryParse(number, NumberStyles.None, CultureInfo.InvariantCulture, out int size)
+            ? Change(language, caller, new ChangeRequest { Change = StackSizeChange.SetSize, Code = code, Size = size })
+            : (false, StacksText.In(language, "error-size"));
+
+    /// <param name="doneKey">Another text for the answer than the window has, with the value in it.</param>
+    private Answer Change(string language, Caller caller, ChangeRequest request, string? doneKey = null, string value = "")
+    {
+        var reply = server.Change(caller, request);
+        return (reply.Success, reply.Success && doneKey != null ? StacksText.In(language, doneKey, value) : StacksText.In(language, reply.TextKey, reply.AffectedCount));
+    }
+
+    private static IEnumerable<KeyValuePair<string, string>> HeldCode(IServerPlayer player)
+        => player.InventoryManager?.ActiveHotbarSlot?.Itemstack?.Collectible is { Code: not null } held ? [KeyValuePair.Create(held.Code.ToString(), held.MaxStackSize.ToString())] : [];
+
+    private IEnumerable<KeyValuePair<string, string>> OwnCodes()
+        => (server.Config.StackSizes ?? new()).Select(entry => KeyValuePair.Create(entry.Key, entry.Value.ToString()));
+
+    // What the game does not stack is rarely meant, so it goes last.
+    private IEnumerable<KeyValuePair<string, string>> AllCodes()
+        => server.Feature.FindChangeable("*:*").OrderBy(item => server.Feature.OriginalSize(item) <= 1).Select(item => KeyValuePair.Create(item.Code.ToString(), item.MaxStackSize.ToString()));
+
+    private static string Number(double value) => value.ToString(CultureInfo.InvariantCulture);
+}

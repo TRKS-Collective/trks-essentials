@@ -41,6 +41,7 @@ What works where:
 | **Teleport to waypoints** | Nothing | `Shift` and right-click on the map, at first only for admins |
 | **Zoom** | Nothing | Hold `Keypad +` |
 | **Notes** | Nothing | Button above the inventory, `.notes` |
+| **Stack sizes** | For everyone, `/op-trks stacks` changes them | + window with `Ctrl+Shift+L` or `/stacks` |
 | **Ping** | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
 | **Names in the chat** | Coloured for everyone, `/namecolor` | Nothing more needed |
@@ -125,17 +126,23 @@ If the mod is only on the client, you can join servers without it as usual. Zoom
       <p>Write down what you want to remember, and send notes to other players.</p>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Stack sizes</h3>
+      <p>Bigger stacks by one factor, or your own size for single items and groups.</p>
+    </td>
+  </tr>
 </table>
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Install
 
 1. Download two zips: TRKS Essentials from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Essentials does not start. **Server:** put both into the `Mods` folder of the server. **Client, optional:** put the same two zips into `VintagestoryData/Mods` of your own game, in the same versions as on the server. For single player, only there.
-2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
+2. If the single mods `trksstacks` (TRKS Stacks), `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
 3. When you update, delete the old zips. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself. After an update of TRKS Core, restart the whole game.
 4. Start the game or server once. The settings file is created.
 
 > [!NOTE]
-> If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. Settings of the two single mods are not taken over.
+> If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. The settings of TRKS Stacks are taken over, those of the other two are not.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> All commands in the chat
 
@@ -194,7 +201,45 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 - In creative mode the middle mouse button still copies the stack. `/sort` works there.
 
 > [!TIP]
-> We recommend [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks) with it. It raises the stack sizes, and sorting uses them automatically. You do not need it.
+> With bigger [stack sizes](#-stack-sizes), sorting fills the stacks up to the new limit.
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Stack sizes
+
+You decide how many items fit into one stack: one factor for everything, or your own size for single items and whole groups. It counts for everyone on the server, with or without the mod. At first the factor is `1`, so everything stays as in the game until an admin changes it.
+
+Press `Ctrl+Shift+L` or type `/stacks` to open the window. You can change the key in the controls settings of the game. For the window the mod has to be installed on your side too.
+
+- Change the factor, or pick an item from the list and give it its own size. An own size always beats the factor.
+- Type a code with `*` to change a whole group, for example `game:ingot-*`. The window shows how many items it affects.
+- Changes count right away and are saved.
+- Only admins with the privilege `controlserver` can change something. Everyone else can look.
+
+`/op-trks stacks` does the same in the chat and in the server console:
+
+| Goal | Command |
+|---|---|
+| Everything twice as high | `/op-trks stacks factor 2` |
+| Sticks up to 256 | `/op-trks stacks set game:stick 256` |
+| All ingots up to 128 | `/op-trks stacks set game:ingot-* 128` |
+| Undo the value for ingots | `/op-trks stacks remove game:ingot-*` |
+| See the size of an item | `/op-trks stacks info game:stick` |
+| See what counts right now | `/op-trks stacks list` |
+
+To find the code of an item, type `.edi` in the chat. Its tooltip then shows the code.
+
+### What never changes
+
+- Items that do not stack in the game stay at 1. Only an own size changes them. Be careful with that for containers that hold something, such as filled bowls. `*` alone matches those too.
+- Liquids, and tools, weapons and armor with durability, always stay as they are.
+- Piles in the world, such as ingots or planks, have their own limits in the game.
+- If you lower a value or switch the module off, stacks that are too big are kept. You just cannot add to them.
+- After a change, players without the mod see the old limit in their inventory until the server restarts. The server already uses the new one.
+
+### Coming from TRKS Stacks
+
+Until now this was a mod of its own. Remove its zip (`trks_stacks_v...`) when you install this version, on the server and in your own game. At the next start your factor and all your own sizes are taken over from `trksstacks.json`, and your stacks stay as they are.
+
+If you forget the old zip, nothing breaks: it keeps doing its work, this module stays off, and admins get a hint in the chat. `/trks-stacks` and `/op-trks reload stacks` no longer exist, use `/stacks` and `/op-trks reload essentials`.
 
 ## <img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Buttons for chests, trash can and autofill
 
@@ -369,6 +414,11 @@ Admins can also change them in the game, without touching the file: `/op-trks es
     "RequiredPrivilege": "chat",
     "MaxInARow": 3,
     "PauseSeconds": 30
+  },
+  "Stacks": {
+    "Enabled": true,
+    "Multiplier": 1.0,
+    "StackSizes": {}
   }
 }
 ```
@@ -410,6 +460,9 @@ Admins can also change them in the game, without touching the file: `/op-trks es
 | `Notes.RequiredPrivilege` | `chat` | Privilege needed to send notes. |
 | `Notes.MaxInARow` | `3` | How many notes in a row a player can send before a wait. |
 | `Notes.PauseSeconds` | `30` | Seconds of that wait. `0` switches it off. |
+| `Stacks.Enabled` | `true` | Switches the stack sizes on or off. Off means the original sizes of the game. |
+| `Stacks.Multiplier` | `1` | Factor for everything that is stackable in the game. `1` keeps the original sizes. |
+| `Stacks.StackSizes` | `{}` | Own sizes by code, `*` stands for any text: `"game:stick": 256, "game:ingot-*": 128`. They replace the factor. An exact code beats one with `*`, otherwise the first match counts. |
 
 The chat message, the update check, the popup and the start message are set in `ModConfig/trkscore.json`, once for all TRKS mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core#settings) takes over your old values at the first start.
 

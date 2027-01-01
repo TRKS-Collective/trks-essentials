@@ -12,6 +12,7 @@ using TrksEssentials.Modules.Notes;
 using TrksEssentials.Modules.Ping;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
+using TrksEssentials.Modules.Stacks;
 using TrksEssentials.Modules.Storage;
 using TrksEssentials.Modules.Trash;
 using TrksEssentials.Modules.WaypointShare;
@@ -49,6 +50,8 @@ public class EssentialsConfig
     public WaypointTeleportConfig WaypointTeleport { get; set; } = new();
 
     public NotesConfig Notes { get; set; } = new();
+
+    public StacksConfig Stacks { get; set; } = new();
 
     /// <summary>The settings of the guilds until 0.6.0. Stay in the file until TRKS Guilds has taken them over, see DropGuilds in TrksEssentialsModSystem.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]

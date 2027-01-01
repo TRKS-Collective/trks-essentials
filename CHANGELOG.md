@@ -14,6 +14,8 @@
 - New: hold `Keypad +` to zoom. The mouse wheel changes how close it gets, up to 10 times.
 - New: notes. The button above your inventory or `.notes` opens a window for shopping lists, coordinates and everything else you want to remember. They are saved by themselves on your own computer, for every world. You can send a note to players who are online, or to your groups.
 - New: with TRKS Guilds & Companions from 0.5.0 on, two pings at the same place send your companion there.
+- New: stack sizes. TRKS Stacks is now a part of TRKS Essentials: one factor for everything, or your own size for single items and groups. `Ctrl+Shift+L` or `/stacks` opens the window, `/op-trks stacks` works without it. If you did not have TRKS Stacks, everything stays at the original sizes until you change it.
+- Changed: if you have TRKS Stacks, remove its zip (`trks_stacks_v...`) with this update. Your factor, your own sizes and your stacks are kept. If you forget the zip, it keeps working and admins get a hint. `/trks-stacks` is gone, and `/op-trks reload stacks` is now `/op-trks reload essentials`.
 - Changed: pings reach 150 blocks instead of 50. The setting is now called `Ping.MaxDistance`. A `Range` you changed yourself is taken over. More than 150 is possible, but we cannot promise that it works well.
 - Changed: zoom, notes, own colours, the size of the icons and `Keypad 3` also work on servers without TRKS Essentials, if you have it and TRKS Core in your own game.
 

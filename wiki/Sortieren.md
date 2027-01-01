@@ -7,7 +7,7 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Spezielle Taschen behalten ihren Inhalt: Erze kommen zuerst in die Bergbautasche.
 - Im Kreativmodus kopiert die mittlere Maustaste weiterhin den Stapel. `/sort` geht dort.
 
-> **Tipp:** Wir empfehlen dazu [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks). Es erhöht die Stapelgrößen, und das Sortieren nutzt sie automatisch. Nötig ist es nicht.
+> **Tipp:** Mit größeren [Stapelgrößen](Stapelgrößen) füllt das Sortieren die Stapel bis zur neuen Grenze.
 
 ## Knöpfe für Truhen, Mülleimer und Auffüllen
 

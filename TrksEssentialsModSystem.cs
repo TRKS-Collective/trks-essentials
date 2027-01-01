@@ -18,6 +18,7 @@ using TrksEssentials.Modules.Notes;
 using TrksEssentials.Modules.Ping;
 using TrksEssentials.Modules.Session;
 using TrksEssentials.Modules.Sort;
+using TrksEssentials.Modules.Stacks;
 using TrksEssentials.Modules.Storage;
 using TrksEssentials.Modules.Trash;
 using TrksEssentials.Modules.WaypointShare;
@@ -44,22 +45,38 @@ public class TrksEssentialsModSystem : ModSystem
     private readonly List<string> switchedOff = new();
     private readonly List<(string TextKey, object[] Args)> problems = new();
 
+    // Read in AssetsFinalize, before StartServerSide, because the stack sizes need them that early. Null on the client.
+    private SettingsFile<EssentialsConfig>? settings;
+    private OldStacksMod? oldStacks;
+    private StacksModule? stacks;
+
     // The client parts that have something to give back when the player leaves the world.
     private readonly List<IDisposable> clientParts = new();
 
-    // After TRKS Stacks (10), so its command is already known, and before TRKS Guilds (12).
+    // After the old mod TRKS Stacks (10), so its command is already known, and before TRKS Guilds (12).
     public override double ExecuteOrder() => 11;
+
+    /// <summary>Runs before StartServerSide, when all items and blocks are known.</summary>
+    public override void AssetsFinalize(ICoreAPI api)
+    {
+        if (api is not ICoreServerAPI server) return;
+        oldStacks = new OldStacksMod(server, Mod.Logger);
+        settings = new SettingsFile<EssentialsConfig>(server, Mod.Logger, SettingsFileName, prepare: BringUpToDate);
+        stacks = new StacksModule(server, Mod, settings, oldStacks);
+        stacks.SetSizes();
+    }
 
     public override void StartServerSide(ICoreServerAPI api)
     {
         TrksMod.Register(api, Mod, Repository, ModDbPage, ConsoleNotes);
-        var settings = new SettingsFile<EssentialsConfig>(api, Mod.Logger, SettingsFileName, prepare: BringUpToDate);
+        if (settings == null || oldStacks == null || stacks == null) return;
         var commands = new ModCommands(api, Mod, PlayerText.Texts, "trks-essentials", "essentials");
-        foreach (var module in CreateModules(api, commands, settings.Current)) TryStart(api, module);
-        settings.Reloaded = (_, changed) =>
+        stacks.CommandsOfMod = commands;
+        foreach (var module in CreateModules(api, commands, settings.Current).Append(stacks)) TryStart(api, module);
+        settings.Reloaded = (language, changed) =>
         {
             if (changed.Count > 0) running.ForEach(module => module.OnSettingsChanged());
-            return null;
+            return ReloadStacks(language, changed);
         };
         commands.UseSettings(settings);
         DebugCommand.Add(api, PlayerText.Texts, "safe-place", "debug-safe-place", (player, language) => FindSafePlace(api, player, language));
@@ -68,6 +85,7 @@ public class TrksEssentialsModSystem : ModSystem
         if (api.ModLoader.IsModEnabled("trksstacks") && !SharedCommands.All(api).ContainsKey("stacks")) SharedCommands.Add(api, "stacks", (_, _) => []);
         new CompletionServer(api, commands, running);
         new GuildsMovedNotice(api).Start(Mod.Logger);
+        oldStacks.StartNotice();
         Mod.Logger.Notification("Active modules: {0}", running.Count == 0 ? "none" : string.Join(", ", running.Select(module => module.Name)));
     }
 
@@ -80,6 +98,7 @@ public class TrksEssentialsModSystem : ModSystem
         new SessionClient(api, Mod.Logger).Start();
         Keep(new PingClient(api)).Start();
         Keep(new ZoomClient(api, Mod.Logger)).Start();
+        Keep(new StacksClient(api, Mod.Logger)).Start();
         StartMapTools(api, Keep(new WaypointButtons(api, Mod.Logger)));
 
         var sort = new SortClient(api);
@@ -130,15 +149,33 @@ public class TrksEssentialsModSystem : ModSystem
 
         if (running.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules", string.Join(", ", running.Select(module => module.Name))));
         if (switchedOff.Count > 0) yield return new(ConsoleReport.Info, Text("console-modules-off", string.Join(", ", switchedOff)));
+        if (oldStacks is { HasTakenOver: true }) yield return new(ConsoleReport.Info, StacksText.In(language, "console-taken", settings!.Current.Stacks.Multiplier, settings.Current.Stacks.StackSizes?.Count ?? 0));
+        if (oldStacks is { IsFileBroken: true }) yield return new(ConsoleReport.Warning, StacksText.In(language, "error-oldfile"));
         foreach (var (key, args) in problems) yield return new(ConsoleReport.Warning, Text(key, args));
         foreach (var (isGood, key, args) in running.SelectMany(module => module.OtherMods)) yield return new(isGood ? ConsoleReport.Works : ConsoleReport.Incompatible, Text(key, args));
     }
 
     /// <summary>Runs after each reading of the settings file, which can come from an older version.</summary>
-    private static void BringUpToDate(EssentialsConfig config)
+    private void BringUpToDate(EssentialsConfig config)
     {
         DropGuilds(config);
         config.Ping.TakeOverRange();
+        oldStacks!.TakeOver(config.Stacks);
+    }
+
+    /// <summary>Runs after each reload. The line for the admin is only there if the stack sizes changed, or every other setting would repeat it.</summary>
+    private string? ReloadStacks(string language, IReadOnlyList<string> changed)
+    {
+        // A reload can also be the moment when a repaired file of TRKS Stacks is taken over. Only the settings themselves are copied by
+        // Core, so without this the next start would take it over once more.
+        var current = settings!.Current.Stacks;
+        if (oldStacks!.HasTakenOver && !current.TookOverOldMod)
+        {
+            current.TookOverOldMod = true;
+            settings.Save();
+        }
+        string? problems = running.Contains(stacks!) ? stacks!.OnReloaded(language) : null;
+        return changed.Any(path => path.StartsWith("Stacks.")) ? problems : null;
     }
 
     /// <summary>The settings of the guilds from before 0.6.1 stay in the file until TRKS Guilds has taken them over.</summary>

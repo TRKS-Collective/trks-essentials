@@ -9,6 +9,7 @@
 | `/takeall`, `/storeall`, `/trash`, `/autofill` | Alles nehmen oder einlagern, Mülleimer, Auffüllen der Hand. Ab 0.8.0. | [Sortieren](Sortieren) |
 | `/wplist`, `/wpdel`, `/wp-share` | Wegpunkte anzeigen, löschen und teilen. | [Wegpunkte](Wegpunkte) |
 | `/notes` | Öffnet deine Notizen. Ab 0.8.0. | [Zoom und Notizen](Zoom-und-Notizen) |
+| `/stacks` | Öffnet das Fenster für Stapelgrößen, `/op-trks stacks` ändert sie ohne Fenster. Ab 0.8.0. | [Stapelgrößen](Stapelgrößen) |
 | `/quit`, `/exit`, `/reconnect` | Den Server verlassen, oder verlassen und neu verbinden. | [Verlassen und neu verbinden](Verlassen-und-neu-verbinden) |
 | `/namecolor` | Ändert die Farbe deines Namens im Chat: ein Name wie `blue`, eine eigene wie `#ff9d1c` oder `reset`. Ab 0.7.0. | |
 | `/help essentials` | Zeigt alle Befehle der Mod. | |

@@ -7,7 +7,7 @@ Put the mouse pointer on a slot and press the middle mouse button. The mod merge
 - Special bags keep their content: ores go into the mining bag first.
 - In creative mode the middle mouse button still copies the stack. `/sort` works there.
 
-> **Tip:** We recommend [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks) with it. It raises the stack sizes, and sorting uses them automatically. You do not need it.
+> **Tip:** With bigger [stack sizes](Stack-Sizes), sorting fills the stacks up to the new limit.
 
 ## Buttons for chests, trash can and autofill
 

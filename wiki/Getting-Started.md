@@ -20,6 +20,7 @@ What works where:
 | **Teleport to waypoints** (from 0.8.0) | Nothing | `Shift` and right-click on the map, at first only for admins |
 | **Zoom** (from 0.8.0) | Nothing | Hold `Keypad +` |
 | **Notes** (from 0.8.0) | Nothing | Button above the inventory, `.notes` |
+| **Stack sizes** (from 0.8.0) | For everyone, `/op-trks stacks` changes them | + window with `Ctrl+Shift+L` or `/stacks` |
 | **Ping** (from 0.7.0) | Nothing | `V` marks what you look at for everyone nearby |
 | **Leave and rejoin** | `/quit`, `/exit` | + `/reconnect` with countdown |
 | **Chat** | `/help essentials` | + `Tab` completes commands, `.home` works like `/home` |
@@ -31,11 +32,11 @@ If the mod is only on the client, you can join servers without it as usual. Up t
 ## Install
 
 1. Download two zips: TRKS Essentials from the [releases](https://github.com/TRKS-Collective/trks-essentials/releases) or the [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), and [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), the shared base of all TRKS mods. Without it TRKS Essentials does not start. **Server:** put both into the `Mods` folder of the server. **Client, optional:** put the same two zips into `VintagestoryData/Mods` of your own game, in the same versions as on the server. For single player, only there.
-2. If the single mods `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here.
+2. If the single mods `trksstacks` (TRKS Stacks), `afkmod` (AFK Mod) or `trksback` (TRKS Back) are installed, remove them. They are included here, TRKS Stacks from 0.8.0 on.
 3. When you update, delete the old zips. Since 0.4.2 the file has a new name (`trks_essentials_v...`), so it does not replace the old one by itself. After an update of TRKS Core, restart the whole game.
 4. Start the game or server once. The settings file is created.
 
-> **Note:** If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. Settings of the two single mods are not taken over.
+> **Note:** If a single mod is still installed, it keeps running and the matching module stays off. The server log says so. Death points saved by TRKS Back are kept. The settings of TRKS Stacks are taken over, those of the other two are not.
 
 ## Try it
 

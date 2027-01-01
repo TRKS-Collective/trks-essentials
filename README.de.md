@@ -41,6 +41,7 @@ Was wo funktioniert:
 | **Teleport zu Wegpunkten** | Nichts | `Umschalt` und Rechtsklick in der Karte, am Anfang nur für Admins |
 | **Zoom** | Nichts | `Num +` gedrückt halten |
 | **Notizen** | Nichts | Knopf über dem Inventar, `.notes` |
+| **Stapelgrößen** | Für alle, `/op-trks stacks` ändert sie | + Fenster mit `Strg+Umschalt+L` oder `/stacks` |
 | **Ping** | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
 | **Namen im Chat** | Für alle farbig, `/namecolor` | Nichts weiter nötig |
@@ -125,17 +126,23 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
       <p>Schreib auf, was du dir merken willst, und schick Notizen an andere Spieler.</p>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Stapelgrößen</h3>
+      <p>Größere Stapel mit einem Faktor, oder eine eigene Größe für einzelne Items und Gruppen.</p>
+    </td>
+  </tr>
 </table>
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
 1. Zwei Zips herunterladen: TRKS Essentials unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) oder in der [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Essentials nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselben zwei Zips in `VintagestoryData/Mods` deines eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
-2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
+2. Sind die einzelnen Mods `trksstacks` (TRKS Stacks), `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
 3. Beim Aktualisieren die alten Zips löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst. Nach einem Update von TRKS Core das ganze Spiel neu starten.
 4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 
 > [!NOTE]
-> Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.
+> Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen von TRKS Stacks werden übernommen, die der beiden anderen nicht.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Alle Befehle im Chat
 
@@ -194,7 +201,45 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Im Kreativmodus kopiert die mittlere Maustaste weiterhin den Stapel. `/sort` geht dort.
 
 > [!TIP]
-> Wir empfehlen dazu [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks). Es erhöht die Stapelgrößen, und das Sortieren nutzt sie automatisch. Nötig ist es nicht.
+> Mit größeren [Stapelgrößen](#-stapelgrößen) füllt das Sortieren die Stapel bis zur neuen Grenze.
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Stapelgrößen
+
+Du bestimmst, wie viel auf einen Stapel passt: mit einem Faktor für alles oder einer eigenen Größe für einzelne Items und ganze Gruppen. Das gilt für alle auf dem Server, mit oder ohne Mod. Am Anfang steht der Faktor auf `1`, also bleibt alles wie im Spiel, bis ein Admin es ändert.
+
+`Strg+Umschalt+L` oder `/stacks` öffnet das Fenster. Die Taste kannst du in der Steuerung des Spiels ändern. Für das Fenster muss die Mod auch bei dir installiert sein.
+
+- Ändere den Faktor, oder wähle ein Item aus der Liste und gib ihm eine eigene Größe. Eine eigene Größe geht immer vor.
+- Tippe einen Code mit `*` ein, um eine ganze Gruppe zu ändern, zum Beispiel `game:ingot-*`. Das Fenster zeigt, wie viele Items betroffen sind.
+- Änderungen gelten sofort und werden gespeichert.
+- Nur Admins mit dem Recht `controlserver` können etwas ändern. Alle anderen können nachsehen.
+
+`/op-trks stacks` kann dasselbe im Chat und in der Server-Konsole:
+
+| Ziel | Befehl |
+|---|---|
+| Alles doppelt so hoch | `/op-trks stacks factor 2` |
+| Stöcke bis 256 | `/op-trks stacks set game:stick 256` |
+| Alle Barren bis 128 | `/op-trks stacks set game:ingot-* 128` |
+| Den Wert für Barren zurücknehmen | `/op-trks stacks remove game:ingot-*` |
+| Die Größe eines Items sehen | `/op-trks stacks info game:stick` |
+| Sehen, was gerade gilt | `/op-trks stacks list` |
+
+Den Code eines Items findest du mit `.edi` im Chat. Danach zeigt ihn der Tooltip.
+
+### Was sich nie ändert
+
+- Was sich im Spiel nicht stapeln lässt, bleibt bei 1. Nur eine eigene Größe ändert das. Vorsicht damit bei Behältern mit Inhalt, zum Beispiel gefüllten Schüsseln. `*` allein trifft auch diese.
+- Flüssigkeiten sowie Werkzeuge, Waffen und Rüstung mit Haltbarkeit bleiben immer, wie sie sind.
+- Haufen in der Welt, zum Beispiel aus Barren oder Brettern, haben eigene Grenzen im Spiel.
+- Senkst du einen Wert oder schaltest das Modul ab, bleiben zu große Stapel erhalten. Man kann sie nur nicht weiter auffüllen.
+- Nach einer Änderung sehen Spieler ohne die Mod bis zum nächsten Neustart des Servers noch die alte Grenze im Inventar. Der Server rechnet schon mit der neuen.
+
+### Umstieg von TRKS Stacks
+
+Bisher war das eine eigene Mod. Entferne ihre Zip (`trks_stacks_v...`), wenn du diese Version installierst, auf dem Server und in deinem eigenen Spiel. Beim nächsten Start werden dein Faktor und alle eigenen Größen aus `trksstacks.json` übernommen, und deine Stapel bleiben, wie sie sind.
+
+Vergisst du die alte Zip, geht nichts kaputt: Sie arbeitet weiter, dieses Modul bleibt aus, und Admins bekommen einen Hinweis im Chat. `/trks-stacks` und `/op-trks reload stacks` gibt es nicht mehr, nimm `/stacks` und `/op-trks reload essentials`.
 
 ## <img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Knöpfe für Truhen, Mülleimer und Auffüllen
 
@@ -369,6 +414,11 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
     "RequiredPrivilege": "chat",
     "MaxInARow": 3,
     "PauseSeconds": 30
+  },
+  "Stacks": {
+    "Enabled": true,
+    "Multiplier": 1.0,
+    "StackSizes": {}
   }
 }
 ```
@@ -410,6 +460,9 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `Notes.RequiredPrivilege` | `chat` | Recht, das man zum Senden braucht. |
 | `Notes.MaxInARow` | `3` | Wie viele Notizen hintereinander ein Spieler senden kann, bevor er warten muss. |
 | `Notes.PauseSeconds` | `30` | Sekunden dieser Pause. `0` schaltet sie aus. |
+| `Stacks.Enabled` | `true` | Schaltet die Stapelgrößen an oder aus. Aus heißt: die Originalgrößen des Spiels. |
+| `Stacks.Multiplier` | `1` | Faktor für alles, was im Spiel stapelbar ist. `1` lässt die Originalgrößen. |
+| `Stacks.StackSizes` | `{}` | Eigene Größen nach Code, `*` steht für beliebigen Text: `"game:stick": 256, "game:ingot-*": 128`. Sie ersetzen den Faktor. Ein genauer Code geht vor einem mit `*`, sonst zählt der erste Treffer. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
