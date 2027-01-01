@@ -51,7 +51,7 @@ public class ColorDialog : FrontDialog
 
     protected override void Build(UiPage page)
     {
-        page.Add(new ColorSwatch(capi, page.At(0, 0, 60, 52), code, null), "preview", isInteractive: true);
+        page.Add(new UiSwatch(capi, page.At(0, 0, 60, 52), code, null), "preview", isInteractive: true);
         page.Text(76, 0, Width - 76, Text("color-code"));
         page.Input(76, 22, 130, code, onTyped: OnCode, key: "code").SetMaxLength(7);
 
@@ -73,7 +73,7 @@ public class ColorDialog : FrontDialog
             for (int i = 0; i < own.Count; i++)
             {
                 string saved = own[i];
-                page.Add(new ColorSwatch(capi, page.At(i % SwatchesPerLine * SwatchSpace, y + 24 + i / SwatchesPerLine * SwatchSpace, Swatch, Swatch), saved, () => OnOwn(saved)), isInteractive: true);
+                page.Add(new UiSwatch(capi, page.At(i % SwatchesPerLine * SwatchSpace, y + 24 + i / SwatchesPerLine * SwatchSpace, Swatch, Swatch), saved, () => OnOwn(saved)), isInteractive: true);
             }
             y += OwnHeight;
         }
@@ -91,7 +91,7 @@ public class ColorDialog : FrontDialog
         Page!.Get<UiSlider>("hue")!.Value = color.Hue;
         Page.Get<UiSlider>("saturation")!.Value = color.Saturation;
         Page.Get<UiSlider>("brightness")!.Value = color.Brightness;
-        Page.Get<ColorSwatch>("preview")!.Code = code;
+        Page.Get<UiSwatch>("preview")!.Code = code;
         Page.Get<UiButton>("use")!.Enabled = true;
         Page.Get<UiButton>("remove")!.Enabled = own.Contains(code);
         if (!writeCode) return;
@@ -152,27 +152,5 @@ public class ColorDialog : FrontDialog
         context.SetSource(rainbow);
         context.Rectangle(x, y, width, height);
         context.Fill();
-    }
-
-    /// <summary>A field in one colour.</summary>
-    private sealed class ColorSwatch(ICoreClientAPI capi, ElementBounds bounds, string code, Action? onChosen) : UiControl(capi, bounds)
-    {
-        public string Code { get; set; } = code;
-
-        public override bool Focusable => onChosen != null;
-
-        protected override object State => (Code, IsHovered && onChosen != null);
-
-        protected override void Draw(Context context, double width, double height)
-        {
-            UiLook.Current.DrawInset(context, 0, 0, width, height);
-            int rgb = ColorUtil.Hex2Int(Code);
-            double border = scaled(IsHovered && onChosen != null ? 1 : 2);
-            RoundRectangle(context, border, border, width - 2 * border, height - 2 * border, scaled(2));
-            context.SetSourceRGB((rgb >> 16 & 255) / 255.0, (rgb >> 8 & 255) / 255.0, (rgb & 255) / 255.0);
-            context.Fill();
-        }
-
-        protected override void OnClick(int x) => onChosen?.Invoke();
     }
 }
