@@ -297,6 +297,7 @@ Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit d
 - Nach drei Pings hintereinander musst du 10 Sekunden warten. Liegen 10 Sekunden zwischen zwei Pings, wird neu gezählt.
 - Sie hat die Farbe deines Namens im Chat.
 - Du brauchst die Mod und TRKS Core in deinem eigenen Spiel, zum Pingen und zum Sehen. Wer sie nicht hat, merkt nichts davon.
+- Den Ton kann jeder für sich ausschalten: TRKS-Fenster mit `Num 0` oder `/trks` öffnen, Essentials wählen und „Ton bei Pings“ ausschalten. Die Markierungen bleiben. Das gilt auch für die Pings auf der Karte von TRKS Guilds.
 
 Admins können Reichweite, Dauer und Pause ändern. Pings auf der Karte für deine Gilde gehören zu [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).
 
