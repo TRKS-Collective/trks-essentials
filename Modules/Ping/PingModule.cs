@@ -3,6 +3,7 @@ using System.Linq;
 using TrksCore.Api;
 using TrksCore.Internal;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 
@@ -17,6 +18,9 @@ public sealed class PingModule : IEssentialsModule
     // The player keeps moving until the message arrives.
     private const double Tolerance = 5;
     private const int SampleDistance = 10;
+
+    /// <summary>Other mods can react to pings, TRKS Guilds sends companions there. Do not rename it.</summary>
+    private const string PingEvent = "trks-ping";
 
     private readonly ICoreServerAPI api;
     private readonly PingConfig config;
@@ -72,6 +76,17 @@ public sealed class PingModule : IEssentialsModule
                 && other.Entity.Pos.Dimension == entity.Pos.Dimension && EyesOf(other.Entity).DistanceTo(place) <= config.MaxDistance)
             .Where(other => ClientMods.Has(api, other, TrksEssentialsModSystem.LangDomain));
         Show(place, player.PlayerName, colorOf(player), receivers.ToArray());
+        Tell(player, place);
+    }
+
+    private void Tell(IServerPlayer player, Vec3d place)
+    {
+        var ping = new TreeAttribute();
+        ping.SetString("uid", player.PlayerUID);
+        ping.SetDouble("x", place.X);
+        ping.SetDouble("y", place.Y);
+        ping.SetDouble("z", place.Z);
+        api.Event.PushEvent(PingEvent, ping);
     }
 
     private void Show(Vec3d place, string name, string color, params IServerPlayer[] receivers)
