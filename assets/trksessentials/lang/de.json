@@ -175,6 +175,7 @@
   "setting-NameColors.RequiredPrivilege": "Recht, das man für die Farbwahl braucht, chat hat jeder Spieler",
   "setting-Fly.Enabled": "Schaltet /fly für Admins an oder aus",
   "ping-hotkey": "Anpingen, was du ansiehst",
+  "ping-sound": "Ton bei Pings. Die Markierung siehst du auch ohne Ton",
   "ping-nothing": "Dort ist nichts, was du anpingen kannst.",
   "ping-toofar": "Das ist zu weit weg. Pings reichen bis zu {0} Blöcke.",
   "ping-wait": "Zu viele Pings hintereinander. In {0} Sekunden kannst du wieder pingen.",

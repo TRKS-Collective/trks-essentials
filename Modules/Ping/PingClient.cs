@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using TrksCore.Internal;
+using TrksCore.Internal.Window;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -41,6 +42,8 @@ public sealed class PingClient : IRenderer
 
         api.Input.RegisterHotKey(HotkeyCode, Text("ping-hotkey"), GlKeys.V, HotkeyType.GUIOrOtherControls);
         api.Input.SetHotKeyHandler(HotkeyCode, OnHotkey);
+        // Not hidden where the server has no ping, because it also counts for the pings of TRKS Guilds.
+        TrksWindow.AddSwitch(api, TrksEssentialsModSystem.LangDomain, () => Text("ping-sound"), () => PingMark.HasSound(api), isOn => PingMark.SetSound(api, isOn));
         api.Event.KeyUp += OnKeyUp;
         api.Event.RegisterRenderer(this, EnumRenderStage.Ortho, HotkeyCode);
     }
@@ -91,7 +94,7 @@ public sealed class PingClient : IRenderer
     private void OnPing(PingShown ping)
     {
         pings.Add((new PingMark(api, ping.Name, ping.Color, ping.Seconds), new Vec3d(ping.X, ping.Y, ping.Z), ping.Range));
-        api.World.PlaySoundAt(PingMark.Sound, ping.X, ping.Y, ping.Z, null, randomizePitch: false, range: ping.Range * 1.5f, volume: PingMark.Volume);
+        if (PingMark.HasSound(api)) api.World.PlaySoundAt(PingMark.Sound, ping.X, ping.Y, ping.Z, null, randomizePitch: false, range: ping.Range * 1.5f, volume: PingMark.Volume);
     }
 
     public void OnRenderFrame(float deltaTime, EnumRenderStage stage)

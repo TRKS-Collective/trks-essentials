@@ -175,6 +175,7 @@
   "setting-NameColors.RequiredPrivilege": "Privilege needed to choose a colour, every player has chat",
   "setting-Fly.Enabled": "Switches /fly for admins on or off",
   "ping-hotkey": "Ping what you look at",
+  "ping-sound": "Sound of pings. You see the mark without it too",
   "ping-nothing": "There is nothing to ping there.",
   "ping-toofar": "That is too far away. Pings reach up to {0} blocks.",
   "ping-wait": "Too many pings in a row. You can ping again in {0} seconds.",
