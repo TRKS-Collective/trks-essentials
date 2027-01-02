@@ -19,7 +19,7 @@ public sealed class PingModule : IEssentialsModule
     private const double Tolerance = 5;
     private const int SampleDistance = 10;
 
-    /// <summary>Other mods can react to pings, TRKS Guilds sends companions there. Do not rename it.</summary>
+    /// <summary>Other mods can react to pings, TRKS Companions sends companions there. Do not rename it.</summary>
     private const string PingEvent = "trks-ping";
 
     private readonly ICoreServerAPI api;
