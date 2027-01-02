@@ -20,6 +20,9 @@ public sealed class AfkModule : IEssentialsModule
 {
     private const int TickMs = 200;
 
+    /// <summary>Other mods can ask here whether a player is away, by UID. TRKS Companions does. Do not rename it.</summary>
+    private const string IsAfkKey = "trksessentials-isafk";
+
     private readonly ICoreServerAPI api;
     private readonly ModCommands commands;
     private readonly AfkConfig config;
@@ -54,6 +57,7 @@ public sealed class AfkModule : IEssentialsModule
         // First, because without the protection there must be no command that promises it.
         protection.Add(protectedPlayers);
         protection.Damaged += OnDamaged;
+        api.ObjectCache[IsAfkKey] = (System.Func<string, bool>)afk.Contains;
 
         commands.Add("afk")
             .WithDescription(Lang.Get($"{TrksEssentialsModSystem.LangDomain}:afk-description"))
@@ -77,6 +81,7 @@ public sealed class AfkModule : IEssentialsModule
     {
         protection.Remove(protectedPlayers);
         protection.Damaged -= OnDamaged;
+        api.ObjectCache.Remove(IsAfkKey);
         api.Event.UnregisterGameTickListener(tickListener);
         api.Event.PlayerDisconnect -= OnDisconnect;
         api.Event.UnregisterEventBusListener(OnTeleporting);

@@ -14,6 +14,7 @@
 - New: hold `Keypad +` to zoom. The mouse wheel changes how close it gets, up to 10 times.
 - New: notes. The button above your inventory or `.notes` opens a window for shopping lists, coordinates and everything else you want to remember. They are saved by themselves on your own computer, for every world. You can send a note to players who are online, or to your groups.
 - New: with TRKS Companions, two pings at the same place send your companion there.
+- New: with TRKS Companions, your companions do not get hungry, thirsty or tired while you are away with `/afk`.
 - Changed: pings reach 150 blocks instead of 50. The setting is now called `Ping.MaxDistance`. A `Range` you changed yourself is taken over. More than 150 is possible, but we cannot promise that it works well.
 - Changed: zoom, notes, own colours, the size of the icons and `Keypad 3` also work on servers without TRKS Essentials, if you have it and TRKS Core in your own game.
 
