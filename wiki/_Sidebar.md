@@ -1,4 +1,4 @@
-[TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks/wiki) | **TRKS Essentials** | [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds/wiki)
+**TRKS Essentials** | [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds/wiki)
 
 [Home](Home)
 

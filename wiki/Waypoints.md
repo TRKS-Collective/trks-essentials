@@ -37,6 +37,6 @@ From 0.7.0 on. Look at something and press `V`. Everyone close to it sees a mark
 - After three pings in a row you have to wait 10 seconds. A break of 10 seconds between two pings starts the count again.
 - It has the colour of your name in the chat.
 - You need the mod and TRKS Core in your own game, for pinging and for seeing. Players without them do not notice anything.
-- Each player can switch off the sound for themselves: open the TRKS window with `Keypad 0` or `/trks`, choose Essentials and switch off "Sound of pings". The marks stay. It also counts for the pings on the map of TRKS Guilds. New in 0.8.0.
+- Each player can switch off the sound for themselves: open the TRKS window with `Keypad 0` or `/trks`, choose Essentials and switch off "Sound of pings". The marks stay. New in 0.8.0.
 
 Admins can change the range, the time and the pause. Pings on the map for your guild are a part of [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).

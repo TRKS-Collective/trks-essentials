@@ -1,6 +1,15 @@
 ## Welche Version beschreibt dieses Wiki?
 
-Version **0.7.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-essentials/releases/tag/v0.7.0). Neu seit 0.6.1:
+Version **0.8.0**, die [neueste zum Herunterladen](https://github.com/TRKS-Collective/trks-essentials/releases/tag/v0.8.0). Neu seit 0.7.0:
+
+- Die [Stapelgrößen](Stapelgrößen) aus TRKS Stacks gehören jetzt zu dieser Mod
+- Knöpfe und Befehle, um alles zu nehmen oder einzulagern, ein Mülleimer und Auffüllen, siehe [Sortieren](Sortieren)
+- Eigene Farben für Wegpunkte, Teleport dorthin und `Num 3` für einen neuen an deiner Position, siehe [Wegpunkte](Wegpunkte)
+- Zoom und Notizen, siehe [Zoom und Notizen](Zoom-und-Notizen)
+- Pings reichen 250 Blöcke weit, und jeder kann ihren Ton für sich ausschalten
+- Fenster in der neuen Leder-Optik und ein gemeinsames TRKS-Fenster mit `Num 0` oder `/trks`. Dafür ist TRKS Core 0.2.0 nötig
+
+Neu in 0.7.0:
 
 - Die Mod braucht [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md), die gemeinsame Basis aller TRKS-Mods
 - Lange Namen für alle Befehle, zum Beispiel `/trks-essentials home`
