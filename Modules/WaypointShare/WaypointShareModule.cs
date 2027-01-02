@@ -47,6 +47,8 @@ public sealed class WaypointShareModule : IEssentialsModule
         channel.SetMessageHandler<ShareWindowRequest>(OnWindowRequest);
         channel.SetMessageHandler<ShareRequest>(OnShareRequest);
 
+        channel.SetMessageHandler<OwnWaypointsRequest>((player, _) => Layer()?.ResendWaypoints(player));
+
         var parsers = api.ChatCommands.Parsers;
         Register("wp-share", "share-description", OnShare).WithArgs(parsers.OptionalWord("all|id"), parsers.OptionalAll("player|group|all"));
         Register("wplist", "wplist-description", OnList).WithArgs(parsers.OptionalWordRange("all|shared", "all", "shared"));
@@ -223,10 +225,10 @@ public sealed class WaypointShareModule : IEssentialsModule
     {
         if (!player.HasPrivilege(config.RequiredPrivilege) || Layer() is not { } layer) return;
         var own = OwnedBy(layer, player);
-        if (own.Count > 0) SendWindow(player, own, request.WaypointId ?? "");
+        if (own.Count > 0 || request.ForNew) SendWindow(player, own, request.WaypointId ?? "", request.ForNew);
     }
 
-    private void SendWindow(IServerPlayer player, List<Waypoint> own, string selectedId)
+    private void SendWindow(IServerPlayer player, List<Waypoint> own, string selectedId, bool forNew = false)
     {
         var receivers = Receivers(player).ToList();
         var players = receivers.Where(receiver => receiver.Target == ShareTarget.Player).ToList();
@@ -236,6 +238,7 @@ public sealed class WaypointShareModule : IEssentialsModule
             WaypointIds = own.Select(waypoint => waypoint.Guid).ToList(),
             WaypointTitles = own.Select(waypoint => waypoint.Title ?? "").ToList(),
             SelectedId = selectedId,
+            ForNew = forNew,
             Players = players.Select(other => other.Name).ToList(),
             OnlineCount = players.Count(other => other.Online),
             Groups = receivers.Where(receiver => receiver.Target == ShareTarget.Group).Select(group => group.Name).ToList()
@@ -247,6 +250,14 @@ public sealed class WaypointShareModule : IEssentialsModule
         if (!player.HasPrivilege(config.RequiredPrivilege) || Layer() is not { } layer) return;
 
         var shared = OwnedBy(layer, player);
+        if (!string.IsNullOrEmpty(request.NewTitle))
+        {
+            // The game creates it with a chat command that was sent before, so it is the newest one. The title makes sure of that.
+            shared = shared.TakeLast(1).Where(waypoint => waypoint.Title?.Trim() == request.NewTitle.Trim()).ToList();
+            string answer = shared.Count == 0 ? player.Translate("share-new-failed") : ShareWithAll(layer, player, shared, request.Receivers ?? []).Text;
+            player.SendMessage(GlobalConstants.GeneralChatGroup, answer, EnumChatType.Notification);
+            return;
+        }
         if (!string.IsNullOrEmpty(request.WaypointId)) shared.RemoveAll(waypoint => waypoint.Guid != request.WaypointId);
 
         var (success, text) = shared.Count == 0 ? (false, player.Translate("share-gone")) : ShareWithAll(layer, player, shared, request.Receivers ?? []);

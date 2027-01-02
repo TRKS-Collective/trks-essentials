@@ -3,14 +3,15 @@
   "modid": "trksessentials",
   "name": "TRKS Essentials",
   "authors": ["TRKS-Collective"],
-  "description": "Useful commands as modules you can switch on and off: /afk protection, a safe /back to your last death point, homes, inventory sorting, waypoints to share, chat completion, coloured names in the chat, a ping in the world, /fly for admins, and /quit and /reconnect.",
+  "description": "Useful commands as modules you can switch on and off: /afk protection, a safe /back to your last death point, homes, inventory sorting, your own stack sizes, buttons to take or store everything, a trash can, autofill, waypoints to share with own colours and teleport, a zoom, notes you can send, chat completion, coloured names in the chat, a ping in the world, /fly for admins, and /quit and /reconnect.",
   "website": "https://github.com/TRKS-Collective/trks-essentials",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "side": "Universal",
   "requiredOnClient": false,
+  "requiredOnServer": false,
   "dependencies": {
     "game": "1.23.0-pre.5",
     "survival": "",
-    "trkscore": "0.1.0"
+    "trkscore": "0.2.0"
   }
 }

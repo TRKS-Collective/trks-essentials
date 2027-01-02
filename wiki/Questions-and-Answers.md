@@ -4,6 +4,9 @@ Put TRKS Core into the same `Mods` folder. Without it the game leaves TRKS Essen
 **Where are the guilds?**
 Since 0.6.1 they are their own mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds/wiki). Guilds, ranks, homes and settings are taken over.
 
+**Where is TRKS Stacks?**
+From 0.8.0 on it is a part of TRKS Essentials. Your values are taken over, see [Stack Sizes](Stack-Sizes).
+
 **`Tab`, the middle mouse button or `/reconnect` do nothing.**
 These need TRKS Essentials and TRKS Core in your own game too, in the same versions as on the server. With another version the game switches the mod off without telling you. After an update of TRKS Core, restart the whole game. `/reconnect` does not exist in single player.
 
@@ -14,7 +17,7 @@ Within 24 blocks of the death point there is nowhere you could stand safely, for
 It does not work in the air, while swimming, riding or burning, nor within 15 seconds after taking damage. After the last AFK you wait 30 seconds.
 
 **A module stays off although it is switched on.**
-Probably one of the old single mods is still installed, `afkmod` or `trksback`. Remove it. The server log says so too.
+Probably one of the old single mods is still installed, `trksstacks`, `afkmod` or `trksback`. Remove it. The server log says so too.
 
 **The middle mouse button does not sort in creative mode.**
 There it still copies the stack. Use `/sort`.

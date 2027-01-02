@@ -1,3 +1,5 @@
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using TrksCore.Api;
 
 namespace TrksEssentials.Modules.Ping;
@@ -10,7 +12,11 @@ public class PingConfig
 
     /// <summary>How many blocks away players can ping something, and how close to it others have to be to see it.</summary>
     [SettingRange(5, 500)]
-    public int Range { get; set; } = 50;
+    public int Distance { get; set; } = 250;
+
+    /// <summary>The name of Distance until 0.7.0. Only there to read old files, see TakeOverRange.</summary>
+    [JsonProperty("Range", NullValueHandling = NullValueHandling.Ignore)]
+    public JToken? OldRange { get; set; }
 
     /// <summary>Seconds until a ping disappears.</summary>
     [SettingRange(1, 60)]
@@ -23,4 +29,15 @@ public class PingConfig
     /// <summary>Seconds of that wait. 0 switches it off.</summary>
     [SettingRange(0, 3600)]
     public int PauseSeconds { get; set; } = 10;
+
+    /// <summary>
+    /// The old default of 50 was written into every file, so nobody can tell if an admin wanted it. That is why the setting got a new
+    /// name: 50 becomes the new default, every other number is kept.
+    /// </summary>
+    public void TakeOverRange()
+    {
+        const int oldDefault = 50;
+        if (OldRange is { Type: JTokenType.Integer } old && (int)old != oldDefault) Distance = (int)old;
+        OldRange = null;
+    }
 }

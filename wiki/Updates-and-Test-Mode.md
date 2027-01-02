@@ -1,6 +1,15 @@
 ## Which version does this wiki describe?
 
-Version **0.7.0**, the [newest download](https://github.com/TRKS-Collective/trks-essentials/releases/tag/v0.7.0). New since 0.6.1:
+Version **0.8.0**, the [newest download](https://github.com/TRKS-Collective/trks-essentials/releases/tag/v0.8.0). New since 0.7.0:
+
+- [Stack sizes](Stack-Sizes) from TRKS Stacks are now a part of this mod
+- Buttons and commands to take or store everything, a trash can and autofill, see [Sorting](Sorting)
+- Own colours for waypoints, teleport to them, and `Keypad 3` to set one where you stand, see [Waypoints](Waypoints)
+- A zoom and notes, see [Zoom and Notes](Zoom-and-Notes)
+- Pings reach 250 blocks, and everyone can switch off their sound
+- Windows in the new leather look, and one shared TRKS window with `Keypad 0` or `/trks`. This needs TRKS Core 0.2.0
+
+New in 0.7.0:
 
 - The mod needs [TRKS Core](https://github.com/TRKS-Collective/trks-core), the shared base of all TRKS mods
 - Long names for all commands, for example `/trks-essentials home`
@@ -36,6 +45,7 @@ With `/op-trks debug on` admins can try what otherwise needs a new version or ot
 |---|---|
 | `/op-trks debug safe-place` | Says where `/back` and `/home` would put you at the place where you stand. Nobody is moved. |
 | `/op-trks debug ping` | Shows a ping of an invented player in front of you. Only you see it. |
+| `/op-trks debug note` | Sends you a note from an invented player. It disappears when you close the window. From 0.8.0 on. |
 | `/op-trks debug names` | Shows all name colours in the chat. |
 | `/op-trks debug changes` | The message about changes by an admin, with invented values. |
 | `/op-trks debug popup` | The update popup with invented versions. |

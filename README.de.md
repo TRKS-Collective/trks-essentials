@@ -35,14 +35,20 @@ Was wo funktioniert:
 | **Back** | `/back` | Nichts weiter nötig |
 | **Homes** | `/sethome`, `/home`, `/delhome`, `/listhome` | Nichts weiter nötig |
 | **Sortieren** | `/sort` | + mittlere Maustaste |
-| **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, Fenster mit Suche |
+| **Nehmen, Einlagern, Auffüllen** | `/takeall`, `/storeall`, `/autofill` | + Knöpfe über Inventar und Truhen |
+| **Mülleimer** | Nichts | Knopf über dem Inventar, `/trash` |
+| **Wegpunkte** | `/wplist`, `/wpdel`, `/wp-share` | + „Teilen ...“ in der Karte, eigene Farben, `Num 3` setzt einen, Größe der Symbole |
+| **Teleport zu Wegpunkten** | Nichts | `Umschalt` und Rechtsklick in der Karte, am Anfang nur für Admins |
+| **Zoom** | Nichts | `Num +` gedrückt halten |
+| **Notizen** | Nichts | Knopf über dem Inventar, `.notes` |
+| **Stapelgrößen** | Für alle, `/op-trks stacks` ändert sie | + Fenster mit `Strg+Umschalt+L` oder `/stacks` |
 | **Ping** | Nichts | `V` markiert für alle in der Nähe, was du ansiehst |
 | **Verlassen und zurückkehren** | `/quit`, `/exit` | + `/reconnect` mit Countdown |
 | **Namen im Chat** | Für alle farbig, `/namecolor` | Nichts weiter nötig |
 | **Fliegen für Admins** | `/fly` | Nichts weiter nötig |
 | **Chat** | `/help essentials` | + `Tab` ergänzt Befehle, `.home` geht wie `/home` |
 
-Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Das Spiel schaltet sie dort ab.
+Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten. Zoom, Notizen, eigene Farben für Wegpunkte, die Größe der Symbole und `Num 3` gehen auch dort, alles andere braucht den Server.
 
 > [!IMPORTANT]
 > **Du suchst die Gilden?** Seit 0.6.1 sind sie eine eigene Mod, [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds). Wenn du von 0.5.0 oder 0.6.0 aktualisierst, installiere sie zusammen mit dieser Version auf dem Server. Gilden, Ränge, Homes und ihre Einstellungen werden übernommen. Installierst du sie nicht, bleiben sie in der Welt gespeichert.
@@ -105,18 +111,38 @@ Ist die Mod nur auf dem Client, kannst du Servern ohne sie ganz normal beitreten
       <h3><img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping</h3>
       <p>Mit <code>V</code> zeigst du allen in der Nähe, was du ansiehst. Die Markierung verschwindet von selbst.</p>
     </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Knöpfe am Inventar</h3>
+      <p>Nimm oder lagere alles mit einem Klick ein, wirf Gegenstände in einen Mülleimer, und lass deine Hand aus den Taschen auffüllen.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Zoom</h3>
+      <p>Halt <code>Num +</code> gedrückt und sieh Entferntes ganz nah, auf jedem Server.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Notizen</h3>
+      <p>Schreib auf, was du dir merken willst, und schick Notizen an andere Spieler.</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Stapelgrößen</h3>
+      <p>Größere Stapel mit einem Faktor, oder eine eigene Größe für einzelne Items und Gruppen.</p>
+    </td>
   </tr>
 </table>
 
 ## <img src="docs/icons/install.svg" width="24" height="24" align="top" alt=""> Installieren
 
 1. Zwei Zips herunterladen: TRKS Essentials unter [Releases](https://github.com/TRKS-Collective/trks-essentials/releases) oder in der [Mod DB](https://mods.vintagestory.at/trkscollectiveessentials), dazu [TRKS Core](https://github.com/TRKS-Collective/trks-core/releases), die gemeinsame Basis aller TRKS-Mods. Ohne sie startet TRKS Essentials nicht. **Server:** beide in den `Mods`-Ordner des Servers legen. **Client, freiwillig:** dieselben zwei Zips in `VintagestoryData/Mods` deines eigenen Spiels legen, in denselben Versionen wie auf dem Server. Im Einzelspieler reicht das allein.
-2. Sind die einzelnen Mods `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
+2. Sind die einzelnen Mods `trksstacks` (TRKS Stacks), `afkmod` (AFK Mod) oder `trksback` (TRKS Back) installiert, entferne sie. Sie sind hier enthalten.
 3. Beim Aktualisieren die alten Zips löschen. Seit 0.4.2 hat die Datei einen neuen Namen (`trks_essentials_v...`) und ersetzt die alte deshalb nicht von selbst. Nach einem Update von TRKS Core das ganze Spiel neu starten.
 4. Spiel oder Server einmal starten. Dabei entsteht die Datei mit den Einstellungen.
 
 > [!NOTE]
-> Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen der beiden einzelnen Mods werden nicht übernommen.
+> Ist eine der einzelnen Mods noch installiert, läuft sie weiter und das passende Modul bleibt aus. Das steht dann im Server-Log. Von TRKS Back gespeicherte Todespunkte bleiben erhalten. Die Einstellungen von TRKS Stacks werden übernommen, die der beiden anderen nicht.
 
 ## <img src="docs/icons/features.svg" width="24" height="24" align="top" alt=""> Alle Befehle im Chat
 
@@ -175,7 +201,62 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Im Kreativmodus kopiert die mittlere Maustaste weiterhin den Stapel. `/sort` geht dort.
 
 > [!TIP]
-> Wir empfehlen dazu [TRKS Stacks](https://github.com/TRKS-Collective/trks-stacks). Es erhöht die Stapelgrößen, und das Sortieren nutzt sie automatisch. Nötig ist es nicht.
+> Mit größeren [Stapelgrößen](#-stapelgrößen) füllt das Sortieren die Stapel bis zur neuen Grenze.
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Stapelgrößen
+
+Du bestimmst, wie viel auf einen Stapel passt: mit einem Faktor für alles oder einer eigenen Größe für einzelne Items und ganze Gruppen. Das gilt für alle auf dem Server, mit oder ohne Mod. Am Anfang steht der Faktor auf `1`, also bleibt alles wie im Spiel, bis ein Admin es ändert.
+
+`Strg+Umschalt+L` oder `/stacks` öffnet das Fenster. Die Taste kannst du in der Steuerung des Spiels ändern. Für das Fenster muss die Mod auch bei dir installiert sein.
+
+- Ändere den Faktor, oder wähle ein Item aus der Liste und gib ihm eine eigene Größe. Eine eigene Größe geht immer vor.
+- Tippe einen Code mit `*` ein, um eine ganze Gruppe zu ändern, zum Beispiel `game:ingot-*`. Das Fenster zeigt, wie viele Items betroffen sind.
+- Änderungen gelten sofort und werden gespeichert.
+- Nur Admins mit dem Recht `controlserver` können etwas ändern. Alle anderen können nachsehen.
+
+`/op-trks stacks` kann dasselbe im Chat und in der Server-Konsole:
+
+| Ziel | Befehl |
+|---|---|
+| Alles doppelt so hoch | `/op-trks stacks factor 2` |
+| Stöcke bis 256 | `/op-trks stacks set game:stick 256` |
+| Alle Barren bis 128 | `/op-trks stacks set game:ingot-* 128` |
+| Den Wert für Barren zurücknehmen | `/op-trks stacks remove game:ingot-*` |
+| Die Größe eines Items sehen | `/op-trks stacks info game:stick` |
+| Sehen, was gerade gilt | `/op-trks stacks list` |
+
+Den Code eines Items findest du mit `.edi` im Chat. Danach zeigt ihn der Tooltip.
+
+### Was sich nie ändert
+
+- Was sich im Spiel nicht stapeln lässt, bleibt bei 1. Nur eine eigene Größe ändert das. Vorsicht damit bei Behältern mit Inhalt, zum Beispiel gefüllten Schüsseln. `*` allein trifft auch diese.
+- Flüssigkeiten sowie Werkzeuge, Waffen und Rüstung mit Haltbarkeit bleiben immer, wie sie sind.
+- Haufen in der Welt, zum Beispiel aus Barren oder Brettern, haben eigene Grenzen im Spiel.
+- Senkst du einen Wert oder schaltest das Modul ab, bleiben zu große Stapel erhalten. Man kann sie nur nicht weiter auffüllen.
+- Nach einer Änderung sehen Spieler ohne die Mod bis zum nächsten Neustart des Servers noch die alte Grenze im Inventar. Der Server rechnet schon mit der neuen.
+
+### Umstieg von TRKS Stacks
+
+Bisher war das eine eigene Mod. Entferne ihre Zip (`trks_stacks_v...`), wenn du diese Version installierst, auf dem Server und in deinem eigenen Spiel. Beim nächsten Start werden dein Faktor und alle eigenen Größen aus `trksstacks.json` übernommen, und deine Stapel bleiben, wie sie sind.
+
+Vergisst du die alte Zip, geht nichts kaputt: Sie arbeitet weiter, dieses Modul bleibt aus, und Admins bekommen einen Hinweis im Chat. `/trks-stacks` und `/op-trks reload stacks` gibt es nicht mehr, nimm `/stacks` und `/op-trks reload essentials`.
+
+## <img src="docs/icons/sort.svg" width="24" height="24" align="top" alt=""> Knöpfe für Truhen, Mülleimer und Auffüllen
+
+Ist die Mod auch bei dir installiert, sitzen kleine Knöpfe über deinem Inventar und über jeder offenen Truhe, jedem Gefäß und jedem Korb. Die Befehle gehen auch, ohne dass du die Mod hast, nur der Mülleimer nicht.
+
+| Knopf | Befehl | Was er macht |
+|---|---|---|
+| Alles nehmen | `/takeall` | Legt alles aus der offenen Truhe in deine Taschen. |
+| Alles einlagern | `/storeall` | Legt alles aus deinen Taschen in die offene Truhe. Mit `Umschalt` auf dem Knopf oder mit `/storeall same` nur, was dort schon liegt. |
+| Mülleimer | `/trash` | Öffnet ein Fenster für Gegenstände, die du loswerden willst. |
+| Auffüllen | `/autofill` | Schaltet das Auffüllen an oder aus, nur für dich. |
+| Sortieren | `/sort` | Sortiert die Truhe oder deine Taschen. |
+
+- Die Schnellleiste bleibt immer, wie sie ist. Was keinen Platz findet, bleibt, wo es war.
+- **Mülleimer:** Leg Gegenstände hinein, auch mit `Umschalt` und Klick. Beim Schließen werden sie gelöscht, bis dahin kannst du sie zurücknehmen. Liegt eine Tasche mit Inhalt darin, fragt das Spiel vorher nach. Verlierst du die Verbindung, stirbst du oder wird der Server beendet, während das Fenster offen ist, bekommst du alles zurück.
+- **Auffüllen:** Ist in der Hand etwas aufgebraucht, zum Beispiel der letzte Block eines Stapels, kommt das Gleiche aus deinen Taschen nach. Verschiebst du es selbst oder wirfst es weg, bleibt der Platz leer.
+- Im Kreativmodus gibt es über dem Inventar keine Knöpfe, und das Auffüllen macht nichts.
 
 ## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Wegpunkte
 
@@ -195,17 +276,47 @@ Zeig mit der Maus auf einen Platz im Inventar und drück die mittlere Maustaste.
 - Es ist eine Kopie. Änderst oder löschst du deinen Wegpunkt später, bleibt der andere, wie er ist.
 - Wegpunkte, die mit Version 0.3.0 geteilt wurden, erscheinen nicht in `/wplist shared`. Diese Version hat noch nicht gespeichert, von wem sie kamen.
 
+### Farben, Teleport und mehr
+
+Dafür muss die Mod bei dir installiert sein.
+
+- **Neuen Wegpunkt teilen:** „Teilen ...“ gibt es auch schon beim Anlegen. Wähl zuerst die Spieler, sie bekommen ihn, sobald du speicherst.
+- **Eigene Farben:** „Eigene Farbe ...“ unter dem Fenster eines Wegpunkts. Stell die Farbe mit drei Reglern ein oder tipp einen Code wie `#FF9D1C`. Bis zu 24 eigene Farben werden auf deinem Computer gespeichert und stehen dann bei jedem Wegpunkt zur Wahl.
+- **Schneller Wegpunkt:** `Num 3` setzt einen dort, wo du stehst, mit dem Namen „Wegpunkt 1“, „Wegpunkt 2“ und so weiter.
+- **Teleport:** `Umschalt` und Rechtsklick auf einen Wegpunkt oder der Knopf unter seinem Fenster. Ist der Ort nicht sicher, kommst du am nächsten sicheren an. Am Anfang dürfen das nur Admins mit dem Recht `tp`. `/op-trks essentials WaypointTeleport.RequiredPrivilege chat` erlaubt es allen.
+- **Größe der Symbole:** der Regler neben der großen Karte, von 50 % bis 250 %.
+
+Eigene Farben, `Num 3` und die Größe der Symbole gehen auch auf Servern ohne die Mod. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
 ## <img src="docs/icons/waypoint.svg" width="24" height="24" align="top" alt=""> Ping
 
 Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
 
-- Du kannst Blöcke und Kreaturen bis zu 50 Blöcke weit anpingen. Spieler im Umkreis von 50 Blöcken um die Markierung sehen sie, auch durch Wände.
+- Du kannst Blöcke und Kreaturen bis zu 250 Blöcke weit anpingen. Spieler im Umkreis von 250 Blöcken um die Markierung sehen sie, auch durch Wände.
 - Nach 8 Sekunden verschwindet sie von selbst.
 - Nach drei Pings hintereinander musst du 10 Sekunden warten. Liegen 10 Sekunden zwischen zwei Pings, wird neu gezählt.
 - Sie hat die Farbe deines Namens im Chat.
 - Du brauchst die Mod und TRKS Core in deinem eigenen Spiel, zum Pingen und zum Sehen. Wer sie nicht hat, merkt nichts davon.
+- Den Ton kann jeder für sich ausschalten: TRKS-Fenster mit `Num 0` oder `/trks` öffnen, Essentials wählen und „Ton bei Pings“ ausschalten. Die Markierungen bleiben.
 
 Admins können Reichweite, Dauer und Pause ändern. Pings auf der Karte für deine Gilde gehören zu [TRKS Guilds](https://github.com/TRKS-Collective/trks-guilds).
+
+## <img src="docs/icons/custom.svg" width="24" height="24" align="top" alt=""> Zoom
+
+Halt `Num +` gedrückt, und alles kommt näher, am Anfang 4-fach. Mit dem Mausrad änderst du das zwischen 2-fach und 10-fach, solange du die Taste hältst. Die Maus wird dabei langsamer. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
+
+Der Zoom braucht die Mod nur bei dir und geht auf jedem Server.
+
+## <img src="docs/icons/build.svg" width="24" height="24" align="top" alt=""> Notizen
+
+Der Knopf über deinem Inventar, `.notes` oder `/notes` öffnet deine Notizen: links die Liste, rechts die gewählte Notiz. Dafür muss die Mod bei dir installiert sein.
+
+- Alles, was du tippst, wird von selbst gespeichert.
+- Deine Notizen bleiben auf deinem eigenen Computer, für jede Welt getrennt. Niemand sonst kann sie lesen, auch der Server nicht. Auf einem anderen Computer hast du sie nicht.
+- Für jede Welt sind bis zu 200 Notizen möglich, mit je bis zu 5000 Zeichen.
+- „Senden ...“ schickt eine Kopie an Spieler, die online sind und die Mod auch haben, oder an eine Gruppe, in der du Mitglied bist. Änderst du deine Notiz später, bleibt die andere, wie sie ist.
+- Nach drei gesendeten Notizen hintereinander musst du 30 Sekunden warten. Admins können das ändern.
+- Auf Servern ohne die Mod gehen der Knopf und `.notes` auch. Nur das Senden nicht.
 
 ## <img src="docs/icons/session.svg" width="24" height="24" align="top" alt=""> Verlassen und neu verbinden
 
@@ -280,10 +391,35 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
   },
   "Ping": {
     "Enabled": true,
-    "Range": 50,
+    "Distance": 250,
     "Seconds": 8,
     "MaxInARow": 3,
     "PauseSeconds": 10
+  },
+  "Storage": {
+    "Enabled": true
+  },
+  "Trash": {
+    "Enabled": true
+  },
+  "Autofill": {
+    "Enabled": true
+  },
+  "WaypointTeleport": {
+    "Enabled": true,
+    "RequiredPrivilege": "tp",
+    "CooldownSeconds": 0
+  },
+  "Notes": {
+    "Enabled": true,
+    "RequiredPrivilege": "chat",
+    "MaxInARow": 3,
+    "PauseSeconds": 30
+  },
+  "Stacks": {
+    "Enabled": true,
+    "Multiplier": 1.0,
+    "StackSizes": {}
   }
 }
 ```
@@ -311,10 +447,23 @@ Admins können sie auch im Spiel ändern, ohne die Datei anzufassen: `/op-trks e
 | `NameColors.RequiredPrivilege` | `chat` | Recht, das man für die Farbwahl braucht. Eine Farbe haben alle auch ohne. |
 | `Fly.Enabled` | `true` | Schaltet `/fly` für Admins an oder aus. |
 | `Ping.Enabled` | `true` | Schaltet den Ping in der Welt an oder aus. |
-| `Ping.Range` | `50` | Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen. |
+| `Ping.Distance` | `250` | Wie viele Blöcke weit Spieler etwas anpingen können, und wie nah andere daran sein müssen, um es zu sehen. Mit Befehl bis `500`, mehr als `250` ohne Gewähr. Hieß bis 0.7.0 `Range` und stand auf `50`. |
 | `Ping.Seconds` | `8` | Sekunden, bis ein Ping verschwindet. |
 | `Ping.MaxInARow` | `3` | Wie viele Pings hintereinander erlaubt sind, bevor ein Spieler warten muss. |
 | `Ping.PauseSeconds` | `10` | Sekunden, die er dann wartet. `0` schaltet das ab. |
+| `Storage.Enabled` | `true` | Schaltet `/takeall`, `/storeall` und ihre Knöpfe an oder aus. |
+| `Trash.Enabled` | `true` | Schaltet den Mülleimer an oder aus. |
+| `Autofill.Enabled` | `true` | Schaltet das Auffüllen für den ganzen Server an oder aus. Jeder Spieler kann es auch nur für sich ausschalten. |
+| `WaypointTeleport.Enabled` | `true` | Schaltet den Teleport zu Wegpunkten an oder aus. |
+| `WaypointTeleport.RequiredPrivilege` | `tp` | Recht, das man dafür braucht. `tp` haben normalerweise nur Admins, `chat` hat jeder. |
+| `WaypointTeleport.CooldownSeconds` | `0` | Wartezeit zwischen zwei Teleports. |
+| `Notes.Enabled` | `true` | Schaltet `/notes` und das Senden von Notizen an oder aus. Schreiben geht immer. |
+| `Notes.RequiredPrivilege` | `chat` | Recht, das man zum Senden braucht. |
+| `Notes.MaxInARow` | `3` | Wie viele Notizen hintereinander ein Spieler senden kann, bevor er warten muss. |
+| `Notes.PauseSeconds` | `30` | Sekunden dieser Pause. `0` schaltet sie aus. |
+| `Stacks.Enabled` | `true` | Schaltet die Stapelgrößen an oder aus. Aus heißt: die Originalgrößen des Spiels. |
+| `Stacks.Multiplier` | `1` | Faktor für alles, was im Spiel stapelbar ist. `1` lässt die Originalgrößen. |
+| `Stacks.StackSizes` | `{}` | Eigene Größen nach Code, `*` steht für beliebigen Text: `"game:stick": 256, "game:ingot-*": 128`. Sie ersetzen den Faktor. Ein genauer Code geht vor einem mit `*`, sonst zählt der erste Treffer. |
 
 Chatmeldung, Update-Prüfung, Popup und Startmeldung stellst du in `ModConfig/trkscore.json` ein, einmal für alle TRKS-Mods. [TRKS Core](https://github.com/TRKS-Collective/trks-core/blob/main/README.de.md#einstellungen) übernimmt deine alten Werte beim ersten Start.
 
@@ -328,6 +477,7 @@ Mit `/op-trks debug on` probieren Admins aus, was sonst eine neue Version oder a
 |---|---|
 | `/op-trks debug safe-place` | Sagt, wohin `/back` und `/home` dich an deinem jetzigen Ort bringen würden. Niemand wird bewegt. |
 | `/op-trks debug ping` | Zeigt den Ping eines erfundenen Spielers vor dir. Nur du siehst ihn. |
+| `/op-trks debug note` | Schickt dir eine Notiz von einem erfundenen Spieler. Sie verschwindet, wenn du das Fenster schließt. |
 | `/op-trks debug names` | Zeigt alle Namensfarben im Chat. |
 | `/op-trks debug changes` | Die Meldung über Änderungen durch einen Admin, mit erfundenen Werten. |
 | `/op-trks debug popup` | Das Update-Popup mit erfundenen Versionen. |
