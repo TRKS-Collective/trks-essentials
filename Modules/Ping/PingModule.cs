@@ -57,9 +57,9 @@ public sealed class PingModule : IEssentialsModule
 
         // Written this way it also refuses values that are not numbers.
         var place = new Vec3d(request.X, request.Y, request.Z);
-        if (!(EyesOf(entity).DistanceTo(place) <= config.MaxDistance + Tolerance))
+        if (!(EyesOf(entity).DistanceTo(place) <= config.Distance + Tolerance))
         {
-            Refuse(player, "ping-toofar", config.MaxDistance);
+            Refuse(player, "ping-toofar", config.Distance);
             return;
         }
 
@@ -73,7 +73,7 @@ public sealed class PingModule : IEssentialsModule
         // Whoever pinged always sees it, also at the end of the range.
         var receivers = api.World.AllOnlinePlayers.OfType<IServerPlayer>()
             .Where(other => other == player || other is { ConnectionState: EnumClientState.Playing, Entity: not null }
-                && other.Entity.Pos.Dimension == entity.Pos.Dimension && EyesOf(other.Entity).DistanceTo(place) <= config.MaxDistance)
+                && other.Entity.Pos.Dimension == entity.Pos.Dimension && EyesOf(other.Entity).DistanceTo(place) <= config.Distance)
             .Where(other => ClientMods.Has(api, other, TrksEssentialsModSystem.LangDomain));
         Show(place, player.PlayerName, colorOf(player), receivers.ToArray());
         Tell(player, place);
@@ -90,7 +90,7 @@ public sealed class PingModule : IEssentialsModule
     }
 
     private void Show(Vec3d place, string name, string color, params IServerPlayer[] receivers)
-        => channel!.SendPacket(new PingShown { Name = name, Color = color, X = place.X, Y = place.Y, Z = place.Z, Seconds = config.Seconds, Range = config.MaxDistance }, receivers);
+        => channel!.SendPacket(new PingShown { Name = name, Color = color, X = place.X, Y = place.Y, Z = place.Z, Seconds = config.Seconds, Range = config.Distance }, receivers);
 
     /// <summary>With the height that also counts the dimension, as the client sends it.</summary>
     private static Vec3d EyesOf(EntityPlayer entity) => new Vec3d(entity.Pos.X, entity.Pos.InternalY, entity.Pos.Z).Add(entity.LocalEyePos);

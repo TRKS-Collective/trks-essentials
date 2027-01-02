@@ -32,7 +32,7 @@ Own colours, `Keypad 3` and the size of the icons also work on servers without t
 
 From 0.7.0 on. Look at something and press `V`. Everyone close to it sees a mark there with your name and the distance, and hears a short bell. You can change the key in the controls settings of the game.
 
-- You can ping blocks and creatures up to 150 blocks away. Players within 150 blocks of the mark see it, also through walls. In 0.7.0 it is 50 blocks.
+- You can ping blocks and creatures up to 250 blocks away. Players within 250 blocks of the mark see it, also through walls. In 0.7.0 it is 50 blocks.
 - It disappears by itself after 8 seconds.
 - After three pings in a row you have to wait 10 seconds. A break of 10 seconds between two pings starts the count again.
 - It has the colour of your name in the chat.

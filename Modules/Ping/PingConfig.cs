@@ -12,9 +12,9 @@ public class PingConfig
 
     /// <summary>How many blocks away players can ping something, and how close to it others have to be to see it.</summary>
     [SettingRange(5, 500)]
-    public int MaxDistance { get; set; } = 150;
+    public int Distance { get; set; } = 250;
 
-    /// <summary>The name of MaxDistance until 0.7.0. Only there to read old files, see TakeOverRange.</summary>
+    /// <summary>The name of Distance until 0.7.0. Only there to read old files, see TakeOverRange.</summary>
     [JsonProperty("Range", NullValueHandling = NullValueHandling.Ignore)]
     public JToken? OldRange { get; set; }
 
@@ -37,7 +37,7 @@ public class PingConfig
     public void TakeOverRange()
     {
         const int oldDefault = 50;
-        if (OldRange is { Type: JTokenType.Integer } old && (int)old != oldDefault) MaxDistance = (int)old;
+        if (OldRange is { Type: JTokenType.Integer } old && (int)old != oldDefault) Distance = (int)old;
         OldRange = null;
     }
 }

@@ -32,7 +32,7 @@ Eigene Farben, `Num 3` und die Größe der Symbole gehen auch auf Servern ohne d
 
 Ab 0.7.0. Sieh etwas an und drück `V`. Alle in der Nähe sehen dort eine Markierung mit deinem Namen und der Entfernung und hören eine kurze Glocke. Die Taste kannst du in den Steuerungs-Einstellungen des Spiels ändern.
 
-- Du kannst Blöcke und Kreaturen bis zu 150 Blöcke weit anpingen. Spieler im Umkreis von 150 Blöcken um die Markierung sehen sie, auch durch Wände. In 0.7.0 sind es 50 Blöcke.
+- Du kannst Blöcke und Kreaturen bis zu 250 Blöcke weit anpingen. Spieler im Umkreis von 250 Blöcken um die Markierung sehen sie, auch durch Wände. In 0.7.0 sind es 50 Blöcke.
 - Nach 8 Sekunden verschwindet sie von selbst.
 - Nach drei Pings hintereinander musst du 10 Sekunden warten. Liegen 10 Sekunden zwischen zwei Pings, wird neu gezählt.
 - Sie hat die Farbe deines Namens im Chat.

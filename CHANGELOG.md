@@ -21,7 +21,7 @@
 - New: switch off the sound of pings, just for you. Open the TRKS window with `Keypad 0` or `/trks` and choose Essentials. You still see the marks. It also counts for pings on the map from TRKS Guilds 0.3.0 on.
 - New: with TRKS Companions, two pings at the same place send your companion there.
 - New: with TRKS Companions, your companions do not get hungry, thirsty or tired while you are away with `/afk`.
-- Changed: pings reach 150 blocks instead of 50. The setting is now called `Ping.MaxDistance`. A `Range` you changed yourself is taken over. More than 150 is possible, but we cannot promise that it works well.
+- Changed: pings reach 250 blocks instead of 50. The setting is now called `Ping.Distance`. A `Range` you changed yourself is taken over. More than 250 is possible, but we cannot promise that it works well.
 - Changed: zoom, notes, own colours, the size of the icons and `Keypad 3` also work on servers without TRKS Essentials, if you have it and TRKS Core in your own game.
 
 ## 0.7.0
